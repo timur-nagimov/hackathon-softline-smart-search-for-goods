@@ -55,5 +55,34 @@ def replay():
     return [assert_case(helper, case) for case in cases]
 
 
+def replay_mutations(helper):
+    """Change nested evidence in place, then restore it on the same catalogue."""
+    cases = json.loads((ROOT / "cases.json").read_text(encoding="utf-8"))
+    initial = next(case for case in cases if case["id"] == "nested-source-equal")
+    products = [Product.from_dict(p) for p in deepcopy(initial["input"]["products"])]
+    query = initial["input"]["query"]
+    records = []
+    for phase, date, expected in (
+        ("agree", "2026-11-24", initial["expected"]),
+        ("conflict", "2026-11-25", dict(
+            product_key=None, sku="MUT-842Q", explicit=True, ambiguous=True,
+        )),
+        ("restore", "2026-11-24", initial["expected"]),
+    ):
+        products[0].variants[1].raw_fields["observations"][0]["date"] = date
+        before = deepcopy(products)
+        actual = helper(query, products)
+        assert products == before, f"mutation {phase}: caller changed"
+        assert actual == expected, f"mutation {phase}: expected {expected!r}, got {actual!r}"
+        records.append(dict(
+            id="nested-mutation-" + phase,
+            input=dict(query=query, products=[p.to_dict() for p in before]),
+            expected=expected, actual=actual, caller_unchanged=True,
+        ))
+    return records
+
+
 if __name__ == "__main__":
-    print(json.dumps(replay(), ensure_ascii=False, indent=2, allow_nan=False))
+    helper = load_helper(verified_bytes())
+    print(json.dumps(dict(cases=replay(), mutations=replay_mutations(helper)),
+                     ensure_ascii=False, indent=2, allow_nan=False))

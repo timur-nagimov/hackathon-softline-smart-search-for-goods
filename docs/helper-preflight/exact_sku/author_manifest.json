@@ -12,5 +12,11 @@
     "path": "tests/test_exact_sku_lookup.py",
     "bytes": 7668,
     "sha256": "05a9894bf3510d5f7ccf8f9845f7c6ba2b2cb675b0f02245c01338de0bd0b01c"
+  },
+  {
+    "revision": "d92737da85ec1dc23e27ed0763e8b9362a78d5df",
+    "path": "docs/exact-sku-lookup.md",
+    "bytes": 3356,
+    "sha256": "597eb0d8f67ab5031079b0ff54699213b5b1e75dc395052e35e78c8551714610"
   }
 ]

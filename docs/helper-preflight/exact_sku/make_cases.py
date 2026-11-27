@@ -89,6 +89,40 @@ def build_cases():
         "2037", year, None)
     add("literal-outer-whitespace", "Only surrounding query whitespace is trimmed.",
         "\t\nSKU " + nfd + "\u00a0", pair, resolution("group:nfd", nfd, True))
+    add("casefold-peer-literal", "A coexisting casefold peer has its own source identity.",
+        "STRASSE-842Q", [product("group:sharp", "Stra\u00dfe-842Q"),
+                          product("group:ss", "STRASSE-842Q")],
+        resolution("group:ss", "STRASSE-842Q"))
+    add("bare-marker-source", "The marker word alone may itself be a literal source identifier.",
+        "SKU", [product("group:word", "SKU")], resolution("group:word", "SKU"))
+    add("marker-lookalike-source", "A marker lookalike inside an exact identifier stays literal.",
+        "SKU \u017fKU-842Q", [product("group:lookalike", "\u017fKU-842Q")],
+        resolution("group:lookalike", "\u017fKU-842Q", True))
+    ordered = product("group:ordered", "ORDER-842Q", {
+        "params": [{"name": "source", "value": "A"}, {"name": "source", "value": "B"}],
+    })
+    reversed_source = deepcopy(ordered)
+    reversed_source["variants"][0]["raw_fields"]["params"].reverse()
+    add("ordered-source-list-conflict",
+        "Equal repeated source fields in a different order are not agreeing offer evidence.",
+        "SKU ORDER-842Q", [ordered, reversed_source],
+        resolution(None, "ORDER-842Q", True, True))
+    add("third-row-source-conflict",
+        "Two agreeing rows cannot outvote a third contradictory source row under the same key.",
+        "ORDER-842Q", [ordered, deepcopy(ordered), reversed_source],
+        resolution(None, "ORDER-842Q", False, True))
+    conflicting_year = deepcopy(year)
+    conflicting_year[0]["variants"].append(deepcopy(conflicting_year[0]["variants"][0]))
+    conflicting_year[0]["variants"][1]["raw_fields"] = {"source": "conflicting-snapshot"}
+    add("explicit-year-source-conflict",
+        "The explicit year marker bypasses the bare-year guard but never source disagreement.",
+        "SKU 2038", conflicting_year, resolution(None, "2038", True, True))
+    equal = product("group:mutable", "MUT-842Q", {
+        "observations": [{"source": "feed:A", "date": "2026-11-24"}],
+    })
+    equal["variants"].append(deepcopy(equal["variants"][0]))
+    add("nested-source-equal", "Deeply equal provenance can retain a unique identity.",
+        "SKU MUT-842Q", [equal], resolution("group:mutable", "MUT-842Q", True))
     return cases
 
 

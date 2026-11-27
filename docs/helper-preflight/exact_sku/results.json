@@ -1,0 +1,1760 @@
+{
+  "cases": [
+    {
+      "id": "nfc-distinct",
+      "rationale": "Canonical equivalence is not literal source identity.",
+      "input": {
+        "query": "Café-842Q",
+        "products": [
+          {
+            "product_key": "group:nfc",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Café-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:nfc",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "product_key": "group:nfd",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Café-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:nfd",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:nfc",
+        "sku": "Café-842Q",
+        "explicit": false,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:nfc",
+        "sku": "Café-842Q",
+        "explicit": false,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "nfd-distinct",
+      "rationale": "Decomposed source spelling remains a distinct exact identifier.",
+      "input": {
+        "query": "sKu Café-842Q",
+        "products": [
+          {
+            "product_key": "group:nfc",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Café-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:nfc",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "product_key": "group:nfd",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Café-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:nfd",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:nfd",
+        "sku": "Café-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:nfd",
+        "sku": "Café-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "canonical-equivalent-absent",
+      "rationale": "Normalization cannot manufacture an absent identifier.",
+      "input": {
+        "query": "Café-842Q",
+        "products": [
+          {
+            "product_key": "group:nfd",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Café-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:nfd",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": null,
+      "actual": null,
+      "caller_unchanged": true
+    },
+    {
+      "id": "case-sensitive-sharp-s",
+      "rationale": "Casefold-equivalent source identifiers must not collapse.",
+      "input": {
+        "query": "SkU Straße-842Q",
+        "products": [
+          {
+            "product_key": "group:sharp",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Straße-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:sharp",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "product_key": "group:ss",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "STRASSE-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:ss",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:sharp",
+        "sku": "Straße-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:sharp",
+        "sku": "Straße-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "nested-marker-literal",
+      "rationale": "A source identifier beginning SKU- is literal after one marker.",
+      "input": {
+        "query": "sKU SKU-842Q",
+        "products": [
+          {
+            "product_key": "group:marker",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SKU-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:marker",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:marker",
+        "sku": "SKU-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:marker",
+        "sku": "SKU-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "marker-no-boundary",
+      "rationale": "A marker needs whitespace before the identifier.",
+      "input": {
+        "query": "SKUBOUND-842Q",
+        "products": [
+          {
+            "product_key": "group:clause",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "BOUND-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:clause",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": null,
+      "actual": null,
+      "caller_unchanged": true
+    },
+    {
+      "id": "marker-colon",
+      "rationale": "Colon grammar is outside the promised marker form.",
+      "input": {
+        "query": "SKU: BOUND-842Q",
+        "products": [
+          {
+            "product_key": "group:clause",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "BOUND-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:clause",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": null,
+      "actual": null,
+      "caller_unchanged": true
+    },
+    {
+      "id": "positive-plus-negative-clause",
+      "rationale": "Remaining purchase clauses must reach the constraint interpreter.",
+      "input": {
+        "query": "SKU BOUND-842Q новая лицензия, не продление",
+        "products": [
+          {
+            "product_key": "group:clause",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "BOUND-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:clause",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": null,
+      "actual": null,
+      "caller_unchanged": true
+    },
+    {
+      "id": "disjunctive-clause",
+      "rationale": "A disjunction cannot choose one exact offer.",
+      "input": {
+        "query": "SKU BOUND-842Q или SKU OTHER-843Q",
+        "products": [
+          {
+            "product_key": "group:clause",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "BOUND-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:clause",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": null,
+      "actual": null,
+      "caller_unchanged": true
+    },
+    {
+      "id": "negative-first-clause",
+      "rationale": "A reordered exclusion cannot become a whole identifier.",
+      "input": {
+        "query": "не продление, SKU BOUND-842Q",
+        "products": [
+          {
+            "product_key": "group:clause",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "BOUND-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:clause",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": null,
+      "actual": null,
+      "caller_unchanged": true
+    },
+    {
+      "id": "nested-source-date-conflict",
+      "rationale": "Equal commercial values do not erase contradictory nested source observation dates.",
+      "input": {
+        "query": "SKU META-842Q",
+        "products": [
+          {
+            "product_key": "group:provenance",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "META-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:provenance",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observation": {
+                    "date": "2026-11-24",
+                    "source": "feed:A"
+                  },
+                  "sales_notes": "minimum 3"
+                }
+              },
+              {
+                "sku": "META-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:provenance",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observation": {
+                    "date": "2026-11-25",
+                    "source": "feed:A"
+                  },
+                  "sales_notes": "minimum 3"
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": null,
+        "sku": "META-842Q",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "actual": {
+        "product_key": null,
+        "sku": "META-842Q",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "nested-source-date-reversed",
+      "rationale": "Reversing contradictory rows cannot select the first row.",
+      "input": {
+        "query": "SKU META-842Q",
+        "products": [
+          {
+            "product_key": "group:provenance",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "META-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:provenance",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observation": {
+                    "date": "2026-11-25",
+                    "source": "feed:A"
+                  },
+                  "sales_notes": "minimum 3"
+                }
+              },
+              {
+                "sku": "META-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:provenance",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observation": {
+                    "date": "2026-11-24",
+                    "source": "feed:A"
+                  },
+                  "sales_notes": "minimum 3"
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": null,
+        "sku": "META-842Q",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "actual": {
+        "product_key": null,
+        "sku": "META-842Q",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "bare-future-year",
+      "rationale": "An existing 20xx identifier can denote a release year.",
+      "input": {
+        "query": "2038",
+        "products": [
+          {
+            "product_key": "group:year",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "2038",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:year",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": null,
+        "sku": "2038",
+        "explicit": false,
+        "ambiguous": true
+      },
+      "actual": {
+        "product_key": null,
+        "sku": "2038",
+        "explicit": false,
+        "ambiguous": true
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "explicit-future-year",
+      "rationale": "An explicit marker disambiguates the unique catalogue key.",
+      "input": {
+        "query": "sKu 2038",
+        "products": [
+          {
+            "product_key": "group:year",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "2038",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:year",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:year",
+        "sku": "2038",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:year",
+        "sku": "2038",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "absent-future-year",
+      "rationale": "An absent year cannot invent even an ambiguous source offer.",
+      "input": {
+        "query": "2037",
+        "products": [
+          {
+            "product_key": "group:year",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "2038",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:year",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": null,
+      "actual": null,
+      "caller_unchanged": true
+    },
+    {
+      "id": "literal-outer-whitespace",
+      "rationale": "Only surrounding query whitespace is trimmed.",
+      "input": {
+        "query": "\t\nSKU Café-842Q ",
+        "products": [
+          {
+            "product_key": "group:nfc",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Café-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:nfc",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "product_key": "group:nfd",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Café-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:nfd",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:nfd",
+        "sku": "Café-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:nfd",
+        "sku": "Café-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "casefold-peer-literal",
+      "rationale": "A coexisting casefold peer has its own source identity.",
+      "input": {
+        "query": "STRASSE-842Q",
+        "products": [
+          {
+            "product_key": "group:sharp",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "Straße-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:sharp",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "product_key": "group:ss",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "STRASSE-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:ss",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:ss",
+        "sku": "STRASSE-842Q",
+        "explicit": false,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:ss",
+        "sku": "STRASSE-842Q",
+        "explicit": false,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "bare-marker-source",
+      "rationale": "The marker word alone may itself be a literal source identifier.",
+      "input": {
+        "query": "SKU",
+        "products": [
+          {
+            "product_key": "group:word",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "SKU",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:word",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:word",
+        "sku": "SKU",
+        "explicit": false,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:word",
+        "sku": "SKU",
+        "explicit": false,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "marker-lookalike-source",
+      "rationale": "A marker lookalike inside an exact identifier stays literal.",
+      "input": {
+        "query": "SKU ſKU-842Q",
+        "products": [
+          {
+            "product_key": "group:lookalike",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "ſKU-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:lookalike",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:lookalike",
+        "sku": "ſKU-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:lookalike",
+        "sku": "ſKU-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "ordered-source-list-conflict",
+      "rationale": "Equal repeated source fields in a different order are not agreeing offer evidence.",
+      "input": {
+        "query": "SKU ORDER-842Q",
+        "products": [
+          {
+            "product_key": "group:ordered",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "ORDER-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:ordered",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "params": [
+                    {
+                      "name": "source",
+                      "value": "A"
+                    },
+                    {
+                      "name": "source",
+                      "value": "B"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "product_key": "group:ordered",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "ORDER-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:ordered",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "params": [
+                    {
+                      "name": "source",
+                      "value": "B"
+                    },
+                    {
+                      "name": "source",
+                      "value": "A"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": null,
+        "sku": "ORDER-842Q",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "actual": {
+        "product_key": null,
+        "sku": "ORDER-842Q",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "third-row-source-conflict",
+      "rationale": "Two agreeing rows cannot outvote a third contradictory source row under the same key.",
+      "input": {
+        "query": "ORDER-842Q",
+        "products": [
+          {
+            "product_key": "group:ordered",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "ORDER-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:ordered",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "params": [
+                    {
+                      "name": "source",
+                      "value": "A"
+                    },
+                    {
+                      "name": "source",
+                      "value": "B"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "product_key": "group:ordered",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "ORDER-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:ordered",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "params": [
+                    {
+                      "name": "source",
+                      "value": "A"
+                    },
+                    {
+                      "name": "source",
+                      "value": "B"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          },
+          {
+            "product_key": "group:ordered",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "ORDER-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:ordered",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "params": [
+                    {
+                      "name": "source",
+                      "value": "B"
+                    },
+                    {
+                      "name": "source",
+                      "value": "A"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": null,
+        "sku": "ORDER-842Q",
+        "explicit": false,
+        "ambiguous": true
+      },
+      "actual": {
+        "product_key": null,
+        "sku": "ORDER-842Q",
+        "explicit": false,
+        "ambiguous": true
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "explicit-year-source-conflict",
+      "rationale": "The explicit year marker bypasses the bare-year guard but never source disagreement.",
+      "input": {
+        "query": "SKU 2038",
+        "products": [
+          {
+            "product_key": "group:year",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "2038",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:year",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {}
+              },
+              {
+                "sku": "2038",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:year",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "source": "conflicting-snapshot"
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": null,
+        "sku": "2038",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "actual": {
+        "product_key": null,
+        "sku": "2038",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "nested-source-equal",
+      "rationale": "Deeply equal provenance can retain a unique identity.",
+      "input": {
+        "query": "SKU MUT-842Q",
+        "products": [
+          {
+            "product_key": "group:mutable",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "MUT-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:mutable",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observations": [
+                    {
+                      "source": "feed:A",
+                      "date": "2026-11-24"
+                    }
+                  ]
+                }
+              },
+              {
+                "sku": "MUT-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:mutable",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observations": [
+                    {
+                      "source": "feed:A",
+                      "date": "2026-11-24"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:mutable",
+        "sku": "MUT-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:mutable",
+        "sku": "MUT-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    }
+  ],
+  "mutations": [
+    {
+      "id": "nested-mutation-agree",
+      "input": {
+        "query": "SKU MUT-842Q",
+        "products": [
+          {
+            "product_key": "group:mutable",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "MUT-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:mutable",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observations": [
+                    {
+                      "source": "feed:A",
+                      "date": "2026-11-24"
+                    }
+                  ]
+                }
+              },
+              {
+                "sku": "MUT-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:mutable",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observations": [
+                    {
+                      "source": "feed:A",
+                      "date": "2026-11-24"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:mutable",
+        "sku": "MUT-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:mutable",
+        "sku": "MUT-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "nested-mutation-conflict",
+      "input": {
+        "query": "SKU MUT-842Q",
+        "products": [
+          {
+            "product_key": "group:mutable",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "MUT-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:mutable",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observations": [
+                    {
+                      "source": "feed:A",
+                      "date": "2026-11-24"
+                    }
+                  ]
+                }
+              },
+              {
+                "sku": "MUT-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:mutable",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observations": [
+                    {
+                      "source": "feed:A",
+                      "date": "2026-11-25"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": null,
+        "sku": "MUT-842Q",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "actual": {
+        "product_key": null,
+        "sku": "MUT-842Q",
+        "explicit": true,
+        "ambiguous": true
+      },
+      "caller_unchanged": true
+    },
+    {
+      "id": "nested-mutation-restore",
+      "input": {
+        "query": "SKU MUT-842Q",
+        "products": [
+          {
+            "product_key": "group:mutable",
+            "name": "Synthetic review family",
+            "vendor": "",
+            "vendor_url": null,
+            "category_ids": [],
+            "category_path": [],
+            "product_type": "софт",
+            "variants": [
+              {
+                "sku": "MUT-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:mutable",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observations": [
+                    {
+                      "source": "feed:A",
+                      "date": "2026-11-24"
+                    }
+                  ]
+                }
+              },
+              {
+                "sku": "MUT-842Q",
+                "name": "Synthetic review offer",
+                "url": "https://example.test/offer/group:mutable",
+                "price": 137.0,
+                "oldprice": null,
+                "currency": "RUR",
+                "available": true,
+                "params": [],
+                "picture": null,
+                "vendor_code": null,
+                "description": "",
+                "raw_fields": {
+                  "observations": [
+                    {
+                      "source": "feed:A",
+                      "date": "2026-11-24"
+                    }
+                  ]
+                }
+              }
+            ],
+            "min_price": null,
+            "available": false,
+            "picture": null,
+            "description": "",
+            "raw_fields": {}
+          }
+        ]
+      },
+      "expected": {
+        "product_key": "group:mutable",
+        "sku": "MUT-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "actual": {
+        "product_key": "group:mutable",
+        "sku": "MUT-842Q",
+        "explicit": true,
+        "ambiguous": false
+      },
+      "caller_unchanged": true
+    }
+  ]
+}

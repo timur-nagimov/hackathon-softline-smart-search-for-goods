@@ -111,3 +111,29 @@ def test_a2_upsell_stays_upsell_without_os_proof():
     assert "не подтверждена" in " ".join(cards[0].reasons)
     cards, _ = verify(record(None), [item])
     assert cards[0].role == "upsell"
+
+
+def _verify_one(candidate):
+    astra = TaskRecord("антивирус для astra linux", "category", category="антивирус",
+                       constraints=Constraints(os="Astra Linux"))
+    cards, _ = verify(astra, [candidate])
+    return cards[0]
+
+
+def test_r1_category_does_not_certify_windows_selected_sku():
+    card = _verify_one({
+        "product_key": "selected-win", "title": "Антивирус для Astra Linux SE",
+        "category": "Антивирус для Astra Linux SE", "selected_sku": "win",
+        "variants": [{"sku": "win", "name": "Антивирус для Windows", "description": ""}],
+    })
+    assert card.checks["os"] != "match"
+
+
+@pytest.mark.parametrize("candidate", [
+    {"product_key": "q", "title": "Антивирус для Astra Linux SE?"},
+    {"product_key": "p", "title": "Антивирус для Astra Linux SE (планируется)"},
+    {"product_key": "u", "title": "Антивирус",
+     "params": [{"name": "Платформа", "value": "Astra Linux SE unsupported"}]},
+])
+def test_r2_unresolved_or_negative_wording_is_not_certified(candidate):
+    assert _verify_one(candidate).checks["os"] == "unknown"

@@ -246,7 +246,15 @@ _LIST_SEGMENT = re.compile(
     flags=re.IGNORECASE,
 )
 _LIST_ITEM_DOUBT = re.compile(
-    r"\b(?:не|нет|кроме|без|только|эмуляц\w*|через|not|no|except|without|only|wine|via)\b",
+    r"\b(?:не|нет|кроме|без|только|эмуляц\w*|через|not|no|except|without|only|wine|via)\b|"
+    r"unsupported|unavailable|planned|soon|beta|deprecated|"
+    r"недоступ\w*|планир\w*|скоро|разработк\w*|бета|устарел\w*|снят\w*|тестир\w*",
+    flags=re.IGNORECASE,
+)
+# Words that may follow an OS name inside one list item without changing its meaning.
+_ITEM_EXTRA = re.compile(
+    r"(?:se|special|edition|linux|ос|os|сн|cn|x86(?:-64)?|x64|arm\w*|(?:32|64)-?bit|"
+    r"[a-zа-я]*[\d.]+|и|and|смоленск|орел|орёл|воронеж|ленинград|особого|назначения|-|–)",
     flags=re.IGNORECASE,
 )
 
@@ -269,13 +277,19 @@ def _listed(names: list[str], lists: list[str]) -> bool:
                       if re.search(rf"(?<!\w)(?:{pattern})(?!\w)", item, flags=re.IGNORECASE)}
             # 'Astra Linux' contains no second platform; 'mac' alone is macOS.
             if len(owners) == 1:
-                found |= owners
+                (owner,) = owners
+                rest = re.sub(rf"(?<!\w)(?:{_OS_PATTERNS[owner]})(?!\w)", " ", item,
+                              flags=re.IGNORECASE)
+                words = re.findall(r"[^\s«»\"()]+", rest)
+                if all(_ITEM_EXTRA.fullmatch(word) for word in words):
+                    found |= owners
     return all(name in found for name in names)
 
 
 _TITLE_DOUBT = re.compile(
     r"\b(?:не|нет|кроме|без|вместо|замен\w*|аналог\w*|миграц\w*|перенос\w*|эмуляц\w*|"
-    r"not|no|except|without|instead|migration|emulat\w*|vs|versus)\b",
+    r"not|no|except|without|instead|migration|emulat\w*|vs|versus|planned|soon|"
+    r"unsupported|beta|планир\w*|скоро|разработк\w*|недоступ\w*|бета|устарел\w*|снят\w*)\b",
     flags=re.IGNORECASE,
 )
 
@@ -289,7 +303,7 @@ def _titled(names: list[str], text: str) -> bool:
     if len(names) != 1 or names[0] not in _OS_PATTERNS:
         return False
     text = re.sub(r"[«»\"“”]", " ", text)
-    if _TITLE_DOUBT.search(text):
+    if "?" in text or _TITLE_DOUBT.search(text):
         return False
     pattern = _OS_PATTERNS[names[0]]
     # Cyrillic and Latin spellings of 'ОС' and 'СН' both occur in titles.
@@ -344,7 +358,11 @@ def _platform(requested: str, item: dict, *, infer_mismatch: bool = True) -> str
                  if platform_status([os], [], selected_title=category) == "match"}
     if result == "unknown" and _listed(names, lists):
         result = "match"
-    elif result == "unknown" and (_titled(names, title) or _titled(names, _category(item))):
+    elif result == "unknown" and (
+        _titled(names, title)
+        # A category never certifies a selected SKU that states its own platform.
+        or (not source_mentions and not known and _titled(names, _category(item)))
+    ):
         # A typed list that says more than generic Linux or an architecture
         # (another OS, hedged or unresolved wording) outweighs the title.
         generic = re.compile(

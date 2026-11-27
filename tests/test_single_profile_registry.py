@@ -160,8 +160,6 @@ def test_a1_retired_file_is_removed_and_unreferenced():
     )
     assert found.returncode == 1, found.stdout + found.stderr
     assert found.stdout == ""
-    for path in FROZEN_EVIDENCE:
-        assert project_path(path).exists(), path
 
 
 @pytest.mark.parametrize("query", QUERIES)

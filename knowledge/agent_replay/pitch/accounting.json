@@ -1,20 +1,20 @@
 {
   "recorded_at": "2026-11-27T22:39:17.430163+00:00",
   "model": "gpt://b1gior9ks9q2nh5h1vgg/qwen3.6-35b-a3b/latest",
-  "status": "partial_owner_stop_7169",
+  "status": "partial_owner_stop_7193_latency",
   "tariffs_rub_per_1k": {
     "input": "0.2",
     "cached_input": "0.05",
     "output": "0.3"
   },
   "successful_live_usage": {
-    "prompt_tokens": 12946,
+    "prompt_tokens": 21759,
     "cached_tokens": 1408,
-    "completion_tokens": 1626
+    "completion_tokens": 2780
   },
-  "new_successful_cost_rub": "2.8658",
+  "new_successful_cost_rub": "4.9746",
   "historical_successful_cost_rub": "15.464",
-  "total_successful_cost_rub": "18.3298",
+  "total_successful_cost_rub": "20.4386",
   "records": [
     {
       "key": "10449b9eae6493cf9b39cac5d3eb135d3aa262997e9d6e8541339c942c0f33ef",
@@ -25,12 +25,36 @@
       "cost_rub": "0.4911"
     },
     {
+      "key": "2bd6f64ea1eb0eb855cc0a1eb29520c24e69054c5098db2cc27ce9ebc793988c",
+      "prompt_tokens": 3346,
+      "cached_tokens": 0,
+      "completion_tokens": 107,
+      "latency_ms": 1966.06479199545,
+      "cost_rub": "0.7013"
+    },
+    {
+      "key": "34871b6d945fa44d08902ec5cb32bb53e0da4b9fdb0d94a6e0f6ebca0ae5816a",
+      "prompt_tokens": 983,
+      "cached_tokens": 0,
+      "completion_tokens": 364,
+      "latency_ms": 2038.6246249981923,
+      "cost_rub": "0.3058"
+    },
+    {
       "key": "39bbe3b7c929911e16fddbd5f29dd78df182cdb3b9f7e25f92a397e452e8cda0",
       "prompt_tokens": 3341,
       "cached_tokens": 0,
       "completion_tokens": 134,
       "latency_ms": 1940.2392500051064,
       "cost_rub": "0.7084"
+    },
+    {
+      "key": "3d7bd5a18413f18079eaa1c8b13a881204af5faac36f241ea384e9fe866d3231",
+      "prompt_tokens": 1140,
+      "cached_tokens": 0,
+      "completion_tokens": 552,
+      "latency_ms": 3338.347375000012,
+      "cost_rub": "0.3936"
     },
     {
       "key": "6dc14e6916b10c56e4f8722701ca8170e6218e7f4aa1bc3a84d06f773ad83c98",
@@ -49,6 +73,14 @@
       "cost_rub": "0.405"
     },
     {
+      "key": "83b2fcdd82416267a1797f593a7ba5ebf6d4d353d9f23dc12ad7ded201b6dfea",
+      "prompt_tokens": 3344,
+      "cached_tokens": 0,
+      "completion_tokens": 131,
+      "latency_ms": 2213.1974170042668,
+      "cost_rub": "0.7081"
+    },
+    {
       "key": "936694d5b73d47887e54d32f78d2b4426380ce726e6396390aa8f72da9737c42",
       "prompt_tokens": 3338,
       "cached_tokens": 0,
@@ -65,5 +97,7 @@
       "cost_rub": "0.4315"
     }
   ],
-  "note": "Six successful responses include two from interrupted row 11, absent from recording_passes. Provider invoice not reconciled. In-flight or otherwise unreturned provider billing is unknown."
+  "note": "Ten successful responses include two from interrupted row 11 and two from interrupted row 13. Their cost is absent from manifest recording_passes. Continuation raw usage/date/latency is in continuation.json. Provider invoice not reconciled; previous in-flight or otherwise unreturned billing remains unknown.",
+  "continuation_successful_cost_rub": "2.1088",
+  "initial_qwen_successful_cost_rub": "2.8658"
 }

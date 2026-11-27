@@ -136,3 +136,52 @@ def test_a3_successful_spend_uses_recorded_cached_usage_and_keeps_history(manife
         "new_successful_cost_rub", "historical_successful_cost_rub", "total_successful_cost_rub"
     ):
         assert f"`{key}`: {accounting[key]}" in report
+
+
+def test_a2_continuation_preserves_completed_rows_and_original_response_bytes(manifest):
+    continuation = json.loads((PITCH / "continuation.json").read_text())
+    assert continuation["git_revision"] == manifest["git_revision"]
+    expected_rows = continuation["preserved_completed_rows_sha256"]
+    assert len(expected_rows) == 10
+    for row, expected in zip(
+        manifest["queries"][:10], expected_rows, strict=True
+    ):
+        actual = hashlib.sha256(
+            json.dumps(row, ensure_ascii=False, sort_keys=True).encode()
+        ).hexdigest()
+        assert actual == expected
+    assert len(continuation["preserved_response_sha256"]) == 6
+    for key, expected in continuation["preserved_response_sha256"].items():
+        path = PITCH / "responses" / f"{key}.json"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected
+
+
+def test_a3_continuation_retains_raw_usage_and_stops_on_owner_latency_limit():
+    continuation = json.loads((PITCH / "continuation.json").read_text())
+    accounting = json.loads((PITCH / "accounting.json").read_text())
+    events = [event for event in continuation["events"] if "usage" in event]
+    assert len(events) == 4
+    cost = Decimal(0)
+    prices = {key: Decimal(value) for key, value in accounting["tariffs_rub_per_1k"].items()}
+    for event in events:
+        path = PITCH / "responses" / f"{event['key']}.json"
+        response = json.loads(path.read_text())["response"]
+        usage = event["usage"]
+        assert usage["prompt_tokens"] == response["prompt_tokens"]
+        assert usage["completion_tokens"] == response["completion_tokens"]
+        cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
+        assert cached == response["cached_tokens"]
+        cost += (
+            (usage["prompt_tokens"] - cached) * prices["input"]
+            + cached * prices["cached_input"]
+            + usage["completion_tokens"] * prices["output"]
+        ) / 1000
+    assert cost == Decimal(accounting["continuation_successful_cost_rub"])
+    assert Decimal(accounting["initial_qwen_successful_cost_rub"]) + cost == Decimal(
+        accounting["new_successful_cost_rub"]
+    )
+    stop = continuation["stop"]
+    assert stop["limit_ms"] == 3000
+    assert stop["latency_ms"] > stop["limit_ms"]
+    assert stop["exit_code"] == 86
+    assert events[-1]["key"] == stop["key"]

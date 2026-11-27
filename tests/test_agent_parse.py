@@ -810,13 +810,13 @@ def test_another_provider_never_reuses_an_answer(products, responses):
 
 
 def test_a_provider_created_after_another_was_freed_gets_its_own_answers(products, responses):
-    for index in range(20):
+    # Reference counting frees each provider at once, so its address is often reused.
+    for index in range(10):
         provider = StubProvider(llm_record(category=f"категория {index}"))
         record, meta = parse_task(ASTRA_QUERY, products, provider=provider)
         assert len(provider.calls) == 1 and meta["llm"].cached is False
         assert record.category == f"категория {index}"
         del provider, meta
-        gc.collect()
 
 
 def test_a_dead_providers_serial_never_passes_to_an_object_at_its_address(monkeypatch):

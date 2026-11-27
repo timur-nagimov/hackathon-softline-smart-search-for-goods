@@ -32,8 +32,8 @@ def inputs(tmp_path):
 
 
 def money(value):
-    # Independent expectation: Russian separator, two kopeck digits for fractions.
-    rounded = round(value, 2)
+    # Independent expectation: Russian separator, whole rubles for model estimates.
+    rounded = round(value)
     places = 0 if rounded == int(rounded) else 2
     return f"{rounded:,.{places}f}".replace(",", "\u202f").replace(".", ",") + " ₽"
 

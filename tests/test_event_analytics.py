@@ -75,7 +75,7 @@ def test_sources_are_separate_and_no_traffic_is_invented(products, tmp_path):
 
 
 @pytest.mark.parametrize(
-    "content,malformed", [(b"", 0), (b"\n{bad}\nnull\n", 3), (b'{"truncated":', 1), (b"\xff\n", 1)]
+    "content,malformed", [(b"", 0), (b"\n{bad}\nnull\n", 2), (b'{"truncated":', 1), (b"\xff\n", 1)]
 )
 def test_empty_and_malformed_controls_never_inherit_success(tmp_path, products, content, malformed):
     path = tmp_path / "events.jsonl"

@@ -1,0 +1,461 @@
+{
+  "group:121231": {
+    "name": "Astra Linux Special Edition",
+    "vendor": "Группа Астра",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "482091",
+    "example_url": "https://store.softline.ru/astralinux/tc1000x8600digsktws00-pr12-482091/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:161788": {
+    "name": "Microsoft Office Standard 2019",
+    "vendor": "Microsoft Corporation",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "3040",
+    "example_url": "https://store.softline.ru/microsoft/021-05426-3040/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:165644": {
+    "name": "Операционная система РЕД ОС",
+    "vendor": "РЕД СОФТ",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "447373",
+    "example_url": "https://store.softline.ru/redsoft/redvirt-sup-vm-std-std-bdl-0224-447373/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:16940": {
+    "name": "MDaemon Messaging Server",
+    "vendor": "MDaemon Technologies, Ltd.",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "19574",
+    "example_url": "https://store.softline.ru/alt-n-technologies-ltd/-19574/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:169704": {
+    "name": "Microsoft 365 бизнес стандарт",
+    "vendor": "Microsoft Corporation",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "335766",
+    "example_url": "https://store.softline.ru/microsoft/-335766/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:173614": {
+    "name": "Кибер Бэкап Стандартная редакция",
+    "vendor": "Киберпротект",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "418697",
+    "example_url": "https://store.softline.ru/cyberprotect/ps16nl-418697/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:173615": {
+    "name": "Кибер Бэкап Расширенная редакция",
+    "vendor": "Киберпротект",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "418698",
+    "example_url": "https://store.softline.ru/cyberprotect/pa16nl-418698/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:222227": {
+    "name": "«Р7-Офис» для юридических лиц",
+    "vendor": "АО «Р7",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "267672",
+    "example_url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:22268": {
+    "name": "Программа КриптоПро CSP 5.0",
+    "vendor": "КриптоПро",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "25266",
+    "example_url": "https://store.softline.ru/kripto-pro/-25266/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:281974": {
+    "name": "Microsoft Windows Server Datacenter 2022",
+    "vendor": "Microsoft Corporation",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "345105",
+    "example_url": "https://store.softline.ru/microsoft/9ea-01285-345105/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:294539": {
+    "name": "Microsoft Windows Server Essentials 2022",
+    "vendor": "Microsoft Corporation",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "360283",
+    "example_url": "https://store.softline.ru/microsoft/g3s-01361-360283/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:300944": {
+    "name": "OfficeSuite Business",
+    "vendor": "MobiSystems",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "473751",
+    "example_url": "https://store.softline.ru/mobilesystems/ofs-bus-1-473751/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:306539": {
+    "name": "AnyDesk",
+    "vendor": "AnyDesk",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "402265",
+    "example_url": "https://store.softline.ru/anydesk/-402265/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:325675": {
+    "name": "PRO32 Endpoint Security Advanced",
+    "vendor": "PRO32",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "398794",
+    "example_url": "https://store.softline.ru/pro32/pro32-psa-ns-1-142-398794/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:329406": {
+    "name": "PRO32 Endpoint Security Standard",
+    "vendor": "PRO32",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "398991",
+    "example_url": "https://store.softline.ru/pro32/pro32-pss-ns-1-81-398991/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:33846": {
+    "name": "RMS Удаленный доступ 7.1",
+    "vendor": "TektonIT",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "173820",
+    "example_url": "https://store.softline.ru/tektonit/-173820/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:344604": {
+    "name": "МойОфис Стандартный 3",
+    "vendor": "МойОфис",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "420216",
+    "example_url": "https://store.softline.ru/ncloudtech/x3-std-nb-lnl-a-420216/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:360667": {
+    "name": "RuDesktop",
+    "vendor": "RuDesktop",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "487234",
+    "example_url": "https://store.softline.ru/peredovietechnologii/lrd2501-487234/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:3761": {
+    "name": "Kaspersky Small Office Security",
+    "vendor": "Лаборатория Касперского",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "248970",
+    "example_url": "https://store.softline.ru/kaspersky/kl4141rcefs-248970/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:391338": {
+    "name": "Microsoft Office 2024 для дома и бизнеса",
+    "vendor": "Microsoft Corporation",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "473582",
+    "example_url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:3935": {
+    "name": "Kaspersky Endpoint Security для бизнеса Расширенный",
+    "vendor": "Лаборатория Касперского",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "4844",
+    "example_url": "https://store.softline.ru/kaspersky/kl8069rmzzz-4844/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:394683": {
+    "name": "MDaemon",
+    "vendor": "MDaemon Technologies, Ltd.",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "477649",
+    "example_url": "https://store.softline.ru/alt-n-technologies-ltd/-477649/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:3953": {
+    "name": "Kaspersky Endpoint Security для бизнеса Стандартный",
+    "vendor": "Лаборатория Касперского",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "4925",
+    "example_url": "https://store.softline.ru/kaspersky/kl8067rmzzz-4925/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:4069": {
+    "name": "Dr.Web Desktop Security Suite",
+    "vendor": "Доктор Веб",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "5317",
+    "example_url": "https://store.softline.ru/drweb/lbw-bk-12m-10-a3-5317/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:407730": {
+    "name": "Альт Рабочая станция 11",
+    "vendor": "BaseALT",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "494452",
+    "example_url": "https://store.softline.ru/basealt/alt11-0100w1-494452/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:410395": {
+    "name": "Настольный офис",
+    "vendor": "МойОфис",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "497393",
+    "example_url": "https://store.softline.ru/ncloudtech/n-dskoff-bu-n-s1-l12u12-st-497393/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:414326": {
+    "name": "МТС Линк Optimum 30",
+    "vendor": "МТС Линк",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "535950",
+    "example_url": "https://store.softline.ru/webinar/-535950/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:433180": {
+    "name": "ContentReader PDF 16 Business",
+    "vendor": "Content AI (ООО «Контент ИИ», ранее ABBYY Россия)",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "525816",
+    "example_url": "https://store.softline.ru/contentai/cr16-bcs1-v11-525816/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:433206": {
+    "name": "ContentReader PDF 16 Standard",
+    "vendor": "Content AI (ООО «Контент ИИ», ранее ABBYY Россия)",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "525822",
+    "example_url": "https://store.softline.ru/contentai/cr16-sds1-525822/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:433210": {
+    "name": "ContentReader PDF 16 Corporate",
+    "vendor": "Content AI (ООО «Контент ИИ», ранее ABBYY Россия)",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "525824",
+    "example_url": "https://store.softline.ru/contentai/cr16-cds1-525824/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:437421": {
+    "name": "MaxPatrol Endpoint Protection Platform",
+    "vendor": "Positive Technologies",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "531243",
+    "example_url": "https://store.softline.ru/positive-technologies/pt-mxepp-ep-1-50-531243/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:444870": {
+    "name": "Кибер Бэкап Старт",
+    "vendor": "Киберпротект",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "539763",
+    "example_url": "https://store.softline.ru/cyberprotect/bss1pc0gb-1y-sub-539763/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:447242": {
+    "name": "МТС Линк Стандарт",
+    "vendor": "МТС Линк",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "541589",
+    "example_url": "https://store.softline.ru/webinar/-541589/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:447243": {
+    "name": "МТС Линк Про",
+    "vendor": "МТС Линк",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "541591",
+    "example_url": "https://store.softline.ru/webinar/-541591/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:46421": {
+    "name": "Эшелон «СКАНЕР-ВС»",
+    "vendor": "НПО «Эшелон",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "486957",
+    "example_url": "https://store.softline.ru/npo-echelon/scaner-vs-7-256-e-f-486957/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:50590": {
+    "name": "TrueConf Server",
+    "vendor": "TrueConf",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "51167",
+    "example_url": "https://store.softline.ru/trueconf/-51167/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:61032": {
+    "name": "Программный комплекс «ЛИССИ-CSP»",
+    "vendor": "ЛИССИ-Софт",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "224215",
+    "example_url": "https://store.softline.ru/lissisoft/-224215/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:65743": {
+    "name": "Облачная платформа Microsoft 365 Business Basic",
+    "vendor": "Microsoft Corporation",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "63955",
+    "example_url": "https://store.softline.ru/microsoft/aaa-10647-63955/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "group:68266": {
+    "name": "Signal-COM CSP",
+    "vendor": "SignalCOM",
+    "product_type": "софт",
+    "complete_server": false,
+    "example_sku": "455757",
+    "example_url": "https://store.softline.ru/signalcom/-455757/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/": {
+    "name": "Микросервер DEPO Stream 1040C2X",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "531625",
+    "example_url": "https://store.softline.ru/depo/1040c2x-op-n3060-4gb3sl1-1dt240-cc-4glan-bkt-car1s-531625/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/3470e2a-6-467607/": {
+    "name": "Rack-сервер DEPO Storm 3470E2A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "467607",
+    "example_url": "https://store.softline.ru/depo/3470e2a-6-467607/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/3470e2a-7-467608/": {
+    "name": "Rack-сервер DEPO Storm 3470E2A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "467608",
+    "example_url": "https://store.softline.ru/depo/3470e2a-7-467608/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/3470e2a-8-467609/": {
+    "name": "Rack-сервер DEPO Storm 3470E2A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "467609",
+    "example_url": "https://store.softline.ru/depo/3470e2a-8-467609/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/3470s2a-1-438239/": {
+    "name": "Rack-сервер DEPO Storm 3470S2A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "438239",
+    "example_url": "https://store.softline.ru/depo/3470s2a-1-438239/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/3470s2a-2-438240/": {
+    "name": "Rack-сервер DEPO Storm 3470S2A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "438240",
+    "example_url": "https://store.softline.ru/depo/3470s2a-2-438240/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/3470s2a-3-438241/": {
+    "name": "Rack-сервер DEPO Storm 3470S2A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "438241",
+    "example_url": "https://store.softline.ru/depo/3470s2a-3-438241/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/3470z1a-4-467610/": {
+    "name": "Rack-сервер DEPO Storm 3470Z1A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "467610",
+    "example_url": "https://store.softline.ru/depo/3470z1a-4-467610/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/depo-storm-3470g2a-528224/": {
+    "name": "Rack-сервер DEPO Storm 3470G2A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "528224",
+    "example_url": "https://store.softline.ru/depo/depo-storm-3470g2a-528224/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/depo-storm-3470u1a-528223/": {
+    "name": "Rack-сервер DEPO Storm 3470U1A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "528223",
+    "example_url": "https://store.softline.ru/depo/depo-storm-3470u1a-528223/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/depo/depo-storm-3470z1a-528225/": {
+    "name": "Rack-сервер DEPO Storm 3470Z1A",
+    "vendor": "DEPO",
+    "product_type": "электроника",
+    "complete_server": true,
+    "example_sku": "528225",
+    "example_url": "https://store.softline.ru/depo/depo-storm-3470z1a-528225/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  },
+  "url:https://store.softline.ru/terramaster/t9-500-pro-542149/": {
+    "name": "TerraMaster T9-500 Pro tower NAS 10C 1,7(4,7)Ghz/16Gb(64)/RAID0,1,10,5,6,JBOD,TRAID/up to 9 HS SATA(3,5' or 2,5')/2xM.2",
+    "vendor": "TerraMaster",
+    "product_type": "электроника",
+    "complete_server": false,
+    "example_sku": "542149",
+    "example_url": "https://store.softline.ru/terramaster/t9-500-pro-542149/",
+    "source_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
+  }
+}

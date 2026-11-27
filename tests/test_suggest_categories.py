@@ -1,6 +1,8 @@
 """Leaf-category suggestions through HTTP and the in-process entry point."""
 
 from pathlib import Path
+from statistics import median
+from time import sleep
 
 import pytest
 from fastapi.testclient import TestClient
@@ -111,11 +113,44 @@ def test_a2_leaf_vocabulary_preserves_other_groups(catalogue, monkeypatch, query
         assert with_categories[group] == without_categories[group]
 
 
-def test_a2_fixture_benchmark_p95(catalogue):
-    queries = (
-        *SUGGEST_QUERIES, "Принтеры и МФ", "Ghbynths", "Принтреы", "Ноут", "Сканеры шт", "qzxv"
-    )
-    result = measure(lambda q: suggest(q, catalogue), queries, iterations=10, warmup=2)
-    assert result["p95_ms"] < 50, result
-    assert all(stats["p95_ms"] < 50 for stats in result["per_query"].values()), result
-    print(f"Fixture suggest p95: {result['p95_ms']:.3f} ms ({result['samples']} calls)")
+FIXTURE_BENCHMARK_QUERIES = (
+    *SUGGEST_QUERIES, "Принтеры и МФ", "Ghbynths", "Принтреы", "Ноут", "Сканеры шт", "qzxv"
+)
+
+
+@pytest.fixture(scope="module")
+def warmed_catalogue(catalogue):
+    # Catalogue parsing, vocabulary loading and first calls are outside the timing gate.
+    for query in FIXTURE_BENCHMARK_QUERIES:
+        module.suggest(query, catalogue)
+    return catalogue
+
+
+def test_a2_fixture_benchmark_p95(warmed_catalogue):
+    # Three bounded repeats tolerate an isolated scheduler stall on loaded xdist runners.
+    # Keep wall time: process CPU time would hide blocking regressions such as sleep/I/O.
+    results = [
+        measure(lambda q: module.suggest(q, warmed_catalogue), FIXTURE_BENCHMARK_QUERIES,
+                iterations=10, warmup=2)
+        for _ in range(3)
+    ]
+    overall_p95 = median(result["p95_ms"] for result in results)
+    for query in FIXTURE_BENCHMARK_QUERIES:
+        p95 = median(result["per_query"][query]["p95_ms"] for result in results)
+        assert p95 < 50, {"query": query, "median_p95_ms": p95, "repeats": results}
+    assert overall_p95 < 50, results
+    print(f"Fixture suggest median p95: {overall_p95:.3f} ms (3 warmed repeats)")
+
+
+def test_a2_fixture_benchmark_rejects_one_slow_query(warmed_catalogue, monkeypatch):
+    original = module.suggest
+
+    def slow_suggest(query, *args, **kwargs):
+        # The per-query gate must identify this regression in every measurement batch.
+        if query == "qzxv":
+            sleep(0.060)
+        return original(query, *args, **kwargs)
+
+    monkeypatch.setattr(module, "suggest", slow_suggest)
+    with pytest.raises(AssertionError, match="'query': 'qzxv'"):
+        test_a2_fixture_benchmark_p95(warmed_catalogue)

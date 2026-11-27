@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 
+from search.duration_evidence import duration_status
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
@@ -226,33 +227,14 @@ def _capacity(variant: Variant, key: str) -> tuple[int, int] | None:
 
 
 def _duration_status(variant: Variant, requested: int) -> str:
-    # Preserve raw decimal separators: normalization can erase a leading dot or
-    # comma. Only a complete integer with a recognized term unit proves months.
+    # Keep each selected-SKU assertion raw and independent, including repeated
+    # fields, units and title exclusions. Family and sibling evidence is not proof.
     values = [
         p["value"] + " " + (p.get("unit") or "")
         for p in variant.params
         if normalize(p["name"]) == "срок действия"
-        and (p["value"] + (p.get("unit") or "")).strip()
-    ] or [variant.name]
-    observed = set()
-    fractional = False
-    perpetual = False
-    for value in values:
-        value = value.casefold()
-        perpetual |= "бессроч" in value or "perpetual" in value
-        for number, unit in re.findall(
-            r"(?<![\w.,+/\-])(\d+(?:[.,]\d+)*|[.,]\d+)\s*"
-            r"(мес(?:яц(?:а|ев|ы)?)?|months?|год(?:а|ов)?|лет|years?)\b", value
-        ):
-            if "." in number or "," in number:
-                fractional = True
-                continue
-            observed.add(int(number) * (1 if unit.startswith(("мес", "month")) else 12))
-    if perpetual or observed - {requested}:
-        return "conflict"
-    if observed and not fractional:
-        return "match"
-    return "unknown"
+    ]
+    return duration_status(requested, values, identity_title=variant.name)
 
 
 def _constraint_status(variant: Variant, constraints: dict) -> dict[str, str]:

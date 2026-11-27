@@ -34,7 +34,7 @@ def read_set():
 
 
 def split(query_id):
-    return "dev" if int(hashlib.sha256(query_id.encode()).hexdigest(), 16) % 10 < 4 else "test"
+    return "dev" if int(hashlib.sha256(query_id.encode()).hexdigest(), 16) % 100 < 40 else "test"
 
 
 def test_a1_schema_coverage_and_labels():
@@ -95,12 +95,12 @@ def test_a1_known_defects_have_specific_guards():
 def test_a1_split_and_file_hashes():
     rows, manifest = read_set()
     assert manifest["split_algorithm"] == (
-        "int(sha256(id UTF-8).hexdigest(), 16) % 10 < 4 => dev; else test"
+        "int(sha256(id UTF-8).hexdigest(), 16) % 100 < 40 => dev; else test"
     )
     expected = {name: sorted(row["id"] for row in rows if split(row["id"]) == name)
                 for name in ("dev", "test")}
     assert manifest["splits"] == expected
-    assert 0.30 <= len(expected["dev"]) / len(rows) <= 0.50
+    assert 0.35 <= len(expected["dev"]) / len(rows) <= 0.45
     assert manifest["frozen"] is True
     assert set(manifest["files"]) == {"queries.csv", "README.md", "catalogue_labels.json"}
     for filename, expected_hash in manifest["files"].items():
@@ -124,6 +124,12 @@ def test_a1_label_keys_are_fixture_backed_or_explicitly_full_catalogue_only():
             assert label["name"] and label["vendor"] and label["example_sku"]
             assert label["source_sha256"] == manifest["catalogue"]["sha256"]
             assert label["example_url"].startswith("https://store.softline.ru/")
+            rules = json.loads(row["unsuitable_rules"])
+            assert label["product_type"] == rules["required_product_type"]
+            assert all(not re.search(pattern, label["vendor"], re.I)
+                       for pattern in rules["excluded_vendor_patterns"])
+            if rules["require_complete_server"]:
+                assert label["complete_server"] is True
     assert set(labels) == used
 
 
@@ -131,7 +137,7 @@ def test_a1_label_keys_are_fixture_backed_or_explicitly_full_catalogue_only():
 def test_a1_split_is_order_independent(query_id):
     # Independent byte-level oracle, including a non-ASCII id of our own.
     value = int.from_bytes(hashlib.sha256(query_id.encode("utf-8")).digest(), "big")
-    assert split(query_id) == ("dev" if value % 10 < 4 else "test")
+    assert split(query_id) == ("dev" if value % 100 < 40 else "test")
 
 
 def test_a2_provenance_and_pre_output_labelling():

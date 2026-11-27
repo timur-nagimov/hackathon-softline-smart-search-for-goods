@@ -80,7 +80,7 @@ eligible families in the snapshot. That is a product/catalogue limitation to exp
 ## Split, hashes and use
 
 `manifest.json` freezes the split by ID alone:
-`int(sha256(id UTF-8).hexdigest(), 16) % 10 < 4` selects dev, otherwise test.
+`int(sha256(id UTF-8).hexdigest(), 16) % 100 < 40` selects dev, otherwise test.
 The explicit ID lists are sorted. Hashing does not depend on row ordering or search output.
 The manifest records SHA-256 of queries.csv, README.md and catalogue_labels.json. It cannot
 hash itself without a circular definition; its committed Git blob is the manifest's identity.

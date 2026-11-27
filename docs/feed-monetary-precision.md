@@ -198,3 +198,22 @@ The subsequent full `bash scripts/check.sh` at `99b8b72` exited 0: **Ruff passed
 all 103 monetary tests and unchanged fetch semantic tests. The log is retained at
 `data/feed-monetary-precision-check/underscore-check.log`; the six failing pre-fix
 controls remain in `underscore-before.log` in the same ignored directory.
+
+## Timeout-only hub refusal and single retry
+
+Hub submission S-1436 was refused after its 600-second check timeout; the reported
+output reached 85% without assertion failures. The prior complete local full check
+above remains passing. Main-only integration commits did not change the monetary
+implementation, its tests, the check script or the locked dependencies.
+
+A local full check started at `9f0b449` before lead rule #5996 arrived. The runner
+restart interrupted it: its session is unavailable and the retained
+`timeout-retry-check.log` ends at 45% without a terminal result. This run is
+**unverified**, not a pass. No further full check was launched. Following #5996,
+current main `91f651d` merged as `e526c74`; focused monetary plus unchanged fetch
+semantic/feed/XML checks passed **178 tests in 17.29s**, owned-file Ruff passed,
+and `git diff --check` was clean. The focused log is
+`data/feed-monetary-precision-check/timeout-retry-focused.log`.
+
+This is the single timeout retry allowed by #5975. A second timeout-only hub
+refusal requires blocking on check-performance task T-1530, preserving all tests.

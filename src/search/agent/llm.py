@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import tempfile
 import threading
 import time
@@ -28,6 +29,8 @@ from search.agent.contracts import (
 # Shared across provider instances: stalled OS resolvers cannot be cancelled.
 # No work queue, default executor, or non-daemon shutdown joins are used.
 _REQUEST_SLOTS = threading.BoundedSemaphore(4)
+# Folder/project identifiers only: no whitespace, separators or header injection.
+_PROJECT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
 
 
 def _remaining(deadline: float) -> float:
@@ -94,9 +97,18 @@ class OpenAICompatibleProvider:
         price_out_rub_per_1k: float = 0.0,
         *,
         timeout_s: float = 3.0,
+        project: str | None = None,
     ):
+        # None sends no OpenAI-Project header; any explicit value must be an identifier.
+        if project is not None and (
+            not isinstance(project, str)
+            or not _PROJECT.fullmatch(project)
+            or (api_key and api_key in project)
+        ):
+            raise LLMError("Invalid LLM project: use a folder or project ID")
         self.url = url.rstrip("/") + "/chat/completions"
         self.model = model
+        self.project = project
         self._api_key = api_key
         self.timeout_s = _positive(timeout_s, "timeout")
         self.price_in_rub_per_1k = _positive(price_in_rub_per_1k, "input price", zero=True)
@@ -124,13 +136,16 @@ class OpenAICompatibleProvider:
                 },
             },
         }
+        headers = {"Authorization": "Bearer " + self._api_key}
+        if self.project is not None:
+            headers["OpenAI-Project"] = self.project
         try:
             with httpx.Client(timeout=_remaining(deadline), trust_env=False) as client:
                 for attempt in range(2):
                     response = client.post(
                         self.url,
                         json=payload,
-                        headers={"Authorization": "Bearer " + self._api_key},
+                        headers=headers,
                         timeout=_remaining(deadline),
                     )
                     _remaining(deadline)
@@ -334,6 +349,7 @@ def get_provider(env: Mapping[str, str] = os.environ) -> Provider | None:
         _positive(env.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"), "input price", zero=True),
         _positive(env.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"), "output price", zero=True),
         timeout_s=_positive(env.get("SEARCH_LLM_TIMEOUT_S", "3"), "timeout"),
+        project=env.get("SEARCH_LLM_PROJECT") or None,
     )
     record = env.get("SEARCH_LLM_RECORD") == "1"
     if record or "SEARCH_LLM_REPLAY_DIR" in env:

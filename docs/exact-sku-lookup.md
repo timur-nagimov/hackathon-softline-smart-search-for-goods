@@ -143,3 +143,21 @@ All 68 helper tests passed within that run. No source or test changes were neede
 
 The whole owned diff was reviewed and `git diff origin/main --check` passed.
 T-1287 still owns the application integration described above.
+
+## Validation after T-1443, 2026-11-27
+
+Attempt T-1376-e2-a4 merged `origin/main` at
+`19b19ae` into `4c9116ddfef2b1feaad86020f21fd4b8d74fc300` and ran
+`bash scripts/install.sh` successfully to install the updated committed lock.
+One unfiltered `bash scripts/check.sh` then exited 0: Ruff passed and all
+**7,109 tests passed** in 467.39 s, including the 68 helper tests. The command
+took 472.55 s under Python 3.15.0, pytest 9.2.0 and three xdist workers, with
+three existing Starlette deprecation warnings. The ignored log is
+`data/exact-sku-check/restart-a4.log`.
+
+This verifies A1's original fixture identities and order-independent novel
+identifiers, and A2's absent/partial/longer requests, ambiguity, bare-token
+guards and unchanged caller data against current main. Source and tests needed
+no changes. The whole owned diff was reviewed and passed `git diff --check`.
+S-1343's earlier hub refusal was a 600-second timeout; this run uses T-1443's
+merged check optimization. Rank/API integration remains T-1287's responsibility.

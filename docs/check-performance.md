@@ -581,6 +581,7 @@ These runs used the same runner and wrapper, with the unmodified
 | Commit | Passed | Wall | Pytest | Tree CPU, user + sys | Largest RSS | Load, 1 min before → after |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `04630be3` | 9,281 | 518.60 s | 517.71 s | 1,100.5 + 75.9 = 1,176.4 s | 2,593 MiB | 31.8 → 20.6 (peaks of 38) |
+| `a918ddca` (final; later commits change only this file) | 9,281 | 586.73 s | 585.31 s | 1,111.3 + 74.5 = 1,185.8 s | 2,672 MiB | 19.4 → 41.6 (45 near the end) |
 
 Both runs exited 0, with Ruff clean and every collected test passing. In the
 first run, the 40 slowest phases are the same tests as in run 2, each about twice
@@ -588,6 +589,15 @@ as slow: the archive hash test took 93.8 s against 48.7 s, and the ranking-corpu
 test 77.2 s against 25.2 s. That run measured load on the shared runner, not new
 expensive tests. Main grew from 8,667 to 9,279 tests between runs 1-4 and this
 merge.
+
+**Outcome against the 400 s target.** On this runner, the branch's full check is
+within 400 s at moderate load: run 2 took 230 s at load about 10. At loads of
+about 30-45 it took 402-587 s (run 4 and both acceptance runs), which is close
+to the hub's 600 s limit. The changes here remove repeated fixture work and
+average 14% less CPU across the paired runs. That does not make the check safe
+under heavy load, which is still the dominant factor. The remaining costs listed
+above are the next candidates. The largest are the per-lifespan full GC collection
+in `settle_long_lived` and the 2.7 MB fixture responses, both in `src/`.
 
 ### Before: 40 slowest test phases (run 1, main files)
 

@@ -1,8 +1,90 @@
 # Full-catalogue suggest latency (T-1564)
 
-Status: full feed acquisition in progress; no full-index latency claim yet.
+Full-index result: **warm p95 29.208 ms < 50 ms**, so no production optimization is needed.
 This task has made no production code change. Tests add `Антив` to existing HTTP
 category and fixture latency coverage, alongside the printer and notebook prefixes.
+
+## Full-index result
+
+Measured 2026-11-27 21:08 UTC on revision `356fb087328c363ad64420403ac397b8348050db`
+(main `56b558fe`, plus this task's tests and measurement documentation).
+macOS 26.6.2 arm64, Python 3.15.0, R-1001. One in-process caller, no server.
+System load (1/5/15 minutes): before 56.690 / 53.609 / 51.733; after
+52.760 / 52.712 / 51.496. The project check had finished before this run.
+
+| Scope | p50 ms | p95 ms | p99 ms |
+| --- | ---: | ---: | ---: |
+| Full index, 1,500 warm calls | 0.524479 | 29.207584 | 38.913500 |
+
+Maximum 125.876 ms; cold first call **44,116.286 ms**. Cold startup is a material
+limitation and is excluded from the required warm in-process p95. Every individual
+query's p95 also remained below 50 ms; these timings do not establish HTTP latency.
+
+| Query | p50 ms | p95 ms | p99 ms |
+| --- | ---: | ---: | ---: |
+| аст | 0.237271 | 0.879625 | 3.760792 |
+| фыек | 0.214292 | 1.063958 | 1.390458 |
+| каспер | 0.193145 | 0.739125 | 0.901250 |
+| криптоп | 0.219250 | 0.807083 | 3.180917 |
+| мдае | 0.144729 | 0.553541 | 0.984833 |
+| серв | 0.158396 | 0.522958 | 0.943333 |
+| а | 0.962979 | 3.659750 | 4.827666 |
+| m | 1.595604 | 8.711041 | 12.203041 |
+| kaspersjy | 23.232146 | 39.988000 | 52.785583 |
+| zzqx | 17.152062 | 30.559958 | 33.192167 |
+| max patrol vm | 0.463792 | 2.116917 | 5.585625 |
+| maxpatrol vm | 0.370417 | 1.607542 | 3.051709 |
+| Принтеры и МФ | 25.858896 | 41.121792 | 48.161125 |
+| Ноут | 0.331792 | 1.019959 | 1.839667 |
+| Антив | 0.370250 | 2.187583 | 5.457167 |
+
+All three category probes returned real catalogue categories: `Принтеры и МФ` →
+`93995 / Принтеры и МФУ` (228 priced families); `Ноут` → `70824 / Ноутбуки` (44);
+`Антив` includes `650 / Антивирусы для организаций` (32).
+Additional probes `Ноутб`, `Антивирусы для`, and `Принтеры` each returned eight products
+and two categories. Payloads were captured after the timed batch.
+
+## Data and build provenance
+
+Downloaded with the fetch command below on 2026-11-27 UTC from the script's default
+Google Drive source (file ID `1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E`).
+Catalogue date: 2026-11-25 14:12. First download attempt succeeded.
+Observed feed SHA-256 exactly equals the independent expected hash below.
+Observed size: 291,988,701 bytes. Full build and measurement use 12,538 products
+(4,413 software, 8,125 electronics) and 136,040 SKUs.
+Build revision and knowledge revision: `356fb087328c363ad64420403ac397b8348050db`.
+Build elapsed **86.943524 s**, peak RSS **1,612,611,584 bytes**.
+Pinned local generation: `data/full-suggest/.index-fay7nqbz`.
+SQLite `PRAGMA integrity_check` returned `ok`; FTS row count was 12,538.
+The canonical index links refer to that retained generation in this checkout.
+
+| Artifact | Observed SHA-256 |
+| --- | --- |
+| data/full-suggest/index/products.json | `e586e9ed239698225a0d730032a5afd7b0d995e1406eccd6bf5ccd9514d202b8` |
+| data/full-suggest/index/search.sqlite3 | `7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74` |
+| data/full-suggest/index/metadata.json | `ab1ff3ec3cfb5f2b929a804b94b0fa3ef0da1470a27ad8d66015dfe83ada5cd4` |
+| knowledge/aliases.yaml | `9ccb3701532c0864ff9ec465b3b7dcc0a46d486f950a27012579b3e8ba11dfbf` |
+| knowledge/intents.yaml | `3258d5f54a00311df62911a4e4409af8ca539a38695663b86748a8274055df9e` |
+| src/search/suggest.py | `d227e87aacc8d976e4153becb6e45f9563a1b8842d524f7e742939cc57274fc8` |
+
+Index hashes describe this locally built output; they are not borrowed producer
+expectations. The feed expectation was received before acquisition. Local raw JSON
+is retained at `data/suggest-measurement/full.json`, with all per-query samples,
+knowledge hashes and captured payloads; this report contains the reviewable results.
+
+## Validation
+
+`uv run --offline --no-sync pytest -q tests/test_suggest_categories.py tests/test_suggest.py`:
+47 passed (9.93 s). All existing benchmark queries retain their existing payload
+regressions; this task does not modify `suggest.py`, so A2's optimization equivalence
+condition is not triggered. Added HTTP category coverage for `Антив` and included it
+in the existing bounded fixture timing gate.
+
+`bash scripts/check.sh`: Ruff passed; 9,671 tests passed, four failed in
+`test_agent_absent_product_alternatives.py` (750.95 s). The failures concern software
+deployment conditions in main, outside this task's owned files. Lead #6873 confirms
+the known breakage and assigns dependency T-1702 to fix it. Final passing check
+requires that fix to merge; no tests were weakened or skipped.
 
 ## Method
 

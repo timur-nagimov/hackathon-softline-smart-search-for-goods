@@ -271,8 +271,8 @@ def browser_check():
                     expected = list(dict.fromkeys(c["product_key"] for c in
                                                  data["results"] + data["recommendations"]))
                     expect(page.locator(".card[data-product-key]")).to_have_count(len(expected))
-                    assert set(page.locator(".card[data-product-key]").evaluate_all(
-                        "nodes => nodes.map(n => n.dataset.productKey)")) == set(expected)
+                    assert page.locator(".card[data-product-key]").evaluate_all(
+                        "nodes => nodes.map(n => n.dataset.productKey)") == expected
                     text = page.locator("#understanding").inner_text()
                     assert "excluded_entities" not in text and "product_keys" not in text
                     assert "[object Object]" not in text and "unavailable_identity" not in text

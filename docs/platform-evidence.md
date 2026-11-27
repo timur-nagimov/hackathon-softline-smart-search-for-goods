@@ -92,8 +92,11 @@ parser. Unsupported grammar may lose recall; it must not create confirmation.
 Only `selected_title` enables title parsing. A title may contain an optional
 identity prefix of one to eight word/version tokens, followed by an optional
 `for`/`on`/`для`/`под`/`на` preposition and a platform list. Prefixes containing
-assertions, conditionals, discussion, references or migration wording are
-unresolved. A platform at the beginning can itself be the selected identity.
+assertions, conditionals, negation, exclusion, substitution, competition, topic,
+reference or migration wording are unresolved in both Russian and English.
+The lexical categories use general word stems, independently of product names.
+Internal word hyphens are allowed; dangling hyphens such as `non-` cannot be an
+identity word. A platform at the beginning can itself be the selected identity.
 The whole remainder must match these bounded SKU attributes:
 
 - Numeric versions/architectures and an optional Special/Common/Professional/
@@ -113,11 +116,15 @@ Quotes around metadata such as `macOS 14, «Premium»` do not quote the platform
 `"macOS" 14` and `Orion Studio Linux, «Windows»` remain unresolved. Only the
 original selected title is interpreted this way. The same identity/platform text
 passed as description remains unknown unless it is an explicit platform clause.
+Quoted attributes and licence-type values with uncertainty wording also remain
+unresolved: `Linux, «не поддерживается»`, `Linux, "not supported"` and
+`Linux, тип неподдерживаемый` cannot confirm the platform.
 
 When a selected title is supplied, unrelated non-platform description clauses
 (for example interface language and delivery terms) are ignored. Platform
 mentions retain their own positive/negative/unknown status; detached support
-assertions remain unresolved. Bullets separate actual feed attributes, so
+assertions and negation/substitution/topic wording remain unresolved, including
+`Не совместим`, `Работа не гарантируется` and `Без поддержки`. Bullets separate actual feed attributes, so
 `Платформа: Linux` is read independently of language, term and client fields.
 Informative OS fields still block all title/description positives; architecture
 alone does not. Explicit requested negatives from any source always veto.
@@ -130,8 +137,8 @@ Astra Linux, and the sibling title never supplies evidence. These IDs appear onl
 in fixture tests/documentation, never as parser conditions.
 
 Focused validation: `uv run --offline --no-sync pytest -q
-tests/test_platform_evidence.py` passed **157 tests** (the original 98 controls
-unchanged plus 59 new cases); owned-path ruff passed. Tests cover every
+tests/test_platform_evidence.py` passed **224 tests** (the original 98 controls
+unchanged plus 126 new cases); owned-path ruff passed. Tests cover every
 canonical platform, exact source strings via the real feed parser, explicit
 negation vetoes, field precedence, source separation, quoted/questioned/
 conditional titles, detached assertions, scope, ordering and input preservation.
@@ -140,6 +147,9 @@ spellings after normalization, and cannot be mistaken for parsed platform IDs.
 T-1397 owns caller wiring and complete integration validation.
 
 ### T-1499 merged-main validation
+
+This is the first submission's validation, not evidence that the later review
+blockers were absent. S-1419 was returned by T-1523 despite this passing suite.
 
 Implementation `7b56000` and the title-marker guard `3eb886f` were checked after
 merging `origin/main` `e44e020` via `b461270`. One unfiltered
@@ -150,6 +160,34 @@ main was reviewed; only the helper, its tests and this document changed, with
 all original helper tests preserved. No shared wiring or frozen inputs changed.
 The full-check log is retained locally at `.pytest_cache/T-1499-check.log`.
 T-1397 must separately wire the new keyword and check rank/context/API behavior.
+
+### T-1523 review repair
+
+The original title prefix accepted negation and unrelated-topic words as product
+identity. Exact review cases such as `non-Linux`, `no Linux`, `нет Linux`,
+`excluding Linux`, `вместо Windows`, `instead of Windows`, `Конкурент Astra Linux`,
+`Rival of Astra Linux`, `Гайд Linux`, `Учебник Linux`, `Альтернатива для Windows`,
+`Replacement for Windows` and `Эмулятор Android` now return `unknown`. These
+phrases do not establish source incompatibility, so they are not upgraded to
+`conflict`; a separate explicit negative still wins. No product/title whitelist
+or new interface argument was introduced.
+
+Shared RU/EN semantic categories now guard title identities, comma attributes
+and detached description clauses. New tests cover all review reproductions,
+fresh exclusion/substitution/reference/competition/emulation word forms,
+positive hyphenated identities and six-platform compositions. The original
+157 tests remain unchanged. The first 51 review regressions reproduced **46
+failures and 5 passes** before the repair; the repaired suite passes **224 tests
+in 1.31s**, with owned-path Ruff and `git diff --check` passing.
+
+Conservative recall remains intentional: titles outside the bounded grammar
+(including `(лицензия)` or `Astra Linux SE` suffixes) remain unresolved, and an
+unresolved mention can block a same-platform description positive. Comma-list
+negation still applies to the entire list, including in titles; for example
+`Orion Studio Linux, Windows не поддерживается` conflicts for both platforms.
+The negative-title scan is designed for short feed SKU names and can grow
+quadratically on long synthetic inputs. T-1397 was informed of these retained
+nonblocking limitations; no caller or catalogue changes were made here.
 
 ## Examples and checks
 

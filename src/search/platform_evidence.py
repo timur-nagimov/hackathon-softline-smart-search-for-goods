@@ -37,15 +37,31 @@ _ARCHITECTURE = re.compile(r"(?:x86(?:-64)?|x64|32-bit|64-bit|\s|/|,)+")
 _UNRESOLVED = "unresolved source clause"
 # These are SKU title shapes, not a grammar for arbitrary prose. The identity
 # prefix cannot contain another platform, punctuation or an assertion/discussion.
-_IDENTITY_WORD = r"(?:[^\W_][\w-]*|\d+(?:\.\d+)*)"
+_IDENTITY_WORD = r"(?:[^\W_]\w*(?:-\w+)*|\d+(?:\.\d+)*)"
 _IDENTITY = re.compile(rf"{_IDENTITY_WORD}(?:\s+{_IDENTITY_WORD}){{0,7}}")
-_TITLE_UNCERTAIN = re.compile(
+_UNCERTAIN_WORDING = re.compile(
     r"\b(?:if|when|unless|may|might|could|would|planned|planning|unknown|"
+    # Negation and exclusion, including separate/hyphenated non-/no-/без-.
     r"support\w*|unsupport\w*|compatib\w*|incompatib\w*|not|only|except|"
-    r"without|excluded|mentions?|references?|discussion|guide|tutorial|"
-    r"migration|competitor|to|about|vs|versus|для|for|на|on|под|under|"
-    r"если|при|возможно|план\w*|не|кроме|без|поддерж\w*|совмест\w*|"
-    r"несовмест\w*|упомин\w*|обсужд\w*|руководств\w*|инструкц\w*|миграц\w*)\b"
+    r"no|non|never|without|exclu\w*|unable|unavailable|against|denied|"
+    r"если|при|возможно|план\w*|не|нет|ни|кроме|без|против|минус|"
+    r"исключ\w*|отсутств\w*|отказ\w*|"
+    r"поддерж\w*|совмест\w*|неподдерж\w*|несовмест\w*|гарант\w*|guarantee\w*|"
+    # Substitution and competition are relationships, not platform assertions.
+    r"instead|replac\w*|alternativ\w*|substitut\w*|compet\w*|rival\w*|"
+    r"вместо|замен\w*|альтернатив\w*|аналог\w*|конкур\w*|"
+    # A topic, reference or emulated identity is not the selected platform.
+    r"mention\w*|referenc\w*|discuss\w*|guide\w*|tutorial\w*|handbook\w*|"
+    r"document\w*|manual\w*|emulat\w*|simulat\w*|imitat\w*|migration|"
+    r"compar\w*|contrast\w*|article\w*|book\w*|course\w*|lesson\w*|why|how|"
+    r"упомин\w*|обсужд\w*|руководств\w*|инструкц\w*|миграц\w*|"
+    r"гайд\w*|учеб\w*|пособи\w*|справ\w*|документац\w*|обзор\w*|эмуля\w*|"
+    r"имитац\w*|сравн\w*|книг\w*|обуч\w*|курс\w*|стать[яи]|почему|как)\b"
+)
+_TITLE_UNCERTAIN = re.compile(
+    rf"{_UNCERTAIN_WORDING.pattern}|"
+    r"\b(?:to|of|about|vs|versus|with|using|uses|для|for|на|on|под|under|"
+    r"о|об|обо|про|от|с|со|по)\b"
 )
 _PURCHASE = (
     r"(?:на|для)\s+\d+\s+(?:пользовател\w*|устройств\w*|компьютер\w*|"
@@ -130,9 +146,12 @@ def _evidence(text: str, *, bare: bool, descriptive: bool = False) -> dict[str, 
         if not names:
             # A typed description contains unrelated catalogue attributes. Keep
             # detached support assertions unresolved, but ignore ordinary prose.
-            if descriptive and not re.search(
-                rf"\b(?:{_POSITIVE}|{_NEGATIVE}|{_POSITIVE_AFTER}|{_NEGATIVE_AFTER})\b",
-                template,
+            if descriptive and not (
+                _UNCERTAIN_WORDING.search(template)
+                or re.search(
+                    rf"\b(?:{_POSITIVE}|{_NEGATIVE}|{_POSITIVE_AFTER}|{_NEGATIVE_AFTER})\b",
+                    template,
+                )
             ):
                 continue
             if template and not _ARCHITECTURE.fullmatch(template):
@@ -161,10 +180,12 @@ def _title_evidence(text: str) -> dict[str, set[str]]:
     prefix = template[:start].strip()
     prefix = re.sub(r"(?:^|\s)(?:for|on|для|под|на)$", "", prefix).strip()
     suffix = template[start:]
+    attributes = suffix.partition(",")[2]
     if (
         (not prefix or _IDENTITY.fullmatch(prefix))
         and not _TITLE_UNCERTAIN.search(prefix)
         and _TITLE_SUFFIX.fullmatch(suffix)
+        and not _UNCERTAIN_WORDING.search(attributes)
     ):
         evidence = {name: {"match"} for name in names}
 

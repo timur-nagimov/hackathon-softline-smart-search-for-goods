@@ -355,6 +355,10 @@ def test_t1523_blocking_title_examples_are_not_platform_assertions(platform, tit
     "Vega Client справочник macOS", "Vega Client документация macOS",
     "Vega Client documentation macOS", "Vega Client handbook macOS",
     "Vega Client discussion of macOS", "Vega Client обзор macOS",
+    "Vega Client отказ от macOS", "Vega Client against macOS",
+    "Vega Client сравнение с macOS", "Vega Client comparison macOS",
+    "Vega Client Книга macOS", "Vega Client book about macOS",
+    "Vega Client имитация macOS", "Vega Client simulation macOS",
 ])
 def test_t1523_novel_ru_en_negation_substitution_and_topic_context(title):
     assert platform_status(["macOS"], [], selected_title=title) == "unknown"
@@ -379,3 +383,24 @@ def test_t1523_detached_description_uncertainty_cannot_be_discarded(detached):
 def test_t1523_metadata_uncertainty_does_not_confirm_title(attribute):
     assert platform_status(["Linux"], [],
                            selected_title=f"Orion Studio Linux, {attribute}") == "unknown"
+
+
+@pytest.mark.parametrize(
+    "platform", ["Windows", "Linux", "Astra Linux", "macOS", "Android", "РЕД ОС"]
+)
+def test_t1523_semantic_markers_preserve_novel_positive_and_negative_controls(platform):
+    assert platform_status([platform], [],
+                           selected_title=f"Vega-Client 3.7 for {platform}") == "match"
+    for context in ("no", "нет", "excluding", "вместо", "Учебник", "Emulator"):
+        title = f"Vega-Client 3.7 {context} {platform}"
+        assert platform_status([platform], [], selected_title=title) == "unknown"
+        assert platform_status([platform], [f"{platform} not supported"],
+                               selected_title=title) == "conflict"
+    assert platform_status([platform], [],
+                           selected_title=f"Vega-Client 3.7 {platform} unsupported") == "conflict"
+
+
+@pytest.mark.parametrize("detached", ["Works on", "Работает на"])
+def test_t1523_detached_positive_predicates_are_still_unresolved(detached):
+    assert platform_status(["Linux"], [], detached,
+                           selected_title="Vega-Client Linux") == "unknown"

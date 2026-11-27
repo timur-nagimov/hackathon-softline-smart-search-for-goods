@@ -249,3 +249,28 @@ full suite exceeds the hub's 600-second check timeout. T-1443 was still claimed
 when this checkpoint was recorded. No new full check or submission ran in this
 attempt. After that dependency merges, merge current main, run the required
 check once, and submit with fresh results for A1, A2 and A3.
+
+## Current-main validation after T-1443, 2026-11-27
+
+T-1443 merged in main `71407baa424a39de439587513b9861fa43a1a8d1`.
+This branch merged that main without conflicts at
+`ba6aeef51fd619523af58a50cdca8f1245cec966`. `bash scripts/install.sh`
+successfully installed the updated committed lock, including pytest-xdist and
+execnet. The whole owned diff was reviewed; only this document, the helper and
+its tests differ from main. Helper and test SHA-256 values remain identical to
+the corrected author validation above. No shared wiring or independent oracle
+was changed.
+
+One unfiltered `bash scripts/check.sh` exited **0** at that integrated commit:
+Ruff passed and **5,369 tests passed in 600.90s**, using three workers. The three
+warnings were the existing Starlette test-client deprecation, reported once per
+worker. This is the observed duration on this checkout, not a guarantee that a
+separate hub run will finish within its 600-second timeout. No check was retried
+and no server was left running.
+
+The full run includes all 98 public-helper regressions: A1 RU/EN exclusions and
+Windows controls; A2 contradictory, absent, architecture, bounded syntax,
+six-platform, fallback, ordering and input-preservation controls; A3 question,
+NFKC punctuation, repeated positive/question, fallback and assertive controls.
+The subsequent change records validation only. T-1397 still owns integration
+into selected-SKU ranking, context and API consumers.

@@ -200,3 +200,19 @@ rejected-chain cases across plain, product/count-prefixed and adjacent
 version/year-prefixed input, and six positive preservation controls. Before the
 fix, the first 20 new rejection cases failed. After the fix, all 118 passed in
 0.07 seconds, and focused Ruff checks passed.
+
+The correction was committed as `71667d9`, then current main `dbb1174` merged
+cleanly as `5e0e5a5`. One unfiltered `bash scripts/check.sh` on that merged tree
+exited 0: Ruff passed and all **5,717 tests passed in 602.02 seconds**, with three
+existing Starlette TestClient/httpx warnings (one per worker). No test inputs or
+assertions were removed, weakened or skipped. The slowest phases were the
+existing complete archive check (451.27 seconds), paired-artifact reconstruction
+(137.29 seconds) and ranking property test (109.43 seconds).
+
+The exact review reproductions now reject with complete spans `[0, 23]`,
+`[0, 30]` and `[0, 25]`, respectively. Fifteen additional one-shot exact-span
+assertions passed across these three terms and novel `for 7 8 years and 9 months`
+and `from 4 to 9 years and 11 months`, with plain, product/count-prefixed and
+adjacent version/year-prefixed inputs. The whole owned diff against current main
+was reviewed, and `git diff --check origin/main...HEAD` passed. Only this final
+validation record changed after the full check; integration remains T-1350's task.

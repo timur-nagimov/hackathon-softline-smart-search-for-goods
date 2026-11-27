@@ -3,6 +3,7 @@ entries:
   - id: kaspersky-catalog-vendor
     type: alias
     source: Kaspersky
+    morphological_forms: ['Касперский']
     target: vendor:Лаборатория Касперского
     direction: source_to_target
     source_url: https://store.softline.ru/kaspersky/
@@ -14,7 +15,9 @@ entries:
     product_key: group:3761
     sku: '503646'
     scope: Exact catalogue vendor alias only; preserves product editions and SKU conditions.
-    note: The fixture binds Russian vendor to the Kaspersky vendor URL and branded product title.
+    note: >-
+      The fixture binds Russian vendor to the Kaspersky vendor URL and branded product title.
+      Касперский is the core Russian lemma of the complete surname token Касперского in that vendor.
   - id: drweb-catalog-vendor
     type: alias
     source: Dr.Web

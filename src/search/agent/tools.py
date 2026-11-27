@@ -14,10 +14,10 @@ from search.agent.contracts import ToolCall
 from search.feed import normalize_vendor
 from search.knowledge import load_knowledge
 from search.models import Product
-from search.normalize import normalize
+from search.normalize import lemmas, normalize
 from search.rank import _select_variants, search
 from search.recommend import recommend
-from search.understand import _constraints, _resolve, _vendor_key
+from search.understand import _constraints, _family_member, _resolve, _vendor_key
 
 _KINDS = {"софт": "software", "электроника": "hardware", "услуга": "service"}
 
@@ -62,6 +62,13 @@ def _load_vendor_aliases(filename, modified, size, today):
             and observed <= verified <= today
         ):
             rows.append(row)
+            # Curated inflections must still be corroborated by a complete token
+            # of the canonical catalogue name using the core morphology path.
+            forms = row.get("morphological_forms", [])
+            if isinstance(forms, list):
+                for form in forms:
+                    if isinstance(form, str) and lemmas(form) in lemmas(row["target"][7:]).split():
+                        rows.append({**row, "source": form})
     return rows
 
 
@@ -134,12 +141,10 @@ class CatalogTools:
         self.knowledge_dir = knowledge_dir
         self.calls: list[ToolCall] = []
         self.knowledge = load_knowledge(knowledge_dir)
-        self._vendor_urls = {p.vendor: p.vendor_url for p in self.products if p.vendor_url}
 
     def vendor_matches(self, vendor: str, requested: str) -> bool:
         """Compare complete canonical vendor names and corroborated aliases."""
-        return vendor_matches(vendor, requested, knowledge_dir=self.knowledge_dir,
-                              vendor_url=self._vendor_urls.get(vendor))
+        return vendor_matches(vendor, requested, knowledge_dir=self.knowledge_dir)
 
     def _item(self, card):
         product = self.catalog[card["product_key"]]
@@ -284,7 +289,9 @@ class CatalogTools:
                 date.today().isoformat()
             ):
                 continue
-            if row["source"] != product_key and normalize(row["source"]) != normalize(product.name):
+            source = row["source"]
+            family = source.removeprefix("family:")
+            if source != product_key and not _family_member(product, family):
                 continue
             for entity in _resolve(row, self.products, {}):
                 key = entity.get("product_key")
@@ -297,6 +304,8 @@ class CatalogTools:
                     "product_key": key, "section": "Альтернатива", "score": 1.0,
                     "explanation": f"{row['scope']} {row['note']}",
                     "relation": row["type"], "source": row["source_url"],
+                    "verified_by": row["verified_by"], "scope": row["scope"],
+                    "evidence_status": row["evidence_status"], "provenance": deepcopy(row),
                     "date": row["verified_on"], "selected_sku": variant.sku if variant else None,
                     "price": variant.price if variant else None,
                     "url": variant.url if variant else None,

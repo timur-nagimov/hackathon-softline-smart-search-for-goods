@@ -17,6 +17,7 @@ from search.badges import load_badges
 from search.build import build_index
 from search.feed import parse_feed
 from search.models import Product
+from search.normalize import lemmas
 from search.rank import _select_variants, search
 from search.recommend import recommend
 
@@ -100,6 +101,8 @@ def test_vendor_alias_provenance_binds_real_catalogue_rows(products):
         assert row["verified_on"] and row["verified_by"] and row["scope"]
         assert row["direction"] == "source_to_target"
         assert row["evidence_status"] == "catalog_documented"
+        for form in row.get("morphological_forms", []):
+            assert lemmas(form) in lemmas(product.vendor).split()
 
 
 @pytest.mark.parametrize("missing", [
@@ -412,3 +415,36 @@ def test_filtered_retrieval_expands_only_as_needed(tools, monkeypatch):
     assert limits[0] == 6
     assert all(b == min(len(tools.products), a * 2)
                for a, b in zip(limits, limits[1:], strict=False))
+
+
+@pytest.mark.parametrize("vendor", ["касперский", "Касперский", "КАСПЕРСКИЙ"])
+def test_catalogue_grounded_vendor_inflection_excludes_kaspersky(tools, vendor):
+    assert tools.vendor_matches("Лаборатория Касперского", vendor)
+    assert not tools.vendor_matches("Независимый Касперский Консалтинг", vendor)
+    assert tools.search_catalog("антивирус", {"vendors_exclude": [vendor]})
+    assert all(not tools.vendor_matches(c["vendor"], "Kaspersky") for c in
+               tools.search_catalog("антивирус", {"vendors_exclude": [vendor]}))
+
+
+def test_knowledge_source_families_resolve_catalogue_names(products, tmp_path):
+    row = {
+        "type": "successor", "source": "family:Microsoft Office",
+        "target": "family:МойОфис Стандартный", "direction": "source_to_target",
+        "source_url": "https://example.test/synthetic-successor", "verified_on": "2020-01-01",
+        "verified_by": "synthetic test", "evidence_status": "synthetic",
+        "scope": "Synthetic relation; check platform and edition.", "note": "Not equivalence.",
+    }
+    path = tmp_path / "aliases.yaml"
+    path.write_text(yaml.safe_dump({"schema_version": 1, "entries": [row]}))
+    tools = CatalogTools(products, knowledge_dir=tmp_path)
+    cards = tools.find_analogs("group:391338")
+    assert {c["product_key"] for c in cards} == {"group:344604", "group:414853"}
+    assert cards[0]["provenance"] == row
+    assert cards[0]["scope"] in cards[0]["reason"]
+    assert tools.find_analogs("group:344604") == []
+
+
+def test_core_padding_retains_explicit_relevance_flag(tools):
+    cards = tools.search_catalog("qzxvplm123", limit=4)
+    assert len(cards) == 4
+    assert all(c["relevant"] is False and "Популярное" in c["section"] for c in cards)

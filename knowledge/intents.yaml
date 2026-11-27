@@ -250,6 +250,7 @@ entries:
       family scope: functional categories overlap unrelated software and the schema has no required-name
       filter.'
     product_type: софт
+    generic_category: true
     product_keys: &id001
     - group:38664
     - group:43606
@@ -271,6 +272,7 @@ entries:
       family scope: functional categories overlap unrelated software and the schema has no required-name
       filter.'
     product_type: софт
+    generic_category: true
     product_keys: *id001
   - id: b2b-ngfw
     type: alias
@@ -288,6 +290,7 @@ entries:
       family scope: functional categories overlap unrelated software and the schema has no required-name
       filter.'
     product_type: софт
+    generic_category: true
     product_keys: *id001
   - id: b2b-utm
     type: alias
@@ -305,6 +308,7 @@ entries:
       family scope: functional categories overlap unrelated software and the schema has no required-name
       filter.'
     product_type: софт
+    generic_category: true
     product_keys: *id001
   - id: b2b-vpn
     type: alias
@@ -323,6 +327,7 @@ entries:
       filter. Kontinent source base SKU 466797 explicitly names L2VPN; excludes signing tools such
       as КриптоАРМ ViPNet.'
     product_type: софт
+    generic_category: true
     product_keys:
     - group:65631
     - group:61018
@@ -345,6 +350,7 @@ entries:
       family scope: functional categories overlap unrelated software and the schema has no required-name
       filter.'
     product_type: софт
+    generic_category: true
     product_keys:
     - group:99114
     - group:123659
@@ -365,6 +371,7 @@ entries:
       family scope: functional categories overlap unrelated software and the schema has no required-name
       filter.'
     product_type: софт
+    generic_category: true
     product_keys:
     - group:344279
   - id: b2b-backup
@@ -382,6 +389,7 @@ entries:
       retained source projection in tests/test_b2b_category_intents.py. Functional category 1033; no
       vendor restriction.
     product_type: софт
+    generic_category: true
     category_id: '1033'
   - id: b2b-vulnerability-search
     type: alias
@@ -400,6 +408,7 @@ entries:
       filter. RedCheck scanner role checked at https://www.redcheck.ru/capabilities/ on 2026-11-27.
       Excludes document scanners and endpoint protection.'
     product_type: софт
+    generic_category: true
     product_keys: &id002
     - group:46421
     - group:244109
@@ -422,6 +431,7 @@ entries:
       filter. RedCheck scanner role checked at https://www.redcheck.ru/capabilities/ on 2026-11-27.
       Excludes document scanners and endpoint protection.'
     product_type: софт
+    generic_category: true
     product_keys: *id002
   - id: b2b-vulnerability-scanner-en
     type: alias
@@ -440,4 +450,5 @@ entries:
       filter. RedCheck scanner role checked at https://www.redcheck.ru/capabilities/ on 2026-11-27.
       Excludes document scanners and endpoint protection.'
     product_type: софт
+    generic_category: true
     product_keys: *id002

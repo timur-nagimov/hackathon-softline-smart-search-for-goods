@@ -8,6 +8,7 @@ RedCheck scanner role: https://www.redcheck.ru/capabilities/ (checked 2026-11-27
 The original Kontinent base SKU explicitly says L2VPN; no signing tool is a VPN.
 """
 
+import hashlib
 import json
 import sqlite3
 from pathlib import Path
@@ -1020,3 +1021,24 @@ def test_a2_new_rows_have_exact_sourced_membership():
             assert set(row["product_keys"]) <= witness.keys()
             assert all(witness[k]["category_ids"] and witness[k]["variants"]
                        for k in row["product_keys"])
+
+
+def test_a2_retained_source_projection_is_unchanged():
+    encoded = json.dumps(
+        SOURCE_ROWS, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    ).encode()
+    assert hashlib.sha256(encoded).hexdigest() == (
+        "2ef379acb9c20ba3e002e2c4a9221f3b664cc74aa383c45af2bf113bb823ec4c"
+    )
+    assert len(SOURCE_ROWS) == len({r["product_key"] for r in SOURCE_ROWS}) == 22
+
+
+@pytest.mark.parametrize("key", [
+    "group:43606", "group:447309", "group:65631", "group:61018",
+    "group:344279", "group:244109", "group:279738", "group:33366",
+])
+def test_a2_category_words_do_not_override_other_exact_names(client, products, key):
+    product = next(p for p in products if p.product_key == key)
+    payload = client.get("/search", params={"q": product.name}).json()
+    assert payload["understanding"]["intent"] == "product"
+    assert payload["results"][0]["product_key"] == key

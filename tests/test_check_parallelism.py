@@ -214,6 +214,43 @@ def test_scheduler_does_not_start_background_without_collected_archive():
     assert background.starts == 0
 
 
+SHARED = CONFTEST["SHARED_SETUP_MODULES"]
+LONG_SHARED = next(
+    test for test in CONFTEST["LONG_RUNNING_TESTS"] if test.split("::")[0] in SHARED
+)
+LONG_MODULE = LONG_SHARED.split("::")[0]
+PLAIN_MODULE = next(module for module in sorted(SHARED) if not any(
+    test.startswith(f"{module}::") for test in CONFTEST["LONG_RUNNING_TESTS"]
+))
+
+
+def test_scheduler_runs_each_shared_setup_module_as_one_unit():
+    collection = [
+        "tests/test_a.py::test_short[0]", f"{PLAIN_MODULE}::test_one",
+        "tests/test_a.py::test_short[1]", f"{PLAIN_MODULE}::test_two[x]",
+        f"{LONG_MODULE}::test_short", f"{LONG_SHARED}[p]", "tests/test_b.py::test_short",
+    ]
+    _, _, sent = _scheduled(collection)
+    # A listed module's tests share one worker, so its module fixtures are built
+    # once; a unit holding a measured long test starts first. Unlisted modules
+    # stay one unit per test, as before.
+    assert _names(sent, collection) == [
+        [f"{LONG_MODULE}::test_short", f"{LONG_SHARED}[p]"],
+        [f"{PLAIN_MODULE}::test_one", f"{PLAIN_MODULE}::test_two[x]"],
+        ["tests/test_a.py::test_short[0]"], ["tests/test_a.py::test_short[1]"],
+        ["tests/test_b.py::test_short"],
+    ]
+
+
+def test_shared_setup_modules_exist_and_never_absorb_the_archive_tests():
+    assert all((ROOT / module).is_file() for module in SHARED)
+    scheduler = CONFTEST["RetainedArchiveScheduling"](_Config())
+    for test in CONFTEST["RETAINED_ARCHIVE_TESTS"]:
+        assert scheduler._split_scope(test) == "retained_archive"
+    assert scheduler._split_scope(f"{PLAIN_MODULE}::test_one") == PLAIN_MODULE
+    assert scheduler._split_scope("tests/test_a.py::test_short") == "tests/test_a.py::test_short"
+
+
 def _background_project(check_project, tmp_path, verify_body):
     """Real check entry point with a tiny archive verified by the controller's child."""
     review = check_project / "docs/alternative-purchase-terms/review-fix"

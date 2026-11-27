@@ -238,16 +238,30 @@ def pytest_sessionfinish(session):
 
 def pytest_terminal_summary(terminalreporter):
     # Runner tails can omit the first traceback. Retain only these synthetic
-    # child diagnostics, never the complete inherited environment.
-    for report in terminalreporter.stats.get("failed", []):
-        for name, detail in report.user_properties:
-            if name == "archive_child_diagnostic":
-                path = Path(__file__).resolve().parents[1] / (
-                    "docs/archive-fixture-subprocess-failure.log"
-                )
-                with path.open("a") as stream:
-                    stream.write(f"\n{report.nodeid}\n{detail}\n")
-                terminalreporter.write_line(f"{report.nodeid}:\n{detail[-1800:]}")
+    # child diagnostics, never the complete inherited environment. Diagnostics
+    # are best effort: filesystem or terminal errors must not mask a failure.
+    try:
+        entries = [
+            f"{report.nodeid}:\n{detail[-1800:]}"
+            for report in terminalreporter.stats.get("failed", [])
+            for name, detail in report.user_properties
+            if name == "archive_child_diagnostic"
+        ]
+    except Exception:
+        return
+    try:
+        path = Path(__file__).resolve().parents[1] / (
+            "data/check-diagnostics/archive-fixture-subprocess-failure.log"
+        )
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(entries) + ("\n" if entries else ""), encoding="utf-8")
+    except Exception:
+        pass
+    for entry in entries:
+        try:
+            terminalreporter.write_line(entry)
+        except Exception:
+            pass
 
 
 class _ExactByteCompressor:

@@ -3,9 +3,12 @@
 import copy
 import gzip
 import os
+import runpy
+import shutil
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -156,3 +159,112 @@ def test_lifecycle_ignores_parent_pytest_configuration(tmp_path, request):
     result = _run_lifecycle(tmp_path, request=request)
     assert result.returncode == 0, result.stdout + result.stderr
     assert (tmp_path / "witness").read_text() == "alive"
+
+
+def _diagnostic_suite(tmp_path):
+    suite = tmp_path / "diagnostic-suite"
+    suite.mkdir()
+    (suite / "tests").mkdir()
+    shutil.copyfile(SOURCE, suite / "tests/conftest.py")
+    shutil.copyfile(SOURCE.parents[1] / ".gitignore", suite / ".gitignore")
+    (suite / "pytest.ini").write_text("[pytest]\n")
+    (suite / "tests/test_diagnostic.py").write_text(f'''
+import os
+import runpy
+
+run_lifecycle = runpy.run_path({str(Path(__file__).resolve())!r})["_run_lifecycle"]
+
+def test_failing_lifecycle(tmp_path, request):
+    result = run_lifecycle(tmp_path, request=request, mode="fail")
+    name, detail = request.node.user_properties.pop()
+    request.node.user_properties.append((name, detail + "\\n" + os.environ["RUN_MARKER"]))
+    assert result.returncode == 0, "deliberate parent failure after lifecycle child"
+''')
+    return suite
+
+
+def _run_diagnostic_suite(suite, marker):
+    env = {**os.environ, "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTEST_ADDOPTS": "",
+           "RUN_MARKER": marker}
+    env.pop("SEARCH_PROJECT_ROOT", None)
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-c", str(suite / "pytest.ini"),
+         "--confcutdir", str(suite), str(suite / "tests")],
+        cwd=suite, env=env, capture_output=True, text=True, timeout=60,
+    )
+    output = result.stdout + result.stderr
+    assert result.returncode == 1, output
+    summary = output.split("tests/test_diagnostic.py::test_failing_lifecycle:\n", 1)[1]
+    assert marker in summary, output
+    assert "intentional lifecycle failure" in summary, output
+    assert "INTERNALERROR" not in output
+    assert "FileNotFoundError" not in output
+    return result
+
+
+def test_failure_diagnostics_are_ignored_and_replaced_per_run(tmp_path):
+    suite = _diagnostic_suite(tmp_path)
+    for args in (["init", "-q"], ["add", "."]):
+        subprocess.run(["git", *args], cwd=suite, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "-c", "user.name=Fixture Test", "-c", "user.email=fixture@example.invalid",
+         "-c", "commit.gpgsign=false", "commit", "-qm", "Track mini suite"],
+        cwd=suite, check=True, capture_output=True,
+    )
+    baseline = subprocess.check_output(["git", "status", "--porcelain"], cwd=suite)
+    assert baseline == b""
+    log = suite / "data/check-diagnostics/archive-fixture-subprocess-failure.log"
+    for marker in ("first diagnostic run", "second diagnostic run"):
+        _run_diagnostic_suite(suite, marker)
+        assert not (suite / "docs").exists()
+        content = log.read_text()
+        assert marker in content
+        assert content.count("tests/test_diagnostic.py::test_failing_lifecycle:") == 1
+        assert len(content) < 2000
+        assert subprocess.check_output(["git", "status", "--porcelain"], cwd=suite) == baseline
+        subprocess.run(["git", "check-ignore", str(log)], cwd=suite, check=True,
+                       capture_output=True)
+    assert "first diagnostic run" not in content
+    # A successful run clears an earlier failure as well.
+    (suite / "tests/test_diagnostic.py").write_text("def test_pass():\n    pass\n")
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-c", str(suite / "pytest.ini"),
+         "--confcutdir", str(suite), str(suite / "tests")],
+        cwd=suite, env={**os.environ, "PYTEST_ADDOPTS": "",
+                       "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+        capture_output=True, text=True, timeout=30,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert log.read_text() == ""
+
+
+@pytest.mark.parametrize("blocker", [
+    "data", "data/check-diagnostics/archive-fixture-subprocess-failure.log",
+])
+def test_failure_summary_survives_unwritable_diagnostic_path(tmp_path, blocker):
+    suite = _diagnostic_suite(tmp_path)
+    path = suite / blocker
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if blocker == "data":
+        path.write_text("parent is a file")
+    else:
+        path.mkdir()
+    _run_diagnostic_suite(suite, "unwritable diagnostic run")
+
+
+def test_diagnostic_hook_survives_reporter_failure():
+    hook = runpy.run_path(str(SOURCE))["pytest_terminal_summary"]
+
+    def broken_terminal(entry):
+        raise RuntimeError("terminal closed")
+
+    hook(SimpleNamespace(stats={"failed": [SimpleNamespace(
+        nodeid="synthetic", user_properties=[("archive_child_diagnostic", "detail")],
+    )]}, write_line=broken_terminal))
+
+
+def test_committed_diagnostic_is_a_portable_synthetic_example():
+    example = (SOURCE.parents[1] / "docs/archive-fixture-subprocess-failure.log").read_text()
+    assert example.startswith("Synthetic parent-configuration reproduction")
+    assert "<checkout>/" in example
+    assert all(path not in example for path in ("/Users/", "/home/", str(Path.home())))

@@ -1,12 +1,12 @@
 Synthetic parent-configuration reproduction (not recovered runner output)
-cwd: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1498-e2-a1
-suite: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1498-e2-a1/.agflow/run/tmp/pytest-of-nagimov-timur/pytest-14/test_lifecycle_ignores_parent_0/suite
-command: /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1498-e2-a1/.venv/bin/python -m pytest -q --basetemp /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1498-e2-a1/.agflow/run/tmp/pytest-of-nagimov-timur/pytest-14/test_lifecycle_ignores_parent_0/scratch /Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1498-e2-a1/.agflow/run/tmp/pytest-of-nagimov-timur/pytest-14/test_lifecycle_ignores_parent_0/suite
+cwd: <checkout>
+suite: <checkout>/.agflow/run/tmp/pytest-of-<user>/pytest-14/test_lifecycle_ignores_parent_0/suite
+command: <checkout>/.venv/bin/python -m pytest -q --basetemp <checkout>/.agflow/run/tmp/pytest-of-<user>/pytest-14/test_lifecycle_ignores_parent_0/scratch <checkout>/.agflow/run/tmp/pytest-of-<user>/pytest-14/test_lifecycle_ignores_parent_0/suite
 exitcode: 4
 stdout:
 
 stderr:
-ImportError while loading conftest '/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1498-e2-a1/.agflow/run/tmp/pytest-of-nagimov-timur/pytest-14/test_lifecycle_ignores_parent_0/conftest.py'.
-.agflow/run/tmp/pytest-of-nagimov-timur/pytest-14/test_lifecycle_ignores_parent_0/conftest.py:1: in <module>
+ImportError while loading conftest '<checkout>/.agflow/run/tmp/pytest-of-<user>/pytest-14/test_lifecycle_ignores_parent_0/conftest.py'.
+.agflow/run/tmp/pytest-of-<user>/pytest-14/test_lifecycle_ignores_parent_0/conftest.py:1: in <module>
     raise RuntimeError('archive lifecycle must not load parent conftest')
 E   RuntimeError: archive lifecycle must not load parent conftest

@@ -50,7 +50,7 @@ def envelope(data=None):
 
 @pytest.fixture
 def gateway():
-    state = {"requests": [], "mode": "valid"}
+    state = {"requests": [], "headers": [], "mode": "valid"}
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -59,6 +59,7 @@ def gateway():
         def do_POST(self):
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             state["requests"].append((self.path, self.headers["Authorization"], payload))
+            state["headers"].append(sorted((k.lower(), v) for k, v in self.headers.items()))
             mode = state["mode"]
             time.sleep(state.get("response_delay", 0))
             if mode == "delay":
@@ -462,3 +463,151 @@ def test_concurrent_recording_is_atomic_and_replayable(gateway, tmp_path):
     replay = ReplayProvider(tmp_path).complete_json(**REQUEST)
     assert replay.cached and replay.data == task_data()
     assert replay.prompt_tokens == replay.completion_tokens == 0
+
+
+FOLDER = "b1gsyntheticfolder01"
+ALTERNATE_PROJECT = "proj_alt-2.test"
+
+
+def openai_env(gateway, **settings):
+    return {
+        "SEARCH_LLM_PROVIDER": "openai",
+        "SEARCH_LLM_URL": gateway["url"],
+        "SEARCH_LLM_MODEL": "synthetic-model",
+        "SEARCH_LLM_API_KEY": SECRET,
+        **settings,
+    }
+
+
+def project_headers(gateway):
+    return [[v for k, v in headers if k == "openai-project"] for headers in gateway["headers"]]
+
+
+@pytest.mark.parametrize("project", [FOLDER, ALTERNATE_PROJECT])
+@pytest.mark.parametrize("mode", ["valid", "fallback"])
+def test_configured_project_header_reaches_gateway(gateway, project, mode):
+    gateway["mode"] = mode
+    provider = get_provider(openai_env(gateway, SEARCH_LLM_PROJECT=project))
+    assert isinstance(provider, OpenAICompatibleProvider) and provider.project == project
+    result = provider.complete_json(**REQUEST, timeout_s=1)
+    assert result.data == task_data() and not result.cached
+    # Format negotiation keeps the same authorization and exactly one project header.
+    assert len(gateway["requests"]) == (2 if mode == "fallback" else 1)
+    assert project_headers(gateway) == [[project]] * len(gateway["requests"])
+    assert all(auth == "Bearer " + SECRET for _, auth, _ in gateway["requests"])
+
+
+def test_omitted_project_preserves_existing_request(gateway):
+    live(gateway).complete_json(**REQUEST, timeout_s=1)
+    for env in (openai_env(gateway), openai_env(gateway, SEARCH_LLM_PROJECT="")):
+        provider = get_provider(env)
+        assert provider.project is None
+        provider.complete_json(**REQUEST, timeout_s=1)
+    get_provider(openai_env(gateway, SEARCH_LLM_PROJECT=FOLDER)).complete_json(
+        **REQUEST, timeout_s=1
+    )
+    baseline, unset, empty, configured = gateway["headers"]
+    assert unset == baseline and empty == baseline
+    assert all(name != "openai-project" for name, _ in baseline)
+    assert sorted(baseline + [("openai-project", FOLDER)]) == configured
+    payloads = [payload for _, _, payload in gateway["requests"]]
+    assert all(payload == payloads[0] for payload in payloads)
+
+
+@pytest.mark.parametrize(
+    "project",
+    [
+        " ",
+        " " + FOLDER,
+        FOLDER + "\n",
+        "b1g folder",
+        FOLDER + "\r\nX-Injected: 1",
+        FOLDER + "\x00",
+        "папка-каталог",
+        "-" + FOLDER,
+        "a" * 129,
+        "folder,second",
+        "folder:second",
+        SECRET,
+        "folder-" + SECRET,
+        SECRET + "\r\nX-Injected: 1",
+    ],
+)
+def test_malformed_project_is_rejected_before_any_request(monkeypatch, gateway, project):
+    def forbidden(*args, **kwargs):
+        raise AssertionError("malformed project must fail before networking")
+
+    monkeypatch.setattr("httpx.Client", forbidden)
+    monkeypatch.setattr(socket, "getaddrinfo", forbidden)
+    attempts = [
+        lambda: OpenAICompatibleProvider(gateway["url"], "synthetic", SECRET, project=project),
+        lambda: get_provider(openai_env(gateway, SEARCH_LLM_PROJECT=project)),
+        lambda: get_provider(
+            openai_env(gateway, SEARCH_LLM_PROJECT=project, SEARCH_LLM_RECORD="1")
+        ),
+    ]
+    for attempt in attempts:
+        with pytest.raises(LLMError, match="Invalid LLM project") as caught:
+            attempt()
+        rendered = "".join(traceback.format_exception(caught.value))
+        assert SECRET not in rendered and "X-Injected" not in rendered
+        if len(project.strip()) > 3:
+            assert project.strip() not in rendered
+    assert gateway["requests"] == []
+
+
+@pytest.mark.parametrize("project", ["", None, 17, [FOLDER]])
+def test_explicit_constructor_project_must_be_an_identifier(project):
+    if project is None:
+        assert OpenAICompatibleProvider("http://localhost/v1", "m", SECRET).project is None
+        return
+    with pytest.raises(LLMError, match="Invalid LLM project"):
+        OpenAICompatibleProvider("http://localhost/v1", "m", SECRET, project=project)
+
+
+def test_project_is_not_recorded_and_replay_only_stays_offline(monkeypatch, gateway, tmp_path):
+    recording = get_provider(
+        openai_env(
+            gateway,
+            SEARCH_LLM_PROJECT=FOLDER,
+            SEARCH_LLM_REPLAY_DIR=str(tmp_path),
+            SEARCH_LLM_RECORD="1",
+        )
+    )
+    assert isinstance(recording, ReplayProvider) and recording.inner.project == FOLDER
+    recorded = recording.complete_json(**REQUEST, timeout_s=1)
+    assert project_headers(gateway) == [[FOLDER]]
+    (path,) = tmp_path.iterdir()
+    assert FOLDER not in path.read_text() and SECRET not in path.read_text()
+
+    # Projects, like credentials, do not participate in the replay key.
+    alternate = get_provider(
+        openai_env(
+            gateway, SEARCH_LLM_PROJECT=ALTERNATE_PROJECT, SEARCH_LLM_REPLAY_DIR=str(tmp_path)
+        )
+    )
+    hit = alternate.complete_json(**REQUEST, timeout_s=1)
+    assert hit.cached and hit.data == recorded.data
+    assert len(gateway["requests"]) == 1
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("replay-only mode must not network")
+
+    monkeypatch.setattr("httpx.Client", forbidden)
+    monkeypatch.setattr(socket, "getaddrinfo", forbidden)
+    for project in (FOLDER, ALTERNATE_PROJECT, FOLDER + "\r\nX-Injected: 1"):
+        assert get_provider({"SEARCH_LLM_PROVIDER": "none", "SEARCH_LLM_PROJECT": project}) is None
+        offline = get_provider(
+            {
+                "SEARCH_LLM_PROVIDER": "replay",
+                "SEARCH_LLM_REPLAY_DIR": str(tmp_path),
+                "SEARCH_LLM_PROJECT": project,
+            }
+        )
+        assert isinstance(offline, ReplayProvider) and offline.inner is None
+        replayed = offline.complete_json(**REQUEST)
+        assert replayed.cached and replayed.data == recorded.data
+        with pytest.raises(LLMError, match="No recorded"):
+            offline.complete_json(**{**REQUEST, "user": "другой запрос"})
+    assert len(gateway["requests"]) == 1
+    assert list(tmp_path.iterdir()) == [path]

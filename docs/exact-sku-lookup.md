@@ -119,5 +119,6 @@ The independent preflight snapshot is 206821 bytes, SHA-256
 `406b4d2766c6684b5cf7fbc1dea2c00951e444a557ee8205daf2acc96bdd6a5b`.
 `canonical/hashes.json` also pins these files. This is component author evidence;
 T-1287's rank/API/selected-offer/memory–FTS/466 DEV integration remains external.
-Submission/publication remains blocked by the current contract pending actual
-other-vendor review, the T-1429/account review gate and new native placement.
+The publication holds recorded during that run were superseded by lead rule
+#5424 and the updated task contract: merge current `origin/main`, run
+`bash scripts/check.sh` once, then submit for the hub's check and review.

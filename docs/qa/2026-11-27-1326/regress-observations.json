@@ -1,0 +1,36 @@
+{
+ "checked_head": "6b0460c42db6772fb31a501389f854946a06b720",
+ "compared_with": "53fdcf694ca640a20dfb559e9e0b3851da6cabf5",
+ "queries": 100,
+ "changed": [
+  {
+   "query": "макс патрол epp",
+   "before": [
+    "Отдел Кадров Плюс",
+    "Клиент Плюс",
+    "ДокПартнер",
+    "Договор Партнер"
+   ],
+   "after": [
+    "MaxPatrol Endpoint Protection Platform",
+    "Kaspersky Security для Microsoft Office 365",
+    "NetPolice для Traffic Inspector Next Generation",
+    "Dr.Web Mobile Security Suite"
+   ],
+   "intent": "product",
+   "constraints": {}
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "regress-01.jpg",
+   "query": "макс патрол epp",
+   "understood": "Поняли запрос: макс патрол epp · Намерение: продукт\n\nМеханизмы: транслитерация, алиас\n\nhttps://help.ptsecurity.com/ · 2026-11-26 · agent:A-1010каталог · 2026-11-26 · agent:A-1010",
+   "horizontal_overflow": false,
+   "sha256": "3796317d7e76ec170a4642cba58d1d4f84c39f1699cb6759c9a5071d2746667c"
+  }
+ ],
+ "page_errors": [],
+ "server_reaped": true,
+ "listener_connect_errno": 61
+}

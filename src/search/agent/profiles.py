@@ -22,7 +22,16 @@ def load_profiles() -> dict[str, dict[str, Any]]:
         return yaml.safe_load(stream)
 
 
-PROFILES = load_profiles()
+PROFILES: dict[str, dict[str, Any]]  # declared only; __getattr__ loads it on first use
+
+
+def __getattr__(name: str) -> Any:
+    """Load PROFILES on first use and cache it, so importing this module reads no file."""
+    if name == "PROFILES":
+        profiles = load_profiles()
+        globals()["PROFILES"] = profiles
+        return profiles
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 class ProfiledTaskRecord(TaskRecord):

@@ -582,7 +582,7 @@ def _refused_vendors(text: str, catalogue: _Catalogue) -> tuple[list[str], list[
 
 _MIGRATION = re.compile(r"\b(?:с|from)\s+\S+(?:\s+\S+)?\s+(?:на|to)\b", re.IGNORECASE)
 _PLATFORM = re.compile(
-    r"\b(?:для|под|на|for|on)\s+(?P<object>(?:[^\s,;()]+\s*){1,3})", re.IGNORECASE
+    r"\b(?=(?P<phrase>(?:для|под|на|for|on)\s+(?:[^\s,;()]+\s*){1,3}))", re.IGNORECASE
 )
 
 
@@ -595,7 +595,7 @@ def _platform_requirement(
     a purpose clause ('для бизнеса') next to it.
     """
     for match in _PLATFORM.finditer(_MIGRATION.sub(" ", query)):
-        if understand(match.group(0), products, knowledge_dir).constraints.get("os"):
+        if understand(match.group("phrase"), products, knowledge_dir).constraints.get("os"):
             return True
     return False
 

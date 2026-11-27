@@ -103,8 +103,9 @@ Ignored evidence is retained under `data/edition-evidence-check/canonical/`:
 | cleanup-final-ps.txt | `9fac5755f8df04fe92d02fc8a96d523a9717613fc62fb3b9f98be6f4874f318d` |
 | summary.json | `353b3e8d8748bad9e57980922bf5d12102fc20bc3e0058dea15a5edf89c8db5e` |
 
-Native submission/publication remains held by the task contract pending actual
-Claude T-1429/account-capacity review, this task's actual other-vendor review,
-and new explicit native placement. This helper validation makes no public API,
-selected-SKU integration or full 466-query dev evaluation claim. T-1408 remains
-the sole integration owner.
+The earlier submission hold recorded with this validation was superseded by
+lead rule #5424 and the updated T-1412 contract. On resumption, `origin/main`
+was fetched and merged (already up to date at `b48db30`); the required next step
+is one unfiltered `bash scripts/check.sh`, followed by submission if it passes.
+This helper validation makes no public API, selected-SKU integration or full
+466-query dev evaluation claim. T-1408 remains the sole integration owner.

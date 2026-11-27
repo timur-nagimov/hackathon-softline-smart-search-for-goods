@@ -33,7 +33,7 @@ from search.eval import corpus
 from search.feed import normalize_vendor
 from search.heap import release_long_lived, settle_long_lived
 from search.metrics import evaluate, percentile95, safe_ratio
-from search.normalize import normalize
+from search.normalize import lemmas, normalize
 from search.rank import _capacity, _constraint_status, search
 
 FEED_SHA256 = "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148"
@@ -65,6 +65,11 @@ LIMITATIONS = [
     "The warmed catalogue heap is settled before measurement, matching application startup.",
     "Replay provider latency/tokens are recorded metadata, separate from measured offline latency.",
     "Zero configured token prices mean unconfigured accounting, not a free service.",
+    "Intent scoring maps comparison to the legacy category labels and vendor-only product records "
+    "to vendor; raw and mapped predictions are retained for every query.",
+    "System order alternates per query; the second system can benefit from shared query caches.",
+    "Comparison pair presence is separate from relevance/SKU suitability; unresolved named sides "
+    "remain unknown rather than receiving credit.",
 ]
 
 
@@ -157,10 +162,26 @@ def load_b2b(directory):
 
 
 def _base_status(variant, license_type):
-    text = " ".join(
-        [variant.name, variant.description]
-        + [p["value"] for p in variant.params if re.search(r"тип лиценз", p["name"], re.I)]
+    licence_params = [
+        p["value"] for p in variant.params if re.search(r"тип лиценз", p["name"], re.I)
+    ]
+    base_entitlement = any(
+        re.search(r"полная версия|новая лицензи|full version|new licen[cs]e", value, re.I)
+        for value in licence_params
     )
+    # Repeated licence-type fields can describe a base licence AND its included support.
+    # A full/new entitlement is evidence of a base purchase, not support-only.
+    if base_entitlement:
+        licence_params = [
+            re.sub(r"техподдерж\w*|(?:техническ\w*\s+)?поддержк\w*|support", "", value, flags=re.I)
+            for value in licence_params
+        ]
+    description = variant.description
+    if base_entitlement:
+        description = re.sub(
+            r"техподдерж\w*|(?:техническ\w*\s+)?поддержк\w*|support", "", description, flags=re.I
+        )
+    text = " ".join([variant.name, description] + licence_params)
     normalized = normalize(text)
     # Included maintenance and platform support are not support-only purchases.
     support = re.sub(
@@ -178,7 +199,9 @@ def _base_status(variant, license_type):
         return "conflict"
     if re.search(r"\b(?:продлени\w*|renewal|renew)\b", normalized):
         return "match" if license_type == "renewal" else "conflict"
-    if re.search(r"\b(?:лицензи\w*|license|licence|подписк\w*|subscription)\b", normalized):
+    if base_entitlement or re.search(
+        r"\b(?:лицензи\w*|license|licence|подписк\w*|subscription)\b", normalized
+    ):
         return "match"
     return "unknown"
 
@@ -336,8 +359,15 @@ def audit_cards(row, cards, by_key, evidence):
 def _agent_intent(record, legacy):
     if not legacy:
         return record.intent
-    if record.intent == "category":
+    if record.intent in {"category", "comparison"}:
         return "hardware_category" if record.kind == "hardware" else "software_category"
+    if (
+        record.intent == "product"
+        and record.vendors_include
+        and not record.family
+        and not record.category
+    ):
+        return "vendor"
     return {"nonsense": "unknown"}.get(record.intent, record.intent)
 
 
@@ -423,6 +453,7 @@ def provider_mode(provider):
 
 def _b2b_summary(records):
     audits = [a for r in records for a in r["audit"]]
+    pairs = [r["comparison_pair"] for r in records if r.get("comparison_pair") is not None]
     return {
         "queries": len(records),
         "displayed_top4_cards": len(audits),
@@ -451,6 +482,54 @@ def _b2b_summary(records):
         "four_distinct_verified_rate": safe_ratio(
             sum(r["distinct_verified_families"] >= 4 for r in records), len(records)
         ),
+        "comparison_pairs": {
+            "queries": len(pairs),
+            "judged_pairs": sum(p["both_named_families"] is not None for p in pairs),
+            "unknown_pairs": sum(p["both_named_families"] is None for p in pairs),
+            "both_named_families_shown": sum(p["both_named_families"] is True for p in pairs),
+            "both_named_families_sku_verified": sum(
+                p["both_named_families_sku_verified"] is True for p in pairs
+            ),
+        },
+    }
+
+
+def comparison_pair(row, audit, by_key):
+    """Separate presence of both named sides; unresolved catalogue evidence stays unknown."""
+    if row.get("category") != "comparison":
+        return None
+    parts = re.split(r"\b(?:или|и)\b", normalize(row["query"]), maxsplit=1)
+    parts = [re.split(r"\b(?:для|вместо)\b", p, maxsplit=1)[0] for p in parts]
+    tokens = [set(lemmas(re.sub(r"\bсравнить\b", "", p)).split()) for p in parts]
+    groups = [[], []]
+    if len(tokens) == 2:
+        # Only source-labelled identities may ground the named sides. A missing side
+        # (e.g. an absent vendor) cannot be inferred from arbitrary returned products.
+        for key in row["exact"]:
+            product = by_key.get(key)
+            if product is None:
+                continue
+            identity = set(lemmas(product.name + " " + product.vendor).split())
+            scores = [
+                sum(
+                    any(t == word or (len(t) >= 5 and word.startswith(t[:5])) for word in identity)
+                    for t in side
+                )
+                for side in tokens
+            ]
+            if max(scores) > 0 and scores[0] != scores[1]:
+                groups[0 if scores[0] > scores[1] else 1].append(key)
+    known = all(groups)
+    shown = {a["product_key"] for a in audit}
+    verified = {a["product_key"] for a in audit if not a["unsuitable"]}
+    return {
+        "named_sides": parts,
+        "catalogue_groups": groups,
+        "grounding": "unique name/vendor token evidence within frozen positive identities",
+        "both_named_families": all(shown.intersection(g) for g in groups) if known else None,
+        "both_named_families_sku_verified": all(verified.intersection(g) for g in groups)
+        if known
+        else None,
     }
 
 
@@ -469,6 +548,7 @@ def b2b_record(row, cards, by_key, evidence):
     success = any(known(a) for a in audit)
     return {
         "audit": audit,
+        "comparison_pair": comparison_pair(row, audit, by_key),
         "hit_lower": int(hit),
         "hit_upper": int(upper),
         "success_lower": int(success),
@@ -527,6 +607,15 @@ def evaluate_population(rows, products, *, index, knowledge, provider, evidence=
     traces = {s: [] for s in rankings}
     for number, row in enumerate(rows, 1):
         qid, query = row["query_id"], row["query"]
+
+        def run_rules(query=query):
+            started = perf_counter()
+            response = search(query, products, index_dir=index, knowledge_dir=knowledge)
+            return response, {"latency_ms": (perf_counter() - started) * 1000, "fast_path": True}
+
+        order = ["agent", "rules"] if number % 2 else ["rules", "agent"]
+        if order[0] == "rules":
+            response, rule_trace = run_rules()
         if provider:
             provider.results.clear()
             provider.errors = 0
@@ -540,15 +629,12 @@ def evaluate_population(rows, products, *, index, knowledge, provider, evidence=
             "understanding": {"intent": _agent_intent(result.trace.understood, True)},
         }
         trace = result.trace.to_dict()
-        trace.pop("understood")
         trace.pop("tool_calls")
-        trace.pop("rejected")
         trace["provider_results"] = list(provider.results) if provider else []
         trace["provider_errors"] = provider.errors if provider else 0
         traces["agent"].append(trace)
-        started = perf_counter()
-        response = search(query, products, index_dir=index, knowledge_dir=knowledge)
-        rule_trace = {"latency_ms": (perf_counter() - started) * 1000, "fast_path": True}
+        if order[0] == "agent":
+            response, rule_trace = run_rules()
         rankings["rules"][qid] = {
             "results": [
                 {"product_key": c["product_key"], "relevant": c.get("relevant")}
@@ -565,6 +651,12 @@ def evaluate_population(rows, products, *, index, knowledge, provider, evidence=
                 "query_id": qid,
                 "query": query,
                 "split": row["split"],
+                "expected_intent": row["intent"],
+                "predicted_intent": result.trace.understood.intent
+                if system == "agent"
+                else response["understanding"]["intent"],
+                "predicted_label_intent": rankings[system][qid]["understanding"]["intent"],
+                "measurement_order": order,
                 "top4": [
                     {
                         k: c.get(k)
@@ -711,7 +803,24 @@ def dev_shortfalls(datasets):
             for record in measured["per_query"].values():
                 metric = record["metrics"]
                 violations = [v for a in record.get("audit", []) for v in a["violations"]]
-                if violations or metric["hit_at_1"] == 0 or metric["intent_accuracy"] == 0:
+                paired = (
+                    split["systems"]
+                    .get("rules", {})
+                    .get("per_query", {})
+                    .get(record["query_id"], {})
+                )
+                understood = record["trace"].get("understood", {})
+                nonsense_override = (
+                    system == "agent"
+                    and record.get("predicted_intent") == "nonsense"
+                    and understood.get("source") == "llm"
+                    and not record["top4"]
+                    and paired.get("metrics", {}).get("hit_at_1") == 1
+                )
+                slow = record["trace"]["latency_ms"] >= (
+                    1000 if record["trace"]["fast_path"] else 4000
+                )
+                if violations or metric["hit_at_1"] == 0 or metric["intent_accuracy"] == 0 or slow:
                     findings.append(
                         {
                             "dataset": dataset,
@@ -721,10 +830,34 @@ def dev_shortfalls(datasets):
                             "violations": sorted(set(violations)),
                             "hit_at_1": metric["hit_at_1"],
                             "intent_accuracy": metric["intent_accuracy"],
-                            "module_and_fix": "search.agent.verify/tools: enforce SKU guards"
+                            "predicted_intent": record.get("predicted_intent"),
+                            "predicted_label_intent": record.get("predicted_label_intent"),
+                            "expected_intent": record.get("expected_intent"),
+                            "latency_ms": record["trace"]["latency_ms"],
+                            "latency_bound_exceeded": slow,
+                            "rules_hit_at_1": paired.get("metrics", {}).get("hit_at_1"),
+                            "cause": "live_llm_nonsense_overrides_rules_recognition"
+                            if nonsense_override
+                            else "sku_guard_failure"
+                            if violations
+                            else "intent_miss"
+                            if metric["intent_accuracy"] == 0
+                            else "label_lower_bound_miss"
+                            if metric["hit_at_1"] == 0
+                            else "latency_overrun",
+                            "module_and_fix": "search.agent.parse/loop: preserve recognized rules "
+                            "identity/layout evidence before accepting a live LLM nonsense verdict"
+                            if nonsense_override
+                            else "search.agent.verify/tools: enforce SKU guards"
                             if violations and system == "agent"
                             else "search.rank/understand: enforce SKU guards; retrieve family"
                             if system == "rules"
+                            else "search.agent.loop/tools/search.rank: bound warm tool execution "
+                            "within the wall budget"
+                            if slow
+                            and not violations
+                            and metric["intent_accuracy"] != 0
+                            and metric["hit_at_1"] != 0
                             else "search.agent.parse/loop: inspect dev intent and family retrieval",
                         }
                     )
@@ -737,6 +870,11 @@ def render_markdown(report):
         "",
         f"Provider: **{report['provider']['mode']}**. Git: `{report['git_sha']}`.",
         f"Verified full catalogue: **{report['catalogue']['verified_full_catalogue']}**.",
+        f"Timing order: {report['measurement_order']}.",
+        f"Intent mapping: `{json.dumps(report['intent_taxonomy'])}`.",
+        "Main dev sampling, when requested, is recorded in provenance with the exact selected IDs. "
+        "The frozen challenge source has test rows only; diagnostic examples come from dev, "
+        "never relabelled challenge rows.",
         "",
         "Reproduce:",
         "",
@@ -777,7 +915,10 @@ def render_markdown(report):
     for finding in report["dev_shortfalls"]:
         lines += [
             f"- {finding['dataset']}/{finding['system']}/{finding['query_id']}: "
-            f"{finding['query']} — {', '.join(finding['violations']) or 'label/intent miss'}; "
+            f"{finding['query']} — {finding['cause']}; "
+            f"raw={finding['predicted_intent']}, mapped={finding['predicted_label_intent']}, "
+            f"expected={finding['expected_intent']}; {finding['latency_ms']:.2f} ms; "
+            f"guards={','.join(finding['violations']) or 'none'}; "
             f"{finding['module_and_fix']}."
         ]
     lines += [
@@ -806,10 +947,15 @@ def render_markdown(report):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--index", type=Path, required=True)
-    parser.add_argument("--out", type=Path, default=Path("reports/agent_metrics"))
+    parser.add_argument("--out", type=Path)
     parser.add_argument("--split", choices=("dev", "test", "all"), default="dev")
     parser.add_argument(
         "--main-split", choices=("dev", "test", "all"), help="Override --split for main only"
+    )
+    parser.add_argument(
+        "--main-dev-per-phenomenon",
+        type=int,
+        help="Main dev only: first N query IDs per phenomenon (test/B2B are never sampled)",
     )
     parser.add_argument("--final", action="store_true")
     parser.add_argument("--queries", type=Path, default=project_path("data/eval/queries.csv"))
@@ -828,6 +974,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if (args.split in {"test", "all"} or args.main_split in {"test", "all"}) and not args.final:
         parser.error("test/all splits are frozen; --final is required (never tune on test)")
+    if args.main_dev_per_phenomenon is not None and args.main_dev_per_phenomenon < 1:
+        parser.error("--main-dev-per-phenomenon must be positive")
+    if args.out is None:
+        args.out = Path("reports/agent_metrics" if args.final else "data/agent_metrics_dev")
     # Pin a single generation before reading any canonical file.
     index = (args.index / "products.json").resolve(strict=True).parent
     products = load_products(index)
@@ -864,6 +1014,23 @@ def main(argv=None):
                 if selected_split != "all" and split != selected_split:
                     continue
                 population = [r for r in rows if r["split"] == split]
+                if name == "main" and split == "dev" and args.main_dev_per_phenomenon:
+                    counts = Counter()
+                    selected = []
+                    for row in sorted(population, key=lambda r: r["query_id"]):
+                        if counts[row["phenomenon"]] < args.main_dev_per_phenomenon:
+                            selected.append(row)
+                            counts[row["phenomenon"]] += 1
+                    info = {
+                        **info,
+                        "dev_sampling": {
+                            "rule": "first query IDs per exact phenomenon; outcome-independent",
+                            "per_phenomenon": args.main_dev_per_phenomenon,
+                            "available_population": len(population),
+                            "selected_query_ids": [r["query_id"] for r in selected],
+                        },
+                    }
+                    population = selected
                 if not population:
                     continue
                 print(
@@ -892,11 +1059,18 @@ def main(argv=None):
         check=True,
     ).stdout.strip()
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": datetime.now(UTC).isoformat(),
         "git_sha": revision,
         "git_dirty": bool(dirty),
         "final": args.final,
+        "measurement_order": "alternating: odd queries agent/rules, even queries rules/agent",
+        "intent_taxonomy": {
+            "category_and_comparison": "hardware_category for hardware; else software_category",
+            "vendor_only_product": "vendor if vendors_include nonempty and family/category empty",
+            "nonsense": "unknown",
+            "other": "unchanged; mapping is prediction-only, independent of expected labels",
+        },
         "command": shlex.join(
             [
                 "uv",

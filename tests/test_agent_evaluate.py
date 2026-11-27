@@ -200,6 +200,50 @@ def test_a1_unknown_labels_have_no_credit_and_can_reverse_comparison(evidence):
     assert p["status"] == "pass" and p["shared_judged_population"] == 1
 
 
+def test_a1_analog_is_separate_and_requires_disclosure(evidence):
+    r = row(exact=[], analog=["p"], rules=rules(absent_identity="Product 2099"))
+    by_key = {"p": product()}
+    assert ev.b2b_record(r, [card()], by_key, evidence)["success_lower"] == 0
+    result = ev.b2b_record(
+        r, [card(role="analog", reasons=["Older version; check differences"])], by_key, evidence
+    )
+    assert result["hit_lower"] == 0 and result["analog_success"]
+
+
+def test_a1_operations_preserve_trace_economics_and_recorded_latency():
+    measured = ev._operations(
+        [
+            {"latency_ms": 10, "fast_path": True, "llm_calls": 0},
+            {
+                "latency_ms": 20,
+                "fast_path": False,
+                "llm_calls": 2,
+                "prompt_tokens": 200,
+                "completion_tokens": 50,
+                "cost_rub": 0.2,
+                "cache_hits": 1,
+                "provider_results": [{"latency_ms": 1700}, {"latency_ms": 1800}],
+                "provider_errors": 1,
+            },
+        ]
+    )
+    assert measured["fast_path_share"] == 0.5
+    assert measured["fast_path"] == {"samples": 1, "p50_ms": 10, "p95_ms": 10, "max_ms": 10}
+    assert measured["agent_path"]["p95_ms"] == 20
+    assert measured["observed_provider_latency_metadata"]["p95_ms"] == 1800
+    assert measured["prompt_tokens"] == 200 and measured["completion_tokens"] == 50
+    assert measured["cost_per_query_rub"] == 0.1 and measured["cache_hits"] == 1
+    assert measured["llm_calls"] == 2 and measured["provider_errors"] == 1
+
+
+def test_a1_fixed_pack_can_cover_fewer_devices_but_range_cannot_prove_budget(evidence):
+    p = product(name="Лицензия на 20 ПК")
+    r = row(rules=rules(devices=10, budget_rub=200))
+    assert not ev.audit_cards(r, [card()], {"p": p}, evidence)[0]["unsuitable"]
+    p.variants[0].name = "Лицензия на 10-20 ПК"
+    assert ev.audit_cards(r, [card()], {"p": p}, evidence)[0]["checks"]["budget_rub"] == "unknown"
+
+
 def synthetic_set(tmp_path, products):
     """A deliberately authored tiny v2-shaped dataset, not production labels."""
     p = tmp_path / "b2b"
@@ -383,6 +427,73 @@ def test_a2_v2_freeze_and_archive_rejected_on_tampering(tmp_path, index):
     (p / "v1/manifest.json").write_text("{}")
     with pytest.raises(ValueError, match="parent manifest mismatch"):
         ev.load_b2b(p)
+
+
+def test_a3_final_cli_includes_main_test_challenge_and_b2b(tmp_path, index, monkeypatch):
+    products = load_products(index)
+    b2b = synthetic_set(tmp_path, products)
+    fields = [
+        "query_id",
+        "query",
+        "expected_product_keys",
+        "expected_category",
+        "intent",
+        "phenomenon",
+        "split",
+        "rationale",
+        "answerable",
+        "family",
+    ]
+    for name in ("main.csv", "challenge.csv"):
+        with (tmp_path / name).open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields)
+            writer.writeheader()
+            writer.writerow(
+                dict(
+                    zip(
+                        fields,
+                        [
+                            "own-final",
+                            "astra linux",
+                            "group:121231",
+                            "",
+                            "product",
+                            "synthetic",
+                            "test",
+                            "Own test",
+                            "true",
+                            "own",
+                        ],
+                        strict=True,
+                    )
+                )
+            )
+    monkeypatch.setattr(ev, "get_provider", lambda: None)
+    out = tmp_path / "final"
+    ev.main(
+        [
+            "--index",
+            str(index),
+            "--out",
+            str(out),
+            "--split",
+            "all",
+            "--final",
+            "--queries",
+            str(tmp_path / "main.csv"),
+            "--challenge",
+            str(tmp_path / "challenge.csv"),
+            "--b2b",
+            str(b2b),
+        ]
+    )
+    report = json.loads(out.with_suffix(".json").read_text())
+    assert report["final"] and report["provider"]["mode"] == "none"
+    for dataset in ("main", "challenge"):
+        assert report["datasets"][dataset]["splits"]["test"]["population"] == 1
+    assert report["target_status"]["main_test_agent_hit_at_1"]["status"] in {"pass", "fail"}
+    assert report["target_status"]["challenge_agent_intent_accuracy"]["status"] in {"pass", "fail"}
+    assert report["catalogue"]["verified_full_catalogue"] is False
 
 
 def test_a3_provenance_rejects_wrong_hash_and_targets_are_measured(index):

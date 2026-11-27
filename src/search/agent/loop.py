@@ -219,22 +219,6 @@ def _difference(title: str, asked: str, query: str | None, reason: str) -> list[
     return lines
 
 
-_GENERIC_UPSELL = "Может понадобиться для задачи; совместимость требует проверки."
-
-
-def _sourced_upsell(card: AgentCard, item: Mapping[str, Any], reason: str) -> None:
-    """Replace the verifier's generic upsell line with the rules' sourced record."""
-    lines = [reason]  # the rules' explanation: sourced reason followed by its caveat
-    if item.get("source"):
-        lines.append("Источник: " + str(item["source"]))
-    if item.get("date"):
-        lines.append("Проверено: " + str(item["date"]))
-    if card.reasons and card.reasons[0] == _GENERIC_UPSELL:
-        card.reasons[0:1] = lines
-    else:
-        card.reasons += lines
-
-
 def _distinct_vendors(names: Iterable[str], knowledge_dir: str | Path) -> list[str]:
     """One label per vendor identity: alternate spellings of one vendor count once."""
     distinct: list[str] = []
@@ -515,13 +499,6 @@ class _Run:
                 card.reasons.append("Из готового комплекта: " + reason)
             if fallback and item.get("role_hint") is None and item.get("section") != _KIT_SECTION:
                 card.reasons += _difference(card.title, self.asked, item.get("found_by"), reason)
-            if (
-                item.get("role_hint") == "upsell"
-                and item.get("section") != _KIT_SECTION
-                and item.get("relation") in {"complements", "compatible_with"}
-                and reason
-            ):
-                _sourced_upsell(card, item, reason)
             if item.get("profile_reason"):
                 card.reasons.append(str(item["profile_reason"]))
                 self.profile_reasons[card.product_key] = str(item["profile_reason"])

@@ -350,19 +350,19 @@ class _Run:
         return len(keys)
 
     def candidates(self) -> list[dict[str, Any]]:
+        # Without a segment the profile order is the batch's own order; skip its copies.
+        segment = self.record.segment
         ordered = []
         for number in sorted({n for _, n, _ in self.batches}):
             for group in _GROUPS:
-                ordered += _interleave(
-                    [
-                        profile_bias(
-                            [self.items[key] for key in keys if key not in self.vetoed],
-                            self.record.segment,
-                        )
-                        for g, n, keys in self.batches
-                        if g == group and n == number
-                    ]
-                )
+                batches = [
+                    [self.items[key] for key in keys if key not in self.vetoed]
+                    for g, n, keys in self.batches
+                    if g == group and n == number
+                ]
+                if segment is not None:
+                    batches = [profile_bias(batch, segment) for batch in batches]
+                ordered += _interleave(batches)
         return ordered
 
     def seeds(self) -> list[str]:

@@ -10,6 +10,31 @@ builds vocabulary; it does not absorb resolution for arbitrary new input.
 The original submission made no production code change. Tests add `Антив` to existing HTTP
 category and fixture latency coverage, alongside the printer and notebook prefixes.
 
+## Review fix in progress
+
+The revised implementation precomputes catalogue name/vendor matching forms,
+name-word postings, global fuzzy vocabulary, and complete sourced target
+memberships inside `suggest.py`. For unseen input it selects candidates in original
+feed order and calls the unchanged shared parser. Global fuzzy winners and sourced
+families remain available even outside literal prefix matches. No benchmark query
+answers are prefilled. The complete suggestion vocabulary/category counts still
+use the full catalogue.
+
+The revised one-shot protocol uses 634 unique keystroke prefixes of 40 queries,
+including hardware, software, aliases, misspellings, wrong keyboard layout,
+unavailable plans and unknown input. Only `suggest('а', products)` precedes timing,
+matching API vocabulary prewarm. Each prefix is asserted absent from the query
+resolution cache before timing. Wall and thread CPU samples are separate. A second
+batch measures 100 repeats of the 12 standard plus 3 category queries. Full payloads
+are compared with the original implementation outside timing; fresh HTTP probes
+cover `принтер hp` and `maxpatrol vm`. Run with `PYTHONHASHSEED=0`.
+
+Fixture controls on the post-T-1677 merge: all 634 prefixes produce identical full
+payloads to the original implementation; 132 suggestion/scope checks and 32
+specific full-catalogue-reference equivalence checks passed. These fixture results
+do not establish the full-index latency requirement. Full-feed acquisition/build
+and first-use timing remain pending.
+
 ## Full-index result
 
 Measured 2026-11-27 21:08 UTC on revision `356fb087328c363ad64420403ac397b8348050db`

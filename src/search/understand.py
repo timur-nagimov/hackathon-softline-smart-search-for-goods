@@ -14,6 +14,7 @@ from rapidfuzz.distance import DamerauLevenshtein
 from search.knowledge import evidence, load_knowledge, mechanism
 from search.models import Product, QueryUnderstanding
 from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
+from search.router_scope import router_evidence
 
 _COUNT = (
     r"(\d+)\s+(пользовател\w*|человек\w*|сотрудник\w*|users?\b|компьютер\w*|"
@@ -711,6 +712,8 @@ def _match(query: str, phrase: str) -> tuple[int, str] | None:
 
 def _semantic_member(slug: str, product: Product) -> bool:
     """Require a product identity; raw ancestor labels are not semantic membership."""
+    if slug == "routers":
+        return router_evidence(product)["complete"]
     name = normalize(product.name)
     leaf = normalize(product.category_path[-1]) if product.category_path else ""
     patterns = {
@@ -800,6 +803,7 @@ def _category_members(slug: str, scope: dict, products: Sequence[Product]) -> li
         "servers",
         "notebooks",
         "network-switches",
+        "routers",
         "antivirus",
         "windows-os",
         "office-suites",

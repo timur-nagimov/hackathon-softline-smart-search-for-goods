@@ -123,3 +123,21 @@ Standing rule #5424 and task message #5425 subsequently waived those holds; the
 current contract requires merging current main, confirming the focused tests,
 running `bash scripts/check.sh` once and submitting through agflow. T-1350 still
 owns product integration and complete 466 DEV evidence.
+
+## Resumed validation, 2026-11-27
+
+For attempt T-1374-e2-a4, `git fetch origin` followed by `git merge origin/main`
+reported already up to date with main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e`.
+The focused public-helper command passed all 82 tests in 0.04 seconds. Additional
+product-prefixed checks returned 59 months for `for 4 years and 11 months` and
+`11months+4years`; `4 years or 11 months` and `4 years and 0.25 months` returned
+ambiguous results with complete bounded spans. All four preserved surrounding
+`CSP5.0`, year, user and device numbers outside the spans.
+
+One unfiltered `bash scripts/check.sh` at commit `4832b0f` exited 0: Ruff passed
+and all 5,351 tests passed in 660.99 seconds, including the 82 helper cases.
+The only warning was the existing Starlette TestClient/httpx deprecation.
+The helper and tests are unchanged; this attempt updated only this document.
+The whole three-file diff was reviewed before submission. A1 is covered by exact
+arithmetic and original-offset tests; A2 by bounded rejection, unchanged-input
+and single/nonterm deferral tests. Product integration remains T-1350's task.

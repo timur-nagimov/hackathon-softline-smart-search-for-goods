@@ -294,6 +294,17 @@ class _Run:
         found = self.tools.search_catalog(query, self.filters(), limit)
         return [{**item, "found_by": query} for item in found]
 
+    def searches(self, queries: Sequence[str], limit: int = _SEARCH_LIMIT) -> Iterable[list[dict]]:
+        """Each query's results; after the first, only while the wall budget lasts."""
+        for index, query in enumerate(queries):
+            if index and self.left() < _ROUND_MIN_S:
+                skipped = ", ".join(f"«{q}»" for q in queries[index:])
+                self.notes.append(
+                    f"Бюджет {WALL_BUDGET_S:g} с исчерпан: запросы {skipped} пропущены."
+                )
+                return
+            yield self.search(query, limit)
+
     def reveal_exclusions(self) -> None:
         """Search the first query once without the exclusion, so its removals are visible.
 
@@ -301,6 +312,9 @@ class _Run:
         excluded_vendor: the trace shows what the exclusion removed, not only its absence.
         """
         if not self.record.vendors_exclude:
+            return
+        if self.left() < _ROUND_MIN_S:
+            self.notes.append("Бюджет исчерпан: отклонённые исключением товары не показаны.")
             return
         include = list(self.record.vendors_include)
         filters = {"vendors_include": include} if include else None
@@ -501,8 +515,8 @@ def _product(run: _Run, max_rounds: int) -> None:
     """The named product with its SKU, analogs at once when it is absent, cross-sell after."""
     run.rounds = 1
     run.asked = run.record.family or run.queries[0]
-    for query in run.queries:
-        run.add(run.search(query), "primary")
+    for found in run.searches(run.queries):
+        run.add(found, "primary")
     run.reveal_exclusions()
     run.check(best=True)
     seeds: list[str] = []
@@ -539,8 +553,8 @@ def _broaden_product(run: _Run, max_rounds: int) -> None:
             break
         run.rounds += 1
         run.notes.append(f"Раунд {run.rounds}: ничего не подошло, расширенные запросы {queries}.")
-        for query in queries:
-            run.add(run.search(query), "primary")
+        for found in run.searches(queries):
+            run.add(found, "primary")
         run.check()
 
 
@@ -573,8 +587,8 @@ def _categories(
 ) -> None:
     """Four distinct families: each search query, a task's kit, then broader rounds."""
     run.rounds = 1
-    for query in run.queries:
-        run.add(run.search(query), "primary")
+    for found in run.searches(run.queries):
+        run.add(found, "primary")
     run.reveal_exclusions()
     run.check()
     if run.record.intent == "task":
@@ -595,8 +609,8 @@ def _categories(
         added = 0
         if queries:
             actions.append(f"расширенные запросы {queries}")
-            for query in queries:
-                added += run.add(run.search(query), "primary")
+            for found in run.searches(queries):
+                added += run.add(found, "primary")
         if survivors:
             actions.append("аналоги прошедших проверку")
             for key in survivors:
@@ -616,8 +630,7 @@ def _categories(
 def _comparison(run: _Run) -> None:
     """The exact card of each compared product: the best match of each search query."""
     run.rounds = 1
-    for query in run.queries:
-        found = run.search(query, _COMPARE_LIMIT)
+    for found in run.searches(run.queries, _COMPARE_LIMIT):
         relevant = [item for item in found if item.get("relevant") is not False]
         run.add(relevant[: _MAX_CARDS if len(run.queries) == 1 else 1], "primary")
     run.reveal_exclusions()

@@ -9,7 +9,7 @@ from time import perf_counter
 import pytest
 
 from search.agent import loop
-from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMResult, ToolCall
+from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMResult, TaskRecord, ToolCall
 from search.agent.loop import agent_search
 from search.agent.parse import clear_response_cache
 from search.agent.tools import CatalogTools, vendor_matches
@@ -200,9 +200,18 @@ def test_a1_excluded_vendor_is_never_a_card_and_its_rejections_are_traced(produc
     assert trace.understood.source == "rules_fallback" and trace.understood.vendors_exclude
     assert len(result.cards) == 4
     assert not any(vendor_matches(catalog[c.product_key].vendor, "Kaspersky") for c in result.cards)
-    excluded = {r.product_key for r in trace.rejected if r.reason_code == "excluded_vendor"}
+    # Nor a product built on the excluded brand's engine, whoever sells it.
+    assert not any("kaspersky" in card.title.casefold() for card in result.cards)
+    rejections = [r for r in trace.rejected if r.reason_code == "excluded_vendor"]
+    excluded = {r.product_key for r in rejections}
     assert excluded
-    assert all(vendor_matches(catalog[key].vendor, "Kaspersky") for key in excluded)
+    for rejection in rejections:
+        product = catalog[rejection.product_key]
+        if vendor_matches(product.vendor, "Kaspersky"):
+            assert rejection.reason == "Производитель исключён условиями запроса."
+        else:
+            assert "powered by Kaspersky" in product.name
+            assert rejection.reason.startswith("Бренд базового продукта или движка исключён")
     # Every Kaspersky product an unfiltered search shows was rejected, not silently hidden.
     unfiltered = CatalogTools(products).search_catalog(
         trace.understood.search_queries[0], None, loop._SEARCH_LIMIT
@@ -367,6 +376,22 @@ def test_time_before_the_provider_call_shrinks_its_timeout(products, monkeypatch
     assert provider.calls[0][0] == "parse"
     assert provider.calls[0][1] <= loop.WALL_BUDGET_S - 1.0 - loop._ROUND_MIN_S
     assert result.trace.understood.source == "llm"
+
+
+def test_searches_after_the_first_stop_when_the_budget_is_spent(products, monkeypatch):
+    understood = TaskRecord.from_dict(
+        {**ASTRA_RECORD, "query": ASTRA_QUERY, "source": "llm", "confidence": 0.8}
+    )
+    meta = {"fast_path": False, "llm": None, "error": None, "latency_ms": 0.0, "notes": []}
+    monkeypatch.setattr(loop, "parse_task", lambda *a, **k: (deepcopy(understood), deepcopy(meta)))
+    monkeypatch.setattr(loop, "WALL_BUDGET_S", 0.0)
+    result = agent_search(ASTRA_QUERY, products)
+    searched = [call.args["query"] for call in calls(result, "search_catalog")]
+    assert searched == ASTRA_RECORD["search_queries"][:1]
+    skipped = ", ".join(f"«{q}»" for q in ASTRA_RECORD["search_queries"][1:])
+    assert f"Бюджет 0 с исчерпан: запросы {skipped} пропущены." in result.trace.notes
+    assert result.trace.rounds == 1 and calls(result, "select_sku") == []
+    as_json(result)
 
 
 def test_wall_budget_stops_new_rounds_and_llm_calls(products, monkeypatch):

@@ -89,6 +89,7 @@ SHA-256 identities:
 | compact-result.json | `b414ebbf33a40540216e4b64f52dd83075cc97e886a0f32d1e711e2bb879ed75` |
 
 This author check verifies the helper contract. Public loader/API integration
-and its strict independent source oracle remain T-1406/T-1400 work. Publication
-awaits the separately required vendor/account review and new native placement
-admission; author success does not release those gates.
+and its strict independent source oracle remain T-1406/T-1400 work. The current
+task contract and lead reset #5424 supersede the historical publication holds:
+merge current `origin/main`, run `bash scripts/check.sh` once, then submit for
+the hub's check and review.

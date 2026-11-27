@@ -1,7 +1,7 @@
 # Retained verifier memory investigation (T-1427)
 
 Status: bounded split-key dictionary implementation authorized in 4542/4543;
-**no historical-node or full-suite admission/pass**.
+historical isolated node passed below; **full suite remains unverified**.
 Actual runner: `10.211.59.139-vpn.dhcp.yndx.net` (R1002). Interpreter:
 CPython 3.14.7, Clang 21.0.0, existing `.venv/bin/python`; no dependency,
 environment, runner, original test, archive, manifest, or catalogue changes.
@@ -158,6 +158,52 @@ owned directory using `git show 84a1054:docs/alternative-purchase-terms/review-f
 Use the extractor below to generate the 16-row gzip there, then run each
 probe in fresh alternating `.venv/bin/python` subprocesses. `--previous`
 selects retained previous bytes. JSON result validation follows measurement.
+
+## Admitted unchanged historical node
+
+Lead admission 4550/4551 bound one isolated run to clean frozen
+`4d2090872a941f1c9ab41368614b73ef86e28da0` on actual R1002. The exact command
+was `bash scripts/check.sh tests/test_evidence_gzip_portability.py::test_original_complete_pair_retains_exact_historical_hashes -q`.
+The guard source in the appendix has SHA-256
+`2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+At 01:21:42.074376Z its fresh PID-deduplicated runner preflight measured
+774,782,976 B, no heavy jobs, runner root 27403, guard 88786.
+
+**Exit 0: Ruff and 1 unchanged historical test passed in 151.46 s**.
+The test reconstructed 466 complete responses in both arms, then independently
+encoded and checked the unchanged historical raw and gzip hashes above.
+Start 2026-11-27T01:21:42.074806Z; terminal 01:24:15.424650Z;
+external elapsed 153.350284 s. Exact 7e9 job/8e9 runner-union guards did not
+fire. Sampled maxima were 4,584,243,200 B job and 5,282,267,136 B union.
+
+Configured polling was 0.5 s with 278 snapshots. Actual gaps: min 0.535159,
+median 0.544327, p95 0.546211, p99 0.556763, **max 2.286115 s**. The lone
+>1 s gap was elapsed 76.208642→78.494756 s. This scheduling/snapshot deviation
+is disclosed; sampled maxima do not prove a continuous memory bound.
+No automatic retry followed. Lead was notified in 4561.
+
+All 1,634 tracked file hashes and HEAD were identical before/after. The
+identical freeze JSON SHA is
+`b744bf53599bab9a934032a98f70523f9c62427a2958ad31e78a05206fc11f08`;
+canonical sorted freeze aggregate is
+`2db8aaed703961ddab82b153cfd5ff60e204425ae0c09c757a0f111e6b5a850a`.
+Cleanup 01:24:15.460021Z showed no remaining job PIDs 88790/88792/88796/88798
+or process-group 88790. A separate complete numeric ps readback after terminal
+also found those PIDs, descendants, groups and guard 88786 absent.
+
+Ignored evidence under `data/evidence-verifier-peak-memory/isolated/`:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| check.log | 129 | `9543f07aa0165e25ef7e3cef5692b618e8396d609924e0aa5e711007cc480834` |
+| memory.jsonl | 65733 | `311112fa97dfb061a92ee6e476b035fca73182fc9b9506fc40dd896cfdc826bf` |
+| result.json | 7243 | `f44fb5636f9271b1d569ed315cfa583210a6199939085f6d70caa83fad58a3b4` |
+| cleanup.json | 158 | `098fbac4c95a00e12971c9113efb593fb5c6a09cb401ad4bc5308cfdef02861d` |
+| preflight.json | 1670 | `9fd18b6213b66f0a922e4f531da2a41708d9c353197c0504acf084470f76ba82` |
+| frozen-before.json / frozen-after.json | 204508 each | `b744bf53599bab9a934032a98f70523f9c62427a2958ad31e78a05206fc11f08` |
+
+Full canonical and publication require separate admission. No full run or
+submission has started; this doc-only evidence update changes no tested source.
 
 ### extract.py
 

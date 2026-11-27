@@ -206,6 +206,8 @@ def append_event(path, event):
 
     Does not promise multiprocess locking or crash durability. Refuses to append to
     a truncated last line, preserving the damaged evidence for diagnosis.
+    Short or invalid write counts raise OSError without retry or rollback; failed
+    writes may leave a partial record that must be retained for diagnosis.
     """
     snapshot = _json_copy(event)
     validate_event(snapshot)
@@ -218,7 +220,12 @@ def append_event(path, event):
             if stream.tell():
                 stream.seek(-1, 2)
                 _require(stream.read(1) == b"\n", "Event log has an incomplete final line")
-            stream.write(payload)
+            written = stream.write(payload)
+            if type(written) is not int or written != len(payload):
+                raise OSError(
+                    "Incomplete event append: write did not report the full byte count; "
+                    "event log may contain a partial record"
+                )
             stream.flush()
 
 

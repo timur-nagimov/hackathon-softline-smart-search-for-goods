@@ -37,6 +37,13 @@
     : 'Цена по запросу';
   const absentNotes = new Set(['', '-', '–', '—', 'n/a', 'другое или отсутствует',
     'не определено', 'не определен', 'не определена', 'не указано']);
+  function stockStatus(variant) {
+    const raw = variant?.raw_fields?.attributes?.available;
+    const source = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+    if (source === 'true') return 'В наличии (по данным фида)';
+    if (source === 'false') return 'Нет в наличии по данным фида';
+    return 'Наличие уточняется';
+  }
   function salesNotes(variant) {
     const source = variant?.raw_fields?.fields?.sales_notes;
     if (!Array.isArray(source)) return null;
@@ -288,7 +295,7 @@
       const notes = salesNotes(variant);
       if (notes) priceBlock.append(notes);
       details.textContent = (selected.params || []).map(p => `${p.name}: ${p.value}${p.unit ? ` ${p.unit}` : ''}`).join('\n');
-      if (variant) details.append(document.createTextNode(`${details.textContent ? '\n' : ''}SKU: ${variant.sku} · ${variant.available ? 'В наличии' : 'Наличие уточняется'}`));
+      if (variant) details.append(document.createTextNode(`${details.textContent ? '\n' : ''}SKU: ${variant.sku} · ${stockStatus(variant)}`));
       const url = safeURL(selected.url);
       if (url) {
         const link = el('a', 'Открыть товар ↗'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; linkSlot.replaceChildren(link);

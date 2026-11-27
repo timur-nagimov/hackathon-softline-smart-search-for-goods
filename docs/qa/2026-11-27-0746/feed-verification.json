@@ -1,0 +1,9 @@
+{
+  "source": "SPEC.md Google Drive URL via bash scripts/fetch_data.sh",
+  "downloaded": "2026-11-27",
+  "catalog_date": "2026-11-25",
+  "expected_feed_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "observed_feed_sha256": "27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148",
+  "matches": true,
+  "ordinary_file": true
+}

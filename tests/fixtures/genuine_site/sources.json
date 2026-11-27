@@ -1,0 +1,66 @@
+[
+  {
+    "query": "сервер",
+    "source_url": "https://store.softline.ru/search/?query=%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80",
+    "request_started_at": "2026-11-26T20:55:15.665269+00:00",
+    "fetched_at": "2026-11-26T20:55:21.152804+00:00",
+    "saved_by": "agent:A-1355",
+    "http_status": 200,
+    "raw_path": "server.raw",
+    "sha256": "55bcefd9687d846b642508f98d9d8001e49a92540f5b5eb4fd4f7d7e26f4e8f5",
+    "raw_size": 807390,
+    "status": "unavailable_captcha",
+    "results": [],
+    "authorization": "person3210; T-1036 updated objective",
+    "interval_seconds": 2.0,
+    "snippet_path": "server-anchors.html",
+    "snippet_sha256": "9b81ffc22b6d63e10bb4d9885d3e873efcfa50cdc673a717209accd0b95cb588",
+    "snippet_note": "Exact original anchor byte spans joined by newline; first ten DOM-order results; not the full response.",
+    "parser_spans": [
+      {
+        "path": "server-all-anchors.html",
+        "sha256": "e22c50b89ec8303272e941db64b0b2118a65fffb7fac0029daa294ca983365f6"
+      },
+      {
+        "path": "server-result-context.html",
+        "sha256": "09ca039f433b1ea7e46497a0eeb5109c3b78ac86ea81a294eef3b7bb9652e1ca"
+      },
+      {
+        "path": "server-widget-reference.html",
+        "sha256": "34b972910218b3df36e520bb03aeae2542e750112e8efd98686c0b7ea3eec370"
+      }
+    ]
+  },
+  {
+    "query": "astra linux",
+    "source_url": "https://store.softline.ru/search/?query=astra+linux",
+    "request_started_at": "2026-11-26T20:56:18.776475+00:00",
+    "fetched_at": "2026-11-26T20:56:21.787743+00:00",
+    "saved_by": "agent:A-1355",
+    "http_status": 200,
+    "raw_path": "probe-result.raw",
+    "sha256": "434d500a8d47447cb25ab5506fc82da92f94f72e89d665bfe56cb9e458c170d0",
+    "raw_size": 689112,
+    "authorization": "person3210; T-1036 updated objective",
+    "interval_seconds": 2.0,
+    "snippet_path": "probe-result-anchors.html",
+    "snippet_sha256": "006a08ea0da04d497640c7fbf5dd2e9d9c7b3a22bdf548bc2f6d9d064bdc28d1",
+    "snippet_note": "Exact original anchor byte spans joined by newline; first ten DOM-order results; not the full response."
+  },
+  {
+    "query": "qzxvplm123",
+    "source_url": "https://store.softline.ru/search/?query=qzxvplm123",
+    "request_started_at": "2026-11-26T20:56:21.789202+00:00",
+    "fetched_at": "2026-11-26T20:56:26.669836+00:00",
+    "saved_by": "agent:A-1355",
+    "http_status": 200,
+    "raw_path": "probe-empty.raw",
+    "sha256": "6ed54f02cb8744a601464fb6846d995b6c99614819663252f2b42ffc19e367e2",
+    "raw_size": 473449,
+    "authorization": "person3210; T-1036 updated objective",
+    "interval_seconds": 2.0,
+    "snippet_path": "probe-empty-anchors.html",
+    "snippet_sha256": "c13999fde5fb064c61ff7761f9f135c04e01d00c992044755a30e8f386c832ed",
+    "snippet_note": "Exact original anchor byte spans joined by newline; first ten DOM-order results; not the full response."
+  }
+]

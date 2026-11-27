@@ -1,0 +1,22 @@
+{
+  "artifact": "site-acquisition-20261126.blob",
+  "original_filename": "site-evidence-acquisition-20261126.tar.gz",
+  "media_type": "application/gzip",
+  "size_bytes": 12115822,
+  "sha256": "2d449492eb79cd871967ebd67570813c4bd0bcc96e5bc9add7ae29a993a2e90f",
+  "purpose": "acquisition_only_historical_drafts",
+  "final_cache_validated": false,
+  "collector": "agent:A-1355",
+  "authorization_reference": "person:3210",
+  "transport_authorization": "T-1036 objective amendment; lead message3566",
+  "frozen_test_queries_requested": 169,
+  "available_rankings": 155,
+  "excluded_exact_product_redirects": 14,
+  "rows": 565,
+  "mapped_rows": 541,
+  "unmapped_rows": 24,
+  "contains": "Original HTTP HTML and metadata, dated ordered JSON and legacy offline-import drafts, source mapping manifest, browser resource trace and prepared final integration tests.",
+  "excludes": "Raw feed, full index, browser binaries; PNGs are separate versioned files.",
+  "original_source_preserved": "data/site-evidence-acquisition-20261126.tar.gz",
+  "note": "Lossless byte copy of closed original archive, never recompressed. Acquisition custody does not establish final automated_authorized import or runtime validation; reviewed T-1347/T-1349 remain dependencies."
+}

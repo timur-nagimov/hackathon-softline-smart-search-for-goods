@@ -110,8 +110,8 @@ def _alias_identity(query, constraints=None):
         value = (constraints or {}).get(key)
         if isinstance(value, str) and normalize(value):
             text = re.sub(rf"(?<!\w){re.escape(normalize(value))}(?!\w)", " ", text)
-    filler = {"куплю", "хочу", "пожалуйста", "нужно", "лицензии", "лицензию",
-              "buy", "need", "please", "for", "on", "under"}
+    filler = {"куплю", "хочу", "пожалуйста", "нужно", "лицензии", "лицензию", "лицензий",
+              "buy", "need", "please", "for", "on", "under", "license", "licenses"}
     return " ".join(word for word in text.split() if word not in filler)
 
 
@@ -208,7 +208,7 @@ def build_report(events_path, products, *, knowledge_dir="knowledge"):
         if not match or _known_alias(term, match, vocabulary):
             continue
         proposals.append({"cluster_id": cluster_for_query.get((source, query)),
-                          "query_term": term, "status": PROPOSAL, **match,
+                          "source": source, "query_term": term, "status": PROPOSAL, **match,
                           "rationale": "Residual identity spelling has fuzzy similarity to "
                           "catalogue identity or sourced alias; not verified equivalence. "
                           "Purchase constraints removed; review target scope first.",

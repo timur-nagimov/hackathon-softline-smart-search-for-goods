@@ -30,6 +30,9 @@ def record(path, query, *, constraints=None, success=False):
     ("special edition под Astra Linux", {"edition": "special edition",
                                          "os": ["Astra Linux"]}),
     ("Pro версия 5.0", {"edition": "Pro", "version": "5.0"}),
+    ("license renewal for 3 devices for 18 months", {"devices": 3,
+                                                   "duration_months": 18,
+                                                   "license_type": "renewal"}),
 ])
 def test_a1_residual_typo_only(tmp_path, suffix, constraints, success):
     path = tmp_path / "events.jsonl"
@@ -40,6 +43,7 @@ def test_a1_residual_typo_only(tmp_path, suffix, constraints, success):
     assert len(proposals) == 1
     assert proposals[0]["query_term"] == "kasperski small ofice"
     assert proposals[0]["target_product_keys"] == ["group:3761"]
+    assert proposals[0]["source"] == "mock"
     assert proposals[0]["example_queries"] == [{"value": query, "count": 1}]
     assert bool(report["analyst"]["clusters"]) is not success
 
@@ -67,13 +71,14 @@ def test_a1_audit_events_and_cli(tmp_path):
     "купить Kaspersky Small Office Security 10 пк на 2 года",
     "каспер", "каспер на 12 месяцев", "касперский",
 ])
-def test_a2_known_names_and_aliases_suppressed(tmp_path, query):
+@pytest.mark.parametrize("success", [False, True])
+def test_a2_known_names_and_aliases_suppressed(tmp_path, query, success):
     path = tmp_path / "events.jsonl"
-    record(path, query)
+    record(path, query, success=success)
     products = [Product("group:3761", "Kaspersky Small Office Security", vendor="Kaspersky")]
     report = build_report(path, products)
     assert report["content_manager"]["alias_proposals"] == []
-    assert report["analyst"]["clusters"]
+    assert bool(report["analyst"]["clusters"]) is not success
 
 
 @pytest.mark.parametrize("title", ["Microsoft 365", "Windows Server"])

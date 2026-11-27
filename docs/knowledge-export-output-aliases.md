@@ -94,6 +94,86 @@ new main changes, and run `bash scripts/check.sh` to completion before submittin
 Preserve the original T-1304 oracle and the historical results above; its owner
 must resume the independent audit after the reviewed repair merges.
 
+## Integrated author check, 2026-11-27 (A-1496)
+
+The earlier scheduling hold above is historical. The updated contract and lead
+#4794 admitted one author check on actual R1002 after T-1419's terminal success
+and independent process cleanup. Normal merge of green main
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e` produced clean checked revision
+`0cef872ef35b183c2880ebdba58d9e8b745a0c54`. Recovered starting revision was
+`aa50f28434565fd0a14a54aca7a02ed5b0e6e262`; implementation and tests remain
+`7a0655d83a05ae542c881da6d51397a44fb15224` and
+`d3132ec8cf280480d42d382e65b497ea0c3d66d5`. No production/test changes or focused
+reruns were needed. Their SHA-256 pins remain:
+
+| File | SHA-256 |
+| --- | --- |
+| `src/search/explore_knowledge.py` | `4bb157b38eba6e3351460683e6bd4070fccd635fa12e5d206b53382fa201bb6e` |
+| `tests/test_knowledge_export_output_aliases.py` | `82ddb8724c370bcff53b5c2a90f3f245b0309119f8a52841e68640359c3992f8` |
+| This document before the evidence addition | `8ebeea8a94989f7f74c0c2e09bfdf31a703642d08dd78acd5e13dd90724f823a` |
+
+Host: `10.211.59.139-vpn.dhcp.yndx.net`; checkout:
+`/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1312-e2-a5`.
+Runtime: Python 3.14.7, pytest 9.2.0, uv 0.13.10, existing venv. No install,
+environment/config changes, feed acquisition or server was required. Initial
+sandbox denial of `ps` occurred before any check; approved execution allowed the
+required process snapshots. Own complete physical-host numeric-PID snapshot at
+03:51:05.244875Z found no heavy checks and runner-root `27403` tree RSS
+738,590,720 bytes. The guard's fresh 03:51:24.509757Z preflight found no heavy
+checks and 640,139,264 bytes.
+
+The exact 4,842-byte R1002 guard from the committed T-1427 document appendix
+has SHA-256 `2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+It ran once, without filters:
+
+```sh
+.venv/bin/python data/knowledge-export-alias-check/guard.py canonical bash scripts/check.sh
+```
+
+Same session `64988` actually exited **0**: ruff passed and **5,321 tests passed,
+one dependency deprecation warning, in 621.29s**. This includes all 52 dedicated
+alias cases and 26 existing exporter cases, verifying A1 and A2 through the real
+CLI tests. Guard exit was 0 with no guard stop, wall 635.319545s, from
+03:51:24.510230Z to 04:01:59.831276Z. All **1,636 tracked file hashes and HEAD**
+matched before/after; only this evidence text was edited afterwards.
+
+Configured sampling period was 0.5s; 1,154 snapshots yielded 1,153 observed gaps
+(seconds, nearest-rank percentiles): min 0.536661, median 0.547470,
+p95 0.552283, p99 0.567865, mean 0.550308, max **4.178863**. Exactly **one gap
+exceeded 1s**. Sampled RSS maxima were **5,619,449,856 bytes** for the job tree
+and **6,104,547,328 bytes** for the PID-deduplicated runner/job union, against
+7,000,000,000 / 8,000,000,000-byte guard thresholds. These are sampled maxima;
+the late snapshot prevents any continuous memory-bound claim. No retry was run.
+
+After terminal exit, an independent complete physical-host numeric-PID snapshot
+at 04:02:04.224709Z found all 188 seen job PIDs plus guard PID/PGID `27262`
+(189 total), their descendants and job PGID `27267` absent: `remaining: {}`.
+Guard cleanup separately reported no remaining job processes.
+Raw evidence is currently retained locally under ignored
+`data/knowledge-export-alias-check/`; it is not a committed historical archive.
+The summary retains the full gap distribution and artifact hash inventory:
+
+| Artifact relative to that directory | SHA-256 |
+| --- | --- |
+| `own-preflight.json` | `72aa53cac1422b1092dacf3463de7de8ce48a70cbf9408340b4b340261c5feec` |
+| `canonical/preflight.json` | `24e9ca4c3702df66afe466f3dbf78d114d07cc58cb814d40e599a9f9081940c4` |
+| `canonical/check.log` | `b4daae707d6a1919069b325b05a63281ab258498c0ceb62d020b86254ed1644c` |
+| `canonical/memory.jsonl` | `73b503bb0d51f609743b750cd88a36d91a0063b790ad32a779481bbbbb979a78` |
+| `canonical/frozen-before.json`, `canonical/frozen-after.json` | `9ef9a5c6a5085625d0efff7f49c36e9162801a95cc418bc973edda27cdcf50f2` |
+| `canonical/result.json` | `6638483ac1b50acf8f677b35b185b965fe91071b2d5bf170b4a5468d274d2009` |
+| `canonical/cleanup.json` | `e132ab7e345c06d497ce86a77df386a21a76f994d029941601f293e042755635` |
+| `canonical/independent-host-cleanup.json` | `54a06fef6e90ac2e86ab08d837d8da11f37000aa3599df11757f7cb13c1c6799` |
+| `canonical/summary.json` | `8827fc8136beb438eb24eaacf271a508b78bfb14c0a185409ce6420eb19edcd1` |
+
+The earlier successful `4cb1048` check and later refused S-1293 timeout/install
+failure remain distinct historical results. Original ignored historical logs and
+the independent `e01cf9e` object are unavailable here; no replacement historical
+bytes or new independent audit result were created. Original T-1304 tests stay
+untouched. The updated contract requires a publication hold after this author
+success: actual Claude T-1429/account review, this task's actual other-vendor
+review and new native placement remain gates. No submit, native push or main
+check trigger is authorized by this author result.
+
 ## One-shot real CLI observation
 
 During the previous attempt, a fresh one-shot control copied committed knowledge into a temporary Unicode

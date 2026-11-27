@@ -160,6 +160,16 @@ There were no task source or assertion changes during this run; only the
 validation notes changed. The timeout-only refusal is retried once under the
 standing runner policy; a second timeout is owned by T-1530 check performance.
 
+The one authorized retry, submission `S-1458`, was also refused solely for the
+600-second runner timeout (message #6046), at approximately 72%, with no
+assertion failure reported. The runner merged main as `68ed32c` during that
+submission. This runner check is incomplete; the completed local 7,265-test
+result above was on `6a617dd`, before that automatic merge. Under standing
+rule #5975 and lead instruction #5992, there is no third submission attempt:
+T-1436 is blocked on **T-1530 (check performance owner)**. The implementation,
+test assertions and check infrastructure remain unchanged; the branch is left
+clean with these results committed for the performance owner and reviewer.
+
 ## Historical bounded checkpoint
 
 Interface: `understand`, `is_excluded` and `positive_query` keep their signatures.

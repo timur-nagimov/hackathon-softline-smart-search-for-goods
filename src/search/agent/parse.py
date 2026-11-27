@@ -533,7 +533,8 @@ def _brand_vendors(residual: str, catalogue: _Catalogue) -> list[str]:
 # A refusal word and the brand after it, up to a preposition or punctuation.
 _REFUSAL = re.compile(
     r"(?<![\w])(?:кроме|за\s+исключением|исключая|без|не|except|excluding|without|not)\s+"
-    r"(?P<brand>(?:(?![\s,;.]*(?:на|для|под|до|с|по|и|или|от|за|for|on|and|or)\b)[^\s,;()]+\s*){1,3})",
+    r"(?P<brand>(?:(?![\s,;.]*(?:кроме|без|не|исключая|за\s+исключением|except|excluding|"
+    r"without|not|на|для|под|до|с|по|и|или|от|за|for|on|and|or)\b)[^\s,;()]+\s*){1,3})",
     re.IGNORECASE,
 )
 _CASE_ENDINGS = (
@@ -580,12 +581,23 @@ def _refused_vendors(text: str, catalogue: _Catalogue) -> tuple[list[str], list[
 
 
 _MIGRATION = re.compile(r"\b(?:с|from)\s+\S+(?:\s+\S+)?\s+(?:на|to)\b", re.IGNORECASE)
-_PLATFORM = re.compile(r"\b(?:для|под|на|for|on)\s+(?!\d)[^\W\d_]", re.IGNORECASE)
+_PLATFORM = re.compile(
+    r"\b(?:для|под|на|for|on)\s+(?P<object>(?:[^\s,;()]+\s*){1,3})", re.IGNORECASE
+)
 
 
-def _platform_requirement(query: str) -> bool:
-    """Is an OS in the query a platform ('для/под/на X'), not the product or a migration source?"""
-    return bool(_PLATFORM.search(_MIGRATION.sub(" ", query)))
+def _platform_requirement(
+    query: str, products: Sequence[Product], knowledge_dir: str | Path
+) -> bool:
+    """Does a 'для/под/на X' phrase itself name an OS, so the OS is a platform requirement?
+
+    A product's own name or the source of a migration ('с X на') is not one, and neither is
+    a purpose clause ('для бизнеса') next to it.
+    """
+    for match in _PLATFORM.finditer(_MIGRATION.sub(" ", query)):
+        if understand(match.group(0), products, knowledge_dir).constraints.get("os"):
+            return True
+    return False
 
 
 def _budget(text: str) -> tuple[int | None, str]:
@@ -816,6 +828,8 @@ def _llm_record(
     catalogue: _Catalogue,
     segment: str | None,
     notes: list[str],
+    products: Sequence[Product],
+    knowledge_dir: str | Path,
 ) -> TaskRecord:
     """The validated LLM answer, with the rules' explicit numbers and missing facts merged."""
     explicit = rules.constraints.to_dict()
@@ -827,7 +841,9 @@ def _llm_record(
                 notes.append(f"{name}: в запросе {value}, LLM предложила {constraints[name]}")
             constraints[name] = value
     for name in ("os", "license_type"):
-        if constraints[name] is None and (name != "os" or _platform_requirement(query)):
+        if constraints[name] is None and (
+            name != "os" or _platform_requirement(query, products, knowledge_dir)
+        ):
             constraints[name] = explicit[name]
     excluded = _with_catalogue_names(data["vendors_exclude"], catalogue) or rules.vendors_exclude
     banned = {vendor.casefold() for vendor in excluded}
@@ -930,7 +946,9 @@ def parse_task(
         notes: list[str] = []
         segment = _segment(profile)
         try:
-            record = _llm_record(query, result.data, fallback, catalogue(), segment, notes)
+            record = _llm_record(
+                query, result.data, fallback, catalogue(), segment, notes, products, knowledge_dir
+            )
         except ValueError as error:
             meta["error"] = f"invalid LLM record: {error}"
             return None

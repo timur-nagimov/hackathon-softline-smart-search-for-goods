@@ -127,6 +127,43 @@ def test_recorded_answer_gets_no_os_from_product_or_migration_source(
     parse._catalogue_cache.clear()
 
 
+@pytest.mark.parametrize(
+    "query",
+    [
+        "Astra Linux Special Edition 2099 для бизнеса чем заменить",
+        "перевести рабочие станции с Windows на российскую ОС для компании",
+    ],
+)
+def test_purpose_clause_next_to_a_product_or_source_is_not_a_platform(
+    products, monkeypatch, query
+):
+    base = query.replace(" для бизнеса", "").replace(" для компании", "")
+    stored = recorded(base)
+    prompt = stored["request"]["system"].partition(CATALOGUE_MARKER)[0] + CATALOGUE_MARKER + "\n"
+    monkeypatch.setattr(parse, "_SYSTEM_PROMPT", prompt)
+    parse._catalogue_cache.clear()
+    record, meta = parse_task(query, products, provider=Replay(stored["response"]["data"]))
+    assert meta["error"] is None and record.source == "llm"
+    assert record.constraints.os is None
+    parse._catalogue_cache.clear()
+
+
+@pytest.mark.parametrize(
+    "query", ["антивирус без касперского без Dr.Web", "антивирус не касперский не Dr.Web"]
+)
+def test_adjacent_refusals_exclude_both_vendors(products, query):
+    record, _ = parse_task(query, products, provider=None)
+    assert any("Касперск" in v for v in record.vendors_exclude)
+    assert any("Доктор Веб" in v for v in record.vendors_exclude)
+    assert record.search_queries == ["антивирус"]
+    with TestClient(create_app(products=products, knowledge_dir="knowledge")) as client:
+        result = client.get("/agent/search", params={"q": query}).json()
+        by_key = {p.product_key: p for p in client.app.state.products}
+        for card in result["cards"]:
+            vendor = by_key[card["product_key"]].vendor.casefold()
+            assert "каспер" not in vendor and "доктор веб" not in vendor
+
+
 def test_platform_after_preposition_keeps_os(products):
     answer = {
         "intent": "category", "kind": "software", "category": "антивирус",

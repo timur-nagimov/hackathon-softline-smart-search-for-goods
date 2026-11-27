@@ -230,6 +230,22 @@ remain preserved. New file identities were read back and verified:
 | `inputs-before.json`, `inputs-after.json` | `a317ae35e9b8ae3a5657dd6c85e496de22bea4e429cb19ffb83f74b9a0a992e3` |
 | `terminal.json` | `d4ca3f4b844e72312d608c139a688c367aa1abfa544f3374a68df05b4e065a91` |
 
-The post-check change records documentation only. Publication/native submission
-still requires separate admission under the task contract. T-1397 continues
-to own consumer integration; no shared wiring, oracle or frozen data changed.
+The post-check change recorded documentation only. At that checkpoint,
+publication/native submission required separate admission under the then-current
+task contract. T-1397 continues to own consumer integration; no shared wiring,
+oracle or frozen data changed.
+
+## Resumed integration checkpoint, 2026-11-27
+
+Standing rule 5424 and the current task objective lift the earlier publication
+holds and require merging main, one `bash scripts/check.sh`, then submission.
+Main `b48db30` was merged into this branch at
+`43d3cc02fa71f8e18d3e06e7b8658cd40352dde5` without conflicts. The helper and
+test hashes still match the corrected author validation above. The whole task
+diff was reviewed and `git diff --check` passed.
+
+The newer standing rule 5525 requires waiting for T-1443 to merge: the current
+full suite exceeds the hub's 600-second check timeout. T-1443 was still claimed
+when this checkpoint was recorded. No new full check or submission ran in this
+attempt. After that dependency merges, merge current main, run the required
+check once, and submit with fresh results for A1, A2 and A3.

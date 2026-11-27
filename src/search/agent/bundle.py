@@ -14,7 +14,14 @@ from search.badges import _feed_observation_date, _public_url, load_badges
 from search.normalize import normalize
 from search.rank import _constraint_status, _entity_match
 from search.recommend import recommend
-from search.understand import _constraints, _vendor_forms, _vendor_key, is_excluded, understand
+from search.understand import (
+    _constraints,
+    _semantic_member,
+    _vendor_forms,
+    _vendor_key,
+    is_excluded,
+    understand,
+)
 
 _HINTS = {
     "workplace": r"рабоч\w* мест\w*|\b(?:workplace|astra|астра)\b",
@@ -28,6 +35,24 @@ _ROLE_NAMES = {
     "signature_token": "носитель ключа", "remote_access": "удалённый доступ",
     "storage": "хранилище",
 }
+_WORKPLACE_TASK = r"рабоч\w* мест\w*|\bworkplace\b"
+_CATEGORY_HINTS = {
+    "workplace": r"операционн\w* систем\w*|офисн\w* (?:по|программ\w*)",
+    "backup_storage": _HINTS["backup_storage"],
+    "remote_access": _HINTS["remote_access"],
+    "signing": _HINTS["signing"],
+    "vulnerability_protection": _HINTS["vulnerability_protection"],
+}
+
+
+def _primary_task(query):
+    """The leading task noun/action takes priority over retrieved companion keys."""
+    matches = []
+    for key, pattern in _HINTS.items():
+        match = re.search(_WORKPLACE_TASK if key == "workplace" else pattern, query)
+        if match:
+            matches.append((match.start(), key))
+    return min(matches)[1] if matches else None
 
 
 def _templates(directory):
@@ -63,7 +88,9 @@ def _vendor_matches(product, names):
     page = urlsplit(product.vendor_url or "")
     if page.scheme in {"http", "https"} and page.hostname == "store.softline.ru":
         forms.add(_vendor_key(unquote(page.path.strip("/"))))
-    return any(_vendor_key(name) in forms for name in names)
+    return any(_vendor_key(name) in forms or (
+        "kaspersky" in forms and re.fullmatch(r"касперск(?:ий|ого|ая)", normalize(name))
+    ) for name in names)
 
 
 def _checks(variant, constraints):
@@ -187,22 +214,18 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
             for entity in interpretation.entities
         )]
     category = normalize((record.category or "").removeprefix("category:"))
-    categories = {category}
-    if category:
-        categories.update(normalize(entity["semantic_category"]) for entity in understand(
-            record.category, products, directory
-        ).entities if entity.get("semantic_category"))
     query = normalize(record.query)
-    if not anchors and record.constraints.os == "Windows" and re.search(
-            _HINTS["workplace"], query + " " + category):
-        windows = understand("windows", products, directory)
-        possible = [p.product_key for p in products if any(
-            _entity_match(p, entity) for entity in windows.entities
-        ) and _select(p, record, identity=True, workplace=True)]
-        linked = recommend("", products, possible, directory, now=now) if possible else []
-        sources = {card["provenance"]["source"] for card in linked
-                   if card["relation"] == "complements"}
-        anchors = [key for key in possible if key in sources][:1]
+    primary_task = _primary_task(query)
+    windows_anchors = [k for k in anchors if catalog[k].product_type == "софт"
+                       and _semantic_member("windows-os", catalog[k])]
+    wants_windows = record.constraints.os == "Windows" or (
+        record.constraints.os is None and bool(windows_anchors)
+    )
+    if wants_windows:
+        # Use the core's OS identity semantics, never a substring in an app name.
+        anchors = windows_anchors or [p.product_key for p in products
+                                     if p.product_type == "софт"
+                                     and _semantic_member("windows-os", p)]
     candidates = []
     for template in templates:
         roles = template.get("roles", [])
@@ -211,9 +234,9 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
         roles = [r for r in roles if isinstance(r, dict) and _evidence(r, now.date())]
         if not roles:
             continue
-        category_match = bool(categories & {
+        category_match = category in {
             normalize(c) for c in template.get("trigger_categories", []) if isinstance(c, str)
-        })
+        } or bool(re.search(_CATEGORY_HINTS.get(template.get("id"), r"(?!)"), category))
         anchor_match = any(key in r["product_keys"] for key in anchors for r in roles)
         hint = bool(re.search(_HINTS.get(template.get("id"), r"(?!)"),
                               query + " " + category))
@@ -221,31 +244,30 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
             if any(re.search(pattern, query) for key, pattern in _HINTS.items()
                    if key != "workplace"):
                 hint = False
-        candidates.append((bool(category_match), anchor_match, hint, template, roles))
+        candidates.append((template.get("id") == primary_task, bool(category_match),
+                           anchor_match, hint, template, roles))
     # Explicit task/category beats incidental mentions of supporting components.
-    candidates.sort(key=lambda row: row[:3], reverse=True)
+    candidates.sort(key=lambda row: row[:4], reverse=True)
     related = recommend("", products, anchors, directory, now=now) if anchors else []
-    for category_match, anchor_match, hint, template, roles in candidates:
+    for task_match, category_match, anchor_match, hint, template, roles in candidates:
         template_id = template.get("id")
         relation_roles = _relation_roles(related, template_id)
-        if not (category_match or anchor_match or hint or relation_roles):
+        if not (task_match or category_match or anchor_match or hint or relation_roles):
             continue
         if template_id == "workplace" and re.search(r"сервер|server", query + " " + category):
             continue
         # The curated workplace roles are Astra-specific. A Windows workplace
         # consumes its own directed F4 relations rather than mixing in Astra.
-        windows_workplace = template_id == "workplace" and (
-            record.constraints.os == "Windows" or any(
-                "windows" in normalize(catalog[k].name) for k in anchors
-            )
-        )
+        windows_workplace = template_id == "workplace" and wants_windows
         if windows_workplace:
             if not relation_roles:
                 continue
             bases = []
+            sources = {c["provenance"]["source"] for c in related
+                       if c["relation"] == "complements"}
             for key in anchors:
                 product = catalog[key]
-                if "windows" not in normalize(product.name):
+                if key not in sources or not _semantic_member("windows-os", product):
                     continue
                 selected = _select(product, record, identity=True, workplace=True)
                 if selected:
@@ -263,13 +285,27 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
             None, "Astra Linux", "Linux",
         }:
             continue
+        elif template_id == "workplace" and re.search(
+                r"\b(?:альт|alt linux|ред ос|ubuntu|убунту)\b", query):
+            # This plan has an Astra base, not a licence for another named OS.
+            return []
         else:
             # Curated roles win; relations may supply missing F4 roles.
             labels = {r["role"] for r in roles}
             roles = roles + [r for r in relation_roles if r["role"] not in labels]
-        if not anchors and record.intent == "task":
+        if record.intent == "task":
             # Category-selected first role is the anchor for an anchorless task.
-            anchors = [key for key in roles[0]["product_keys"] if key in catalog][:1]
+            bases = [key for key in roles[0]["product_keys"] if key in catalog]
+            anchors = [key for key in anchors if key in bases] or bases[:1]
+        component_record = record
+        if template_id == "workplace":
+            component_record = replace(record, constraints=replace(
+                record.constraints, os="Windows" if windows_workplace else "Astra Linux"
+            ))
+        workstation = template_id == "workplace" or bool(re.search(
+            r"рабоч\w* станц\w*|\bworkstations?\b|\bпк\b", query
+        ))
+        remaining = record.constraints.budget_rub
         result, seen, filled_roles = [], set(), set()
         for role in roles:
             if not _evidence(role, now.date()) or role["role"] in filled_roles:
@@ -281,22 +317,25 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
             if (template_id == "remote_access" and role["role"] == "защита"
                     and record.constraints.os in {"Astra Linux", "Linux", "РЕД ОС"}):
                 continue
-            for key in role["product_keys"]:
+            keys = sorted(role["product_keys"], key=lambda k: not (
+                k in catalog and _vendor_matches(catalog[k], record.vendors_include)
+            ))
+            for key in keys:
                 product = catalog.get(key)
                 if (product is None or key in seen
                         or _vendor_matches(product, record.vendors_exclude)
                         or is_excluded(product, extracted.get("excluded_entities", []))):
                     continue
-                # Vendor inclusion scopes the anchor; complements can have their
-                # own vendors. Exclusions apply to every component.
-                if (key in anchors and record.vendors_include
-                        and not _vendor_matches(product, record.vendors_include)):
-                    continue
+                # Preferred vendors order alternatives within a role; a mixed
+                # kit still needs its OS/base from another vendor. Exclusions
+                # remain hard constraints for every component.
                 identity = bool(anchors and key == anchors[0])
                 if record.family:
                     identity = _entity_match(product, {"kind": "product", "family": record.family})
-                selected = _select(product, record, identity=identity,
-                                   workplace=template_id == "workplace")
+                bounded = replace(component_record, constraints=replace(
+                    component_record.constraints, budget_rub=remaining
+                ))
+                selected = _select(product, bounded, identity=identity, workplace=workstation)
                 if selected is None:
                     continue
                 variant, status = selected
@@ -320,8 +359,13 @@ def build_bundle(record: TaskRecord, anchor_keys: list[str], products,
                 })
                 seen.add(key)
                 filled_roles.add(role["role"])
+                if remaining is not None and variant.price is not None:
+                    remaining -= variant.price
                 break
             if len(result) >= limit:
                 break
+        if record.constraints.budget_rub is not None and any(c["price"] is None for c in result):
+            for card in result:
+                card["caveat"] += " Бюджет комплекта не подтверждён: есть цена по запросу."
         return result
     return []

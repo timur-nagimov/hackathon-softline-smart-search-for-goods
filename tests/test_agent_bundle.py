@@ -331,3 +331,95 @@ def test_limits_empty_catalogue_missing_templates_and_cwd(products, tmp_path, mo
     assert len(build_bundle(task(), [], products, limit=2)) == 2
     monkeypatch.chdir(tmp_path)
     assert len(build_bundle(task(), [], products)) >= 3
+
+
+@pytest.mark.parametrize("query,category", [
+    ("импортозамещение рабочих мест", None),
+    ("рабочее место для 10 сотрудников", None),
+    ("Подберите комплект для отдела", "workplace"),
+])
+@pytest.mark.parametrize("anchors", [[], ["group:121231"]])
+def test_review_astra_plan_inherits_its_platform(products, query, category, anchors):
+    record = task(query, category=category)
+    cards = build_bundle(record, anchors, products)
+    assert len(cards) >= 3
+    assert all(c["template_id"] == "workplace" and "os" in c["checks"] for c in cards)
+    assert "group:173614" not in {c["product_key"] for c in cards}
+    csp = next(c for c in cards if c["role"] == "СЗИ")
+    selected = next(v for p in products for v in p.variants if v.sku == csp["selected_sku"])
+    assert "Astra Linux" in selected.name
+    assert record.constraints.os is None
+
+
+@pytest.mark.parametrize("category", [None, "Операционные системы",
+    "Российские операционные системы (Импортозамещение)", "Операционные системы Linux & Unix",
+    "Российское офисное ПО (Импортозамещение)",
+    "Программное обеспечение для резервного копирования"])
+def test_review_explicit_task_wins_over_real_rank_top4(products, category):
+    from search.rank import search
+
+    record = task(category=category, constraints=Constraints(os="Astra Linux", users=10))
+    ranked = search(record.query, products, limit=4)
+    anchors = [c["product_key"] for c in ranked["results"][:4]]
+    cards = build_bundle(record, anchors, products)
+    assert len(cards) >= 3 and len({c["role"] for c in cards}) >= 2
+    assert all(c["template_id"] == "workplace" for c in cards)
+    assert "group:46421" not in {c["product_key"] for c in cards}
+
+
+@pytest.mark.parametrize("incidental", ["group:436986", "group:332806"])
+def test_review_windows_os_base_is_not_an_application(products, incidental):
+    record = task("рабочее место на Windows", constraints=Constraints(os="Windows"))
+    for anchors in ([incidental, "group:286676"], [incidental]):
+        cards = build_bundle(record, anchors, products)
+        base = next(c for c in cards if c["role"] == "основа")
+        assert base["product_key"] == "group:286676"
+        assert incidental not in {c["product_key"] for c in cards}
+
+
+@pytest.mark.parametrize("category", ["Операционные системы",
+    "Российские операционные системы (Импортозамещение)", "Операционные системы Linux & Unix",
+    "Российское офисное ПО (Импортозамещение)"])
+def test_catalogue_workplace_category_wins_over_incidental_anchor(products, category):
+    cards = build_bundle(task("подберите комплект для отдела", category=category),
+                         ["group:46421"], products)
+    assert len(cards) >= 3 and all(c["template_id"] == "workplace" for c in cards)
+
+
+@pytest.mark.parametrize("os", [None, "Linux", "Альт Линукс"])
+def test_explicit_alt_request_is_not_replaced_with_astra(products, os):
+    record = task("рабочее место на Альт Линукс", constraints=Constraints(os=os))
+    assert build_bundle(record, [], products) == []
+
+
+def test_workstation_workload_filters_backup_template_too(products):
+    cards = build_bundle(task("резервное копирование рабочих станций на Astra"), [], products)
+    assert "group:173614" not in {c["product_key"] for c in cards}
+
+
+def test_short_russian_vendor_exclusion_and_inclusion_preference(products):
+    record = task("рабочее место на Windows", constraints=Constraints(os="Windows"),
+                  vendors_include=["Kaspersky"])
+    cards = build_bundle(record, [], products)
+    assert {"group:286676", "group:3761"} <= {c["product_key"] for c in cards}
+    record.vendors_include, record.vendors_exclude = [], ["Касперский"]
+    cards = build_bundle(record, [], products)
+    assert "group:286676" in {c["product_key"] for c in cards}
+    assert "group:3761" not in {c["product_key"] for c in cards}
+
+
+def test_budget_bounds_whole_kit_and_unknown_price_is_not_affordability(synthetic):
+    product, data, path, write = synthetic
+    second = deepcopy(product)
+    second.product_key, second.variants[0].sku = "synthetic:second", "second"
+    role = deepcopy(data["templates"][0]["roles"][0])
+    role.update(role="защита", product_keys=[second.product_key])
+    data["templates"][0]["roles"].append(role)
+    write()
+    record = task("Synthetic task", category="remote_access",
+                  constraints=Constraints(budget_rub=150))
+    cards = build_bundle(record, [], [product, second], path)
+    assert cards and sum(c["price"] or 0 for c in cards) <= 150
+    product.variants[0].price = None
+    cards = build_bundle(record, [], [product, second], path)
+    assert any(c["price"] is None and "бюджет" in c["caveat"].lower() for c in cards)

@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 
+from search.edition_evidence import edition_status
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
 from search.normalize import compact, lemmas, normalize
@@ -124,7 +125,7 @@ def _sku_identity_title(name: str) -> str:
         name,
         flags=re.I,
     )
-    return normalize(name)
+    return name
 
 
 def _edition_status(text: str, requested: str) -> str:
@@ -140,7 +141,10 @@ def _edition_status(text: str, requested: str) -> str:
 
 
 def _variant_edition(variant: Variant, requested: str) -> str:
-    return _edition_status(_values(variant, r"редакц|edition") or variant.name, requested)
+    fields = [
+        p["value"] for p in variant.params if re.search(r"редакц|edition", normalize(p["name"]))
+    ]
+    return edition_status(requested, fields, variant.name)
 
 
 def _product_edition(product: Product, requested: str) -> str:

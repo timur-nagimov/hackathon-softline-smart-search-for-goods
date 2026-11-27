@@ -7,6 +7,16 @@ names alone are normalized for field selection. The helper owns release grammar,
 contradictions, major-version equality, exact dotted precision and year boundaries.
 Group names, descriptions and compatibility targets do not establish releases.
 
+`_sku_identity_title` retains both original compatibility-removal expressions,
+but returns the filtered original text. Its only production caller is the release
+branch. This preserves semicolons, number boundaries and malformed punctuation
+for the helper rather than destroying evidence before interpretation.
+
+`_variant_edition` delegates the ordered original edition parameter values and
+original SKU title to `search.edition_evidence.edition_status`. Nonempty unknown
+fields cannot be repaired by a title, and title contradictions veto confirmation.
+The existing `_edition_status` product-title identity evaluator is unchanged.
+
 This branch is an implementation phase, not a publication candidate. The final
 reviewed prerequisites T-1407, T-1397 and T-1412, independent public audits,
 full check, durable verified source/index paired 466-DEV payloads and official
@@ -20,17 +30,20 @@ append an ignored directory to `search.__path__` containing **exact original Git
 blobs**, without changing tracked helpers or replacing runtime functions.
 This is provisional integration evidence, not evidence of a prerequisite merge.
 
-Release source: original commit `55deee7`, path
+Release source: original commit `55deee72bdf63d6c69c634324946702f56607453`, path
 `src/search/release_evidence.py`, SHA-256
 `55fe21788d7c00824d26db5a55ef0afc15b070d6c3b0cb5cf1ac7ac3ba3d1054`.
 Its full caller contract is `docs/release-evidence.md` at the same commit.
 
-Edition source requested from T-1412: original implementation `87baf12`, final
+Edition source from T-1412: original implementation `87baf12`, final
 author evidence commit `19bffaf494b55d053763bb670c96e3fb27cd13b4`, path
 `src/search/edition_evidence.py`, expected SHA-256
 `45b6f0cbe33b22418f25e124e64e61f20c11472e0cf5c9aae1be0b638cde208d`.
-These edition objects were unavailable in the local vault at implementation start;
-fetching the final SHA returned `not our ref`. No helper was recreated.
+These edition objects were unavailable in the local vault; ROOT recovered the
+original Git blob and relayed lossless packets in messages 5053/5054. Independent
+decoding verified exactly 4,125 bytes and the expected SHA-256 before execution.
+Both helpers are read-only under the owned ignored
+`data/source-release-integration-check/overlay/`; no helper was recreated.
 
 ## Dedicated public regression coverage
 
@@ -44,10 +57,28 @@ values in both orders, positive repetitions, major 5 versus 15, dotted precision
 unknown/malformed fields, isolated SKU titles, OS compatibility, years and
 independent platform/duration/licence controls.
 
-Initial release diagnostic: 56 passed, 2 failed in 2.93 seconds. Both strict
-failures expose normalized title clause loss for
-`Synthetic Meridian not 4.0; version 5.0`. A narrow ownership request covers
-preserving the already-filtered title's punctuation before delegation; neither
-compatibility-removal expression needs to change. Tests have not been weakened.
-Owned Ruff passes. Full suite, full-feed, DEV and publication were not run:
+Edition cases cover Special, Common and novel Cobalt labels; RU/EN exclusions,
+attached qualifiers, unknown fields, absent/title fallback, repeated positive and
+negative fields in either order, distinct editions and title contradictions.
+The helper contract returns `unknown` for mixed positive/negative editions and
+for a contradictory title vetoing a positive field. These expectations follow
+the original helper, while explicit exclusions alone return `conflict`.
+
+The initial release diagnostic (56 passed, 2 failed) exposed normalized title
+clause loss for `Synthetic Meridian not 4.0; version 5.0`. The authorized
+return-line change resolves both strict cases. An exact-byte comparison verifies
+both compatibility expressions and all surrounding filtering code are unchanged.
+
+The expanded 100-case diagnostic against exact baseline rank source at
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e` reports 52 failed, 48 passed in
+0.89 seconds. Baseline rank source SHA-256:
+`6cdafbdcf64661b0564009413ecb8df34b7a5db723e3db3dc844171290b672e3`.
+Current caller integration reports 98 passed, 2 failed in 1.35 seconds.
+The two remaining strict cases expose a separate fallback-card issue: a neutral
+family with both positive and negative edition SKUs can select the cheaper
+negative SKU but copy aggregate product-edition `match` onto its card. The
+per-SKU endpoint correctly reports `conflict`. Message 5062 requests narrow
+fallback-branch ownership; no unowned production change has been made.
+
+Owned Ruff and `git diff --check` pass. Full suite, full-feed, DEV and publication were not run:
 the current task contract reserves these for admitted later phases.

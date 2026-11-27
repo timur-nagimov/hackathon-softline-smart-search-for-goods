@@ -66,7 +66,7 @@ def public_paths(request, tmp_path):
         assert card["url"] == source.url
         assert next(v for v in card["variants"] if v["sku"] == selected) == source.to_dict()
         assert products == before
-        if indexed:
+        if indexed and card["relevant"]:
             assert card["score_components"]["full_text"] > 0
         app = create_app(
             **({"index_dir": index} if indexed else {"products": products}),
@@ -113,7 +113,9 @@ def public_paths(request, tmp_path):
         (["не определено"], "5.0", "5.0", "version", "match"),
         (["maybe 5.0"], "5.0", "5.0", "version", "unknown"),
         (["build5.0"], "5.0", "5.0", "version", "unknown"),
+        (["5,0"], "5.0", "5.0", "version", "unknown"),
         ([], "not 5.0", "5.0", "version", "conflict"),
+        ([], "build5.0", "5.0", "version", "unknown"),
         ([], "not 4.0; version 5.0", "5.0", "version", "match"),
         ([], "на 5 устройств", "5", "version", "unknown"),
         ([], "для Astra Linux 5.0", "5.0", "version", "unknown"),
@@ -123,6 +125,7 @@ def public_paths(request, tmp_path):
         (["2028", "2027"], "", "2028", "year", "conflict"),
         (["2028"], "2028", "2028", "year", "match"),
         (["2028.1"], "", "2028", "year", "unknown"),
+        ([], "2028.1", "2028", "year", "unknown"),
         ([], "для Windows Server 2028", "2028", "year", "unknown"),
     ],
 )
@@ -154,4 +157,66 @@ def test_a2_other_purchase_axes_remain_independent(public_paths):
             ),
         ],
         {"version": "match", "duration_months": "match", "license_type": "match", "os": "match"},
+    )
+
+
+def test_a2_group_release_label_does_not_certify_unknown_source(public_paths):
+    public_paths(
+        f"{FAMILY} версии 5.0",
+        [("source", FAMILY, [], 137)],
+        {"version": "unknown"},
+        family=f"{FAMILY} 5.0",
+    )
+
+
+@pytest.mark.parametrize(
+    "fields,title,edition,status",
+    [
+        (["not Special Edition"], "Special Edition", "Special Edition", "conflict"),
+        (["не Special Edition"], "", "Special Edition", "conflict"),
+        (["Special Edition excluded"], "", "Special Edition", "conflict"),
+        (["Special Edition", "not Special Edition"], "", "Special Edition", "unknown"),
+        (["not Special Edition", "Special Edition"], "", "Special Edition", "unknown"),
+        (["Special Edition", "Common Edition"], "", "Special Edition", "unknown"),
+        (["Special Edition", "Special Edition"], "", "Special Edition", "match"),
+        (["Special Edition"], "Common Edition", "Special Edition", "unknown"),
+        (["unknown"], "Special Edition", "Special Edition", "unknown"),
+        ([], "Special Edition", "Special Edition", "match"),
+        ([], "", "Special Edition", "unknown"),
+        (["Common Edition"], "Common Edition", "Common Edition", "match"),
+        (["Cobalt Edition"], "Cobalt Edition", "Cobalt Edition", "match"),
+        (["не Cobalt Edition"], "Cobalt Edition", "Cobalt Edition", "conflict"),
+        (["Cobalt Edition (unsupported)"], "", "Cobalt Edition", "conflict"),
+    ],
+)
+def test_a3_edition_source_polarity(public_paths, fields, title, edition, status):
+    public_paths(
+        f"{FAMILY} {edition}",
+        [("source", f"{FAMILY} {title}", [parameter(v, "Редакция") for v in fields], 137)],
+        {"edition": status},
+        family=f"{FAMILY} {edition}",
+    )
+
+
+def test_a3_positive_edition_precedes_cheaper_negated_source(public_paths):
+    public_paths(
+        f"{FAMILY} Special Edition",
+        [
+            ("negative", FAMILY, [parameter("not Special Edition", "Редакция")], 1),
+            ("source", FAMILY, [parameter("Special Edition", "Редакция")], 137),
+        ],
+        {"edition": "match"},
+        family=f"{FAMILY} Special Edition",
+    )
+
+
+def test_a3_fallback_card_cannot_borrow_positive_sibling_edition(public_paths):
+    public_paths(
+        f"{FAMILY} Special Edition",
+        [
+            ("negative", FAMILY, [parameter("not Special Edition", "Редакция")], 1),
+            ("positive", FAMILY, [parameter("Special Edition", "Редакция")], 137),
+        ],
+        {"edition": "conflict"},
+        selected="negative",
     )

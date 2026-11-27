@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import json
+import re
 import socket
 import subprocess
 import sys
@@ -15,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
+from search import project_path
 from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMError, Provider, TaskRecord
 from search.agent.llm import (
     FakeProvider,
@@ -611,3 +613,60 @@ def test_project_is_not_recorded_and_replay_only_stays_offline(monkeypatch, gate
             offline.complete_json(**{**REQUEST, "user": "другой запрос"})
     assert len(gateway["requests"]) == 1
     assert list(tmp_path.iterdir()) == [path]
+
+
+DOC = project_path("docs/agent-llm.md").read_text(encoding="utf-8")
+
+
+def doc_exports(section):
+    body = DOC.split(f"\n## {section}\n", 1)[1].split("\n## ", 1)[0]
+    blocks = re.findall(r"```bash\n(.*?)```", body, re.S)
+    return [
+        dict(re.fullmatch(r"export (\w+)=(.*)", line).groups() for line in block.splitlines())
+        for block in blocks
+    ]
+
+
+def test_documented_settings_match_the_implementation():
+    source = project_path("src/search/agent/llm.py").read_text(encoding="utf-8")
+    documented = set(re.findall(r"SEARCH_LLM_[A-Z0-9_]+", DOC))
+    assert documented == set(re.findall(r"SEARCH_LLM_[A-Z0-9_]+", source))
+    assert "SEARCH_LLM_PROJECT" in documented
+    # Example credentials and identifiers are placeholders, never values.
+    for section in ("YandexGPT", "GigaChat through an OpenAI-compatible gateway"):
+        for exports in doc_exports(section):
+            for name, value in exports.items():
+                if re.search("(KEY|CREDENTIALS|PROJECT)$", name):
+                    assert re.fullmatch(r"'<[a-z-]+>'", value), name
+
+
+def test_documented_yandex_example_uses_current_model_and_project(gateway):
+    (exports,) = doc_exports("YandexGPT")
+    assert exports["SEARCH_LLM_URL"] == "https://ai.api.cloud.yandex.net/v1"
+    assert exports["SEARCH_LLM_MODEL"] == "'gpt://<folder-id>/yandexgpt-5.1'"
+    assert exports["SEARCH_LLM_PROJECT"] == "'<folder-id>'"
+    assert "yandexgpt-5-lite" not in "".join(exports.values())
+    yandex = DOC.split("\n## YandexGPT\n", 1)[1].split("\n## ", 1)[0]
+    assert "decommissioned\non 2026-11-15" in yandex
+    assert "verified on 2026-11-27" in yandex and "No authenticated call was made" in yandex
+    for page in (
+        "concepts/generation/models.html",
+        "release-notes/deprecations",
+        "operations/generation/completions-structured.html",
+        "api-ref/authentication",
+    ):
+        assert f"(https://aistudio.yandex.ru/docs/ru/ai-studio/{page})" in yandex or (
+            f"(https://aistudio.yandex.ru/ru/docs/ai-studio/{page})" in yandex
+        )
+
+    # The documented example, with synthetic values, works against a local gateway.
+    env = {name: value.strip("'") for name, value in exports.items()}
+    env = {name: value.replace("<folder-id>", FOLDER) for name, value in env.items()}
+    env.update(SEARCH_LLM_API_KEY=SECRET, SEARCH_LLM_URL=gateway["url"])
+    del env["SEARCH_LLM_REPLAY_DIR"], env["SEARCH_LLM_RECORD"]
+    provider = get_provider(env)
+    assert provider.complete_json(**REQUEST, timeout_s=1).data == task_data()
+    ((_, authorization, payload),) = gateway["requests"]
+    assert authorization == "Bearer " + SECRET
+    assert payload["model"] == f"gpt://{FOLDER}/yandexgpt-5.1"
+    assert project_headers(gateway) == [[FOLDER]]

@@ -158,7 +158,7 @@ vendors_exclude = []. Без слов отказа («кроме», «не», «
   duration_months — срок лицензии в месяцах («на год» = 12, «на 2 года» = 24);
   os — система, на которой будет работать покупаемый продукт («под астру», «для Linux», \
 «на линуксе»). Пиши полностью: «Astra Linux», «Windows», «РЕД ОС», «Linux», «macOS». Если \
-покупают саму ОС, os = null; система, с которой переходят («с Windows на …»), — не os;
+покупают саму ОС, os = null; система, с которой переходят на другую, — не os;
   license_type — new, только если сказано «новая лицензия»; renewal — «продление», \
 «продлить»; иначе null. Срок («на год») не задаёт тип лицензии;
   budget_rub — верхняя граница бюджета в рублях («до 50 тыс. руб.» = 50000).
@@ -177,7 +177,6 @@ vendors_exclude ["Lenovo"], users 15, os «Windows 11».
 family «Secret Net Studio», version «8», license_type renewal, duration_months 36, devices 5.
 - «ViPNet Client 2050 найдите замену» → intent product, family «ViPNet Client», \
 version «2050», vendors_exclude [].
-- «Windows Server 2022 Standard» → intent product, family «Windows Server», os null.
 - «1С:Бухгалтерия или Контур.Бухгалтерия для ИП» → intent comparison.
 - «подключить сотрудников к Wi-Fi в новом офисе» → intent task: точки доступа не названы.
 - «как приготовить борщ» → intent nonsense.

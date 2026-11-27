@@ -1,12 +1,14 @@
 """The LLM parse prompt on the B2B dev split, replayed offline from committed recordings (T-1545).
 
-Only dev IDs of the frozen ``data/eval/agent_b2b`` split are parsed; test rows are read only to
-check that none of them reached the prompt. Recordings were made live once per prompt
-revision with this module's command line (docs/agent-parse-prompt.md); the tests replay them
-without a key, sockets or a provider configuration.
+Only dev IDs of the frozen ``data/eval/agent_b2b`` split are parsed, plus this module's own
+check queries; test rows are read only to check that none of them reached the prompt or a
+recording. Each prompt revision was recorded live once with this module's command line
+(docs/agent-parse-prompt.md). The tests replay every revision through ``parse_task`` with the
+instructions it was recorded with, without a key, sockets or a provider configuration.
 """
 
 import argparse
+import contextlib
 import csv
 import hashlib
 import json
@@ -23,28 +25,45 @@ import pytest
 from search import project_path
 from search.agent import parse
 from search.agent.contracts import TASK_RECORD_JSON_SCHEMA, LLMError, LLMResult, TaskRecord
-from search.agent.llm import get_provider
-from search.agent.parse import clear_response_cache, parse_task, system_prompt
+from search.agent.llm import ReplayProvider, get_provider
+from search.agent.parse import clear_response_cache, parse_task
 from search.feed import parse_feed
 from search.models import Product
 
 DATA = project_path("data/eval/agent_b2b")
 REPLAYS = project_path("knowledge/agent_replay/parse_dev")
-BASELINE = REPLAYS / "baseline"
+DOC = project_path("docs/agent-parse-prompt.md")
 FIXTURE = project_path("tests/fixtures/feed_sample.xml")
 # The prompt's instructions end here; the catalogue vocabulary rendered from knowledge/ and
 # the products follows, so a knowledge edit elsewhere does not make the recordings stale.
 CATALOGUE_MARKER = "Каталог магазина:"
+USER_PREFIX = "Запрос покупателя: "
 # The operator's configured YandexGPT price on R-1001 when recording: ₽ per 1000 tokens,
 # input and output alike. Configuration, not a tariff claim.
 PRICE_RUB_PER_1K = 0.8
 # The recording deadline: long enough that every answer of a revision is kept once.
 RECORD_TIMEOUT_S = 20.0
-# SHA-256 of the instructions sent before tuning (main c9e0537), checked in the baseline files.
-BASELINE_INSTRUCTIONS_SHA256 = "2e6c762bdbcf3dd867c83f0efde3c6cd618f2f0dbe84a2f1cf4c001a93d925df"
+# Recorded revisions, oldest first, with the SHA-256 of the instructions each was recorded
+# with: the main prompt before tuning (c9e0537), then each tuning revision. The last one is
+# the prompt parse.py sends; r2 was withdrawn because one of its examples is part of a
+# frozen test query (docs/agent-parse-prompt.md).
+REVISIONS = {
+    "baseline": "2e6c762bdbcf3dd867c83f0efde3c6cd618f2f0dbe84a2f1cf4c001a93d925df",
+    "r1": "bf67de350b5d1753c09bcefdb8c3c1b4b65e4d6873285137599989edb18c1b5f",
+    "r2": "1a982ed16460fd0416abcdfe1d3ff9fee0c3b55ca48389feb27defa7ec0b37ad",
+    "r3": "ac57354a60beea2e7d70046a87aba3fce1aa51951833ca101803a129d416b4da",
+}
+FINAL = "r3"
 FIELDS = ("vendors_exclude", "users", "devices", "duration_months", "license_type", "os")
 # Label platform -> what the parsed os must name; a Linux label admits any Linux distribution.
 PLATFORMS = {"Astra Linux": r"astra|астр", "Linux": r"linux|линукс", "macOS": r"mac"}
+# What a credential or an authentication header would look like in a recording.
+CREDENTIALS = (
+    re.compile(r"authorization|bearer|api[-_ ]?key|x-folder-id|iam[-_ ]?token", re.IGNORECASE),
+    re.compile(r"\bAQVN[\w-]{10,}"),  # Yandex Cloud API key
+    re.compile(r"\bt1\.[\w.-]{20,}"),  # Yandex Cloud IAM token
+    re.compile(r"gpt://(?!<folder-id>/)"),  # a model URI naming the operator's cloud folder
+)
 
 CONTRACT_QUERY = "антивирус кроме касперского на 10 компов под астру"
 # Own checks outside the frozen set: query -> expected intent and labelled fields.
@@ -138,40 +157,58 @@ def instructions(system: str) -> str:
     return system.partition(CATALOGUE_MARKER)[0]
 
 
-class Recordings:
-    """Recorded answers by user text, valid only for the instructions they were recorded with.
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
-    The catalogue vocabulary after CATALOGUE_MARKER may differ; ``instructions_sha256``
-    defaults to the current prompt's instructions, so any prompt edit needs a new recording.
+
+class Recordings:
+    """The recorded answers of one prompt revision, by user text.
+
+    All recordings of a revision carry the same instructions. The catalogue vocabulary after
+    CATALOGUE_MARKER may differ from today's, so a knowledge edit elsewhere does not make
+    them stale; an answer is replayed only for exactly its instructions and schema.
     """
 
     name = "recordings"
     model = "recordings"
 
-    def __init__(self, directory: Path, instructions_sha256: str | None = None):
+    def __init__(self, directory: Path):
         self.directory = directory
-        self.expected = instructions_sha256 or sha256(instructions(parse._SYSTEM_PROMPT))
         self.by_user: dict[str, dict] = {}
         for path in sorted(directory.glob("*.json")):
             stored = json.loads(path.read_text(encoding="utf-8"))
             self.by_user[stored["request"]["user"]] = stored
-        self.used: set[str] = set()
+        revisions = {instructions(stored["request"]["system"]) for stored in self.by_user.values()}
+        if len(revisions) != 1:
+            raise ValueError(f"{directory} holds {len(revisions)} prompt revisions, not one")
+        [self.instructions] = revisions
+        self.sha256 = sha256(self.instructions)
+
+    @property
+    def prompt(self) -> str:
+        """The revision's ``parse._SYSTEM_PROMPT``."""
+        return f"{self.instructions}{CATALOGUE_MARKER}\n"
 
     def complete_json(self, *, system, user, schema, timeout_s=3.0) -> LLMResult:
         stored = self.by_user.get(user)
         if stored is None:
             raise LLMError("No recorded LLM response for this request")
-        request = stored["request"]
-        if sha256(instructions(request["system"])) != self.expected:
-            raise LLMError("Recorded under other prompt instructions")
-        if sha256(instructions(system)) != self.expected or request["schema"] != schema:
-            raise LLMError("The current prompt or schema differs from the recording")
-        self.used.add(user)
+        if instructions(system) != self.instructions or stored["request"]["schema"] != schema:
+            raise LLMError("The prompt or schema differs from the recording")
         return LLMResult(**{**stored["response"], "cached": True})
 
 
-def sha256(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+@contextlib.contextmanager
+def sending(prompt: str):
+    """parse_task sends ``prompt`` (e.g. an earlier revision's) as its instructions meanwhile."""
+    saved = parse._SYSTEM_PROMPT
+    parse._SYSTEM_PROMPT = prompt
+    parse._catalogue_cache.clear()
+    try:
+        yield
+    finally:
+        parse._SYSTEM_PROMPT = saved
+        parse._catalogue_cache.clear()
 
 
 def p95(values: list[float]) -> float:
@@ -188,9 +225,7 @@ def measure(products: list[Product], provider, queries: list[tuple[str, dict]], 
         record, meta = parse_task(query, products, provider=provider, timeout_s=timeout_s)
         llm = meta["llm"]
         checks = {
-            name: field_ok(name, expected.get(name), record)
-            for name in FIELDS
-            if name in expected
+            name: field_ok(name, expected.get(name), record) for name in FIELDS if name in expected
         }
         results.append(
             {
@@ -220,6 +255,25 @@ def measure(products: list[Product], provider, queries: list[tuple[str, dict]], 
         "tokens": tokens,
     }
     return results, summary
+
+
+def replay(products: list[Product], name: str, queries: list[tuple[str, dict]]):
+    """Measure a recorded revision through parse_task with the instructions it was sent."""
+    recordings = Recordings(REPLAYS / name)
+    with sending(recordings.prompt):
+        return measure(products, recordings, queries)
+
+
+def table_cells(summary: dict) -> list[str]:
+    """One revision's cells in the before/after table of docs/agent-parse-prompt.md."""
+    intent = summary["intent_correct"] / summary["queries"]
+    fields = summary["fields_correct"] / summary["fields"]
+    return [
+        f"{summary['intent_correct']}/{summary['queries']} = {intent:.2f}",
+        f"{summary['fields_correct']}/{summary['fields']} = {fields:.2f}",
+        f"{round(summary['p95_latency_ms'])} ms",
+        f"{summary['cost_rub']:.2f} ₽",
+    ]
 
 
 def dev_queries() -> list[tuple[str, dict]]:
@@ -254,12 +308,162 @@ def offline(monkeypatch):
     assert get_provider() is None
 
 
+def test_tuned_prompt_reaches_the_intent_bar_on_the_dev_split(products, offline):
+    recordings = Recordings(REPLAYS / FINAL)
+    # The final recordings were made with exactly the instructions parse.py sends now.
+    assert recordings.prompt == parse._SYSTEM_PROMPT
+    assert recordings.sha256 == REVISIONS[FINAL]
+    results, summary = measure(products, recordings, dev_queries())
+    assert [row["query"] for row in results if row["source"] != "llm" or row["error"]] == []
+    assert summary["intent_correct"] / summary["queries"] >= 0.85
+    _, before = replay(products, "baseline", dev_queries())
+    assert summary["intent_correct"] > before["intent_correct"]
+    assert summary["fields_correct"] > before["fields_correct"]
+    # The baseline called every absent-identity row a comparison and excluded the product it
+    # names; now each is the named product, with nothing excluded.
+    absent = {row["query"] for row in split_rows("dev") if row["category"] == "absent"}
+    assert len(absent) == 5
+    for row in results:
+        if row["query"] in absent:
+            assert (row["intent"], row["record"]["vendors_exclude"]) == ("product", [])
+
+
+@pytest.mark.parametrize("name", list(REVISIONS))
+def test_dev_replay_of_each_revision_matches_the_documented_table(products, offline, name):
+    results, summary = replay(products, name, dev_queries())
+    assert (summary["queries"], summary["llm_calls"], summary["errors"]) == (25, 25, 0)
+    assert all(row["source"] == "llm" for row in results)
+    rows = [
+        line
+        for line in DOC.read_text(encoding="utf-8").splitlines()
+        if line.startswith(f"| `{name}`")
+    ]
+    assert len(rows) == 1, f"docs/agent-parse-prompt.md has no single row for {name}"
+    for cell in table_cells(summary):
+        assert f"| {cell} |" in rows[0], (name, cell)
+
+
+def test_contract_query_is_a_category_without_kaspersky_on_ten_astra_computers(products, offline):
+    clear_response_cache()
+    record, meta = parse_task(CONTRACT_QUERY, products, provider=Recordings(REPLAYS / FINAL))
+    assert meta["error"] is None and record.source == "llm"
+    kaspersky = re.compile("kaspersky|каспер", re.IGNORECASE)
+    assert record.intent == "category"
+    assert any(kaspersky.search(vendor) for vendor in record.vendors_exclude)
+    assert not any(kaspersky.search(vendor) for vendor in record.vendors_include)
+    assert not any(kaspersky.search(query) for query in record.search_queries)
+    assert record.constraints.devices == 10
+    assert re.search("astra", record.constraints.os or "", re.IGNORECASE)
+    # The model read 'на 10 компов' itself: the rules alone find no device count there.
+    assert meta["llm"].data["constraints"]["devices"] == 10
+    assert parse_task(CONTRACT_QUERY, products)[0].constraints.devices is None
+
+
+@pytest.mark.parametrize("query", list(OWN_QUERIES))
+def test_own_queries_outside_the_frozen_set(products, offline, query):
+    [row], _ = measure(products, Recordings(REPLAYS / FINAL), [(query, OWN_QUERIES[query])])
+    assert row["error"] is None
+    assert row["intent"] == OWN_QUERIES[query]["intent"]
+    assert all(row["fields"].values()), row["fields"]
+
+
+def test_an_unrecorded_query_falls_back_to_the_rules_offline(products, offline):
+    clear_response_cache()
+    query = "подберите МФУ для бухгалтерии на 3 человека"
+    record, meta = parse_task(query, products, provider=Recordings(REPLAYS / FINAL))
+    assert record.source == "rules_fallback"
+    assert "No recorded LLM response" in meta["error"]
+
+
+@pytest.mark.parametrize("name", list(REVISIONS))
+def test_each_revision_was_recorded_once_from_dev_and_own_queries_only(name):
+    recordings = Recordings(REPLAYS / name)
+    assert recordings.sha256 == REVISIONS[name]
+    users = set(recordings.by_user)
+    dev = {USER_PREFIX + query for query, _ in dev_queries()}
+    own = {USER_PREFIX + query for query in OWN_QUERIES}
+    frozen = {USER_PREFIX + row["query"] for row in split_rows("test")}
+    assert len(frozen) == 35
+    assert dev <= users <= dev | own
+    assert not users & frozen
+    # One file per request, so each query of a revision was answered once.
+    assert len(list((REPLAYS / name).glob("*.json"))) == len(users)
+
+
+@pytest.mark.parametrize("name", list(REVISIONS))
+def test_recordings_replay_through_the_product_replay_provider(name, offline):
+    provider = ReplayProvider(REPLAYS / name)
+    for path in sorted((REPLAYS / name).glob("*.json")):
+        stored = json.loads(path.read_text(encoding="utf-8"))
+        assert stored["request"]["schema"] == TASK_RECORD_JSON_SCHEMA
+        result = provider.complete_json(**stored["request"])
+        assert result.cached and result.data == stored["response"]["data"]
+
+
+def test_recordings_hold_no_credential_or_authorization_header():
+    files = sorted(path for path in REPLAYS.rglob("*") if path.is_file())
+    recordings = [path for name in REVISIONS for path in (REPLAYS / name).glob("*.json")]
+    assert len(files) == len(recordings) > 0
+    key = os.environ.get("SEARCH_LLM_API_KEY")
+    for path in files:
+        text = path.read_text(encoding="utf-8")
+        for pattern in CREDENTIALS:
+            assert not pattern.search(text), (path.relative_to(REPLAYS), pattern.pattern)
+        assert not key or key not in text
+        # Nothing but the request a replay is keyed by and the model's answer is stored.
+        stored = json.loads(text)
+        assert set(stored) == {"request", "response"}
+        assert set(stored["request"]) == {"system", "user", "schema"}
+        assert set(stored["response"]) == set(LLMResult.__dataclass_fields__)
+        assert stored["response"]["model"].startswith("gpt://<folder-id>/")
+
+
+@pytest.mark.parametrize(
+    "sample",
+    [
+        '"Authorization": "Api-Key secret"',
+        "authorization: bearer secret",
+        '"x-folder-id": "b1gexample"',
+        "AQVN1a2b3c4d5e6f7g8h9i0jklmnopqrst",
+        "t1.9euelZqXmJ2Wk5SalZyNkpCMz8yWkp6SnQ",
+        '"model": "gpt://b1gexamplefolder/yandexgpt-5.1"',
+    ],
+)
+def test_the_credential_scan_catches_keys_and_headers(sample):
+    assert any(pattern.search(sample) for pattern in CREDENTIALS)
+    assert not any(pattern.search('"gpt://<folder-id>/yandexgpt-5.1"') for pattern in CREDENTIALS)
+
+
+@pytest.mark.parametrize("split", ["test", "dev"])
+def test_prompt_examples_hold_no_frozen_query(split):
+    text = normalized(instructions(parse._SYSTEM_PROMPT))
+    queries = [row["query"] for row in split_rows(split)]
+    assert len(queries) == {"test": 35, "dev": 25}[split]
+    assert [query for query in queries if normalized(query) in text] == []
+
+
+def test_no_quoted_prompt_example_is_part_of_a_frozen_test_query():
+    """An example of three or more words could teach a test row's answer, so none is part of one.
+
+    Dev rows may share such phrases ('на рабочее место'): tuning on dev is the point.
+    """
+    quoted = re.findall(r"«([^»]+)»", instructions(parse._SYSTEM_PROMPT))
+    examples = [normalized(q) for q in quoted if len(normalized(q).split()) >= 3]
+    assert len(examples) >= 10
+    queries = [normalized(row["query"]) for row in split_rows("test")]
+    assert [example for example in examples for query in queries if example in query] == []
+
+
+def test_prompt_examples_hold_no_own_check_query():
+    text = normalized(instructions(parse._SYSTEM_PROMPT))
+    assert [query for query in OWN_QUERIES if normalized(query) in text] == []
+
+
 def main(argv: list[str]) -> int:
-    """Record one prompt revision live (once), or print a revision's measurement."""
+    """Record one prompt revision live (once), or print a recorded revision's measurement."""
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument("mode", choices=["record", "measure", "rules"])
     options.add_argument("directory", type=Path, nargs="?")
-    options.add_argument("--instructions-sha256")
     options.add_argument(
         "--via-proxy",
         action="store_true",
@@ -302,22 +506,25 @@ def main(argv: list[str]) -> int:
         for path in directory.glob("*.json"):
             text = path.read_text(encoding="utf-8")
             path.write_text(re.sub(r"gpt://[^/\"]+/", "gpt://<folder-id>/", text), "utf-8")
-        provider = Recordings(directory)
-    elif arguments.mode == "rules":
-        provider = None
-    else:
-        provider = Recordings(arguments.directory.resolve(), arguments.instructions_sha256)
-    for label, subset in (("dev", queries[: len(dev_queries())]), ("own", own_queries())):
-        results, summary = measure(products, provider, subset)
-        for row in results:
-            wrong = [name for name, ok in row["fields"].items() if not ok]
-            mark = "ok " if row["intent"] == row["expected"] else "BAD"
-            print(
-                f"{label} {mark} {row['expected']:>10} <- {row['intent']:<10} {row['source']:<14}"
-                f" {row['latency_ms'] or 0:7.0f} ms fields-wrong={wrong} {row['query']}"
-                + (f" error={row['error']}" if row["error"] else "")
-            )
-        print(label, json.dumps(summary, ensure_ascii=False))
+    prompt, provider = parse._SYSTEM_PROMPT, None
+    if arguments.mode != "rules":
+        provider = Recordings(arguments.directory.resolve())
+        prompt = provider.prompt
+    with sending(prompt):
+        for label, subset in (("dev", dev_queries()), ("own", own_queries())):
+            results, summary = measure(products, provider, subset)
+            for row in results:
+                wrong = [name for name, ok in row["fields"].items() if not ok]
+                mark = "ok " if row["intent"] == row["expected"] else "BAD"
+                print(
+                    f"{label} {mark} {row['expected']:>10} <- {row['intent']:<10}"
+                    f" {row['source']:<14} {row['latency_ms'] or 0:7.0f} ms"
+                    f" fields-wrong={wrong} {row['query']}"
+                    + (f" error={row['error']}" if row["error"] else "")
+                )
+            print(label, json.dumps(summary, ensure_ascii=False))
+            if label == "dev":
+                print("table:", " | ".join(table_cells(summary)))
     return 0
 
 

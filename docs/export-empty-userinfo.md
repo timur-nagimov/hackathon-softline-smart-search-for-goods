@@ -55,3 +55,41 @@ R1001 admission does not apply. Lead messages #3254/#3262 require waiting for an
 explicit R1002 slot after T-1232 and the T-1323 diagnostic, before T-1322. No full
 suite is running and no canonical retry was made. The full check remains
 unverified and must complete before submission.
+
+## Author validation recovery, 2026-11-27
+
+Attempt T-1333-e2-a3 recovered the clean implementation at
+`cbc087674484c7db239d99812644ac28edf8c7f8` and merged authoritative
+`origin/main` `b48db3049e34558dcd76aeeca7901a9d6ebcee9e` without conflicts as
+`5542aa424ae52a412d3cbf8d3c6e549699c17854`. The entire owned diff against that
+main was reviewed: the one-line URL eligibility fix, 145 regression cases and
+this evidence document. No production or test changes were needed.
+
+SHA-256 pins after the merge:
+
+| File | SHA-256 |
+| --- | --- |
+| `src/search/export_session.py` | `c7040465b915c2225dcabe0142adeef2d12453b976a94cfb46a0826acacc5a0c` |
+| `tests/test_export_empty_userinfo.py` | `6e44c6966926af6b8b1338795f686c8a1fa32d5f87d17465bd76a94a8d432f8a` |
+| This document before this recovery note | `6c55278d2478fbaed0f63a420f6b8d08b8e77aa0ffc5059870fa5cedcba44be4` |
+| `scripts/check.sh` | `be3d1ba0ceb24880e5ac4edcb69d23d1f4e6707df0a03e1747dc08d46577091d` |
+| `pyproject.toml` | `fcbcbe040a5597e9e1fc2699453f9a587463ac8b1ba7ef98da77d26fcac148aa` |
+| `uv.lock` | `586800279ba9475ea1276fdac4a231f1fcac5dffeb5718dc7ec0886235257ead` |
+
+Actual host is `nagimov-timur-x` (R1001); cwd is
+`/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1333-e2-a3`.
+The existing environment reports Python 3.15.0 and ruff 0.17.6. No install or
+environment change was made. The independent test at `11832c2` was inspected
+read-only again; its assertions and ownership remain unchanged. Historical
+focused results and the failed canonical setup above remain historical evidence;
+no tests were repeated during this recovery and the merged head is unverified.
+
+The updated task contract and lead messages #4823/#4824 supersede the historical
+queue above. Author validation on R1001 must wait for ROOT to relay T-1395's
+terminal status, all-seen PID/PGID/guard cleanup and explicit runner release.
+After release, a fresh physical-host preflight and the prescribed host-specific
+guard must precede one unfiltered `bash scripts/check.sh`. No canonical command
+or guard was started in this recovery. Readiness is complete; the task must block
+until release rather than repeat focused checks. Submission also remains gated
+on the specified account review, actual other-vendor review and new native
+placement; author validation alone does not authorize publication.

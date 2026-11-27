@@ -101,7 +101,8 @@ def test_a2_unconfigured_has_recording_guidance_and_no_fixture_demand(products, 
     with client_for(products) as client:
         response = client.get(endpoint)
     assert response.status_code == 503
-    for text in ("No events log configured", "build_event", "append_event", "fixture", "mock"):
+    marker = "No events log configured" if endpoint.endswith("report") else "SEARCH_BUSINESS_EVENTS"
+    for text in (marker, "build_event", "append_event", "fixture", "mock"):
         assert text in response.text
     assert "baseline_model" not in response.text
     assert "event_count" not in response.text

@@ -18,6 +18,58 @@ _GUIDANCE = (
     "records 'fixture' or 'mock'. These observations are not measured customer demand."
 )
 
+_STYLE = (
+    "body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#182c3d;background:#f4f6f7;"
+    "line-height:1.5}header{padding:1.1rem 1rem;background:#fff;border-bottom:1px solid #dbe2e7}"
+    ".brand{color:#bb2039;font-weight:800;font-size:1.65rem;text-decoration:none}"
+    "main{max-width:860px;margin:auto;padding:1.5rem 1rem 3rem}a{color:#126177}"
+    "h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.6rem 0 1rem}"
+    "section{background:#fff;border:1px solid #dbe2e7;border-radius:12px;padding:1.2rem;"
+    "margin:1rem 0}h2{font-size:1.2rem;margin-top:0}pre,code{background:#f4f6f7;border-radius:6px}"
+    "pre{padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}code{padding:.1rem .3rem}"
+    "li{overflow-wrap:anywhere}"
+)
+
+
+def _unavailable_page(report, *, configured):
+    if configured:
+        why = (
+            "<p>Отчёт сейчас построить нельзя: журнал событий настроен, но не читается "
+            "или некорректен. Техническая причина:</p>"
+            f"<pre>{escape(report['reason'])}\n{escape(report['guidance'])}</pre>"
+        )
+    else:
+        why = (
+            "<p>Отчёт строится только по журналу событий поиска, а он не подключён: "
+            "переменная окружения <code>SEARCH_BUSINESS_EVENTS</code> не задана. "
+            "Мы не подставляем выдуманные данные, поэтому вместо отчёта показана "
+            "эта страница.</p>"
+        )
+    return (
+        '<!doctype html><html lang="ru"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f"<title>Агенты для бизнеса: нет данных</title><style>{_STYLE}</style></head><body>"
+        '<header><a class="brand" href="/agent">Софтлайн · Агент</a></header><main>'
+        "<h1>Агенты для бизнеса: пока нет данных</h1>"
+        "<section><h2>Что делают бизнес-агенты</h2><ul>"
+        "<li><b>Аналитик</b> — считает долю запросов без результата и спрос по категориям.</li>"
+        "<li><b>Контент-менеджер</b> — находит неполные карточки и предлагает синонимы "
+        "для поиска.</li>"
+        "<li><b>Продакт-менеджер</b> — показывает, какие товары и аналоги ищут чаще всего.</li>"
+        "<li><b>Интернет-магазин</b> — оценивает допродажи по журналу.</li></ul></section>"
+        f"<section><h2>Почему страница пустая</h2>{why}</section>"
+        "<section><h2>Как включить</h2>"
+        "<p>Укажите путь к локальному журналу событий (JSONL) и перезапустите сервер:</p>"
+        "<pre>SEARCH_BUSINESS_EVENTS=path/to/events.jsonl bash scripts/demo.sh</pre>"
+        "<p>Журнал записывают функции <code>search.events.build_event</code> и "
+        "<code>search.events.append_event</code>. Демонстрационные записи помечайте в "
+        "<code>context.source</code> значением <code>observed_demo</code>, синтетические — "
+        "<code>fixture</code> или <code>mock</code>. Это не данные реального спроса "
+        "клиентов.</p></section>"
+        '<p><a href="/agent">← Вернуться на страницу агента</a></p>'
+        "</main></body></html>"
+    )
+
 
 def build_business_router(
     *, events_path: str | Path | None = None, knowledge_dir: str | Path = "knowledge"
@@ -82,14 +134,7 @@ def build_business_router(
             if "guidance" in report:
                 page = page.replace("</body>", f"<p>{escape(report['guidance'])}</p></body>")
         else:
-            page = (
-                '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-                '<meta name="viewport" content="width=device-width,initial-scale=1">'
-                '<title>Business agents unavailable</title></head><body>'
-                '<h1>Business agents unavailable</h1>'
-                f"<p>{escape(report['reason'])}</p><p>{escape(report['guidance'])}</p>"
-                '</body></html>'
-            )
+            page = _unavailable_page(report, configured=events is not None)
         return HTMLResponse(page, status_code=status)
 
     return router

@@ -292,7 +292,8 @@ def test_a5_business_unavailable_without_log(client):
     for path in ("/agent/business", "/agent/business/report"):
         response = client.get(path)
         assert response.status_code == 503
-        assert "No events log configured" in response.text
+        marker = "No events log configured" if path.endswith("report") else "SEARCH_BUSINESS_EVENTS"
+        assert marker in response.text
         assert "build_event" in response.text and "fixture" in response.text
 
 

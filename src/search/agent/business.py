@@ -264,21 +264,51 @@ def build_report(events_path, products, *, knowledge_dir="knowledge"):
 
 def render_html(report):
     """Standalone, inert, responsive report with all dynamic content escaped."""
+    # Import at rendering time: analytics also uses build_report for its CLI.
+    from search.analytics import (
+        BUSINESS_SECTIONS,
+        _business_analyst,
+        _business_content,
+        _business_demand,
+        _business_money,
+        _table,
+    )
+
+    titles = dict(BUSINESS_SECTIONS) | {
+        "status": "Статус отчёта", "source_counts": "Источники событий",
+        "diagnostics": "Диагностика загрузки",
+    }
+    views = {
+        "status": lambda value: _table(["Статус"], [(value,)]),
+        "source_counts": lambda rows: _table(["Источник", "Событий"], [
+            (row["value"], row["count"]) for row in rows]),
+        "diagnostics": lambda value: _table(["Показатель", "Значение"], [
+            ("Нечитаемые строки", value.get("malformed_lines", 0)),
+            ("Повторные события", value.get("duplicate_events", 0)),
+            ("Конфликты идентификаторов", value.get("conflicting_event_ids", 0))]),
+        "analyst": _business_analyst, "content_manager": _business_content,
+        "product_manager": _business_demand, "ecom": _business_money,
+    }
     parts = [
-        '<!doctype html><html lang="en"><head><meta charset="utf-8">',
+        '<!doctype html><html lang="ru"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        '<title>Business agents</title><style>',
+        '<title>Агенты для бизнеса</title><style>',
         'body{font:16px system-ui;max-width:1000px;margin:auto;padding:1rem;'
         'overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;'
-        'font:14px system-ui}section{border-top:1px solid #aaa;padding:1rem 0}',
-        '</style></head><body><h1>Business agents</h1>',
-        '<p>Local observations and proposals for human review. Financial scenarios '
-        'are assumptions, not measured sales.</p>',
+        'font:14px system-ui}section{border-top:1px solid #aaa;padding:1rem 0}'
+        'table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;'
+        'padding:.5rem;text-align:left}.scroll{overflow:auto}',
+        '</style></head><body><h1>Агенты для бизнеса</h1>',
+        '<p>Локальные наблюдения и предложения для проверки человеком. Финансовые сценарии '
+        'основаны на допущениях и не являются измеренными продажами.</p>',
     ]
     for key in ("status", "source_counts", "diagnostics", *SECTIONS):
-        title = SECTIONS.get(key, key)
+        title = titles[key]
         payload = escape(json.dumps(report[key], ensure_ascii=False, indent=2), quote=True)
-        parts.append(f'<section id="{key}"><h2>{title}</h2><pre>{payload}</pre></section>')
+        # Retain inert machine-readable evidence for consumers of the HTML;
+        # the human-facing view uses the same Russian tables as analytics.
+        parts.append(f'<section id="{key}"><h2>{title}</h2>{views[key](report[key])}'
+                     f'<pre hidden>{payload}</pre></section>')
     return "\n".join([*parts, "</body></html>"])
 
 

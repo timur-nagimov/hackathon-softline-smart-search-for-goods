@@ -9,6 +9,7 @@ import json
 from collections import Counter, defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from html import escape
+from math import isfinite
 from pathlib import Path
 
 from search import project_path
@@ -21,15 +22,78 @@ from search.metrics import METRICS
 SYSTEMS = ("naive", "website", "engine")
 TITLES = {"naive": "Наивная подстрока", "website": "Сайт: кэш", "engine": "Наш поиск"}
 
+# Presentation vocabulary only; the source reports and JSON evidence stay intact.
+DISPLAY_TEXT = {
+    "proposal, needs human check": "Предложение, нужна проверка человеком",
+    "available": "Доступен", "partial": "Неполные данные",
+    "unavailable_no_events": "Нет доступных событий",
+    "fixture": "Тестовая выборка", "mock": "Синтетические события",
+    "observed_demo": "Наблюдения демо",
+    "empty_results": "Пустая выдача", "zero_relevant": "Нет релевантных товаров",
+    "no_relevant_displayed_card": "Нет релевантной карточки в выдаче",
+    "weak_constraint_evidence": "Недостаточно подтверждений ограничений",
+    "products": "товары", "variant_rows": "варианты",
+    "No positive known variant prices; basket proxy unavailable":
+        "Нет известных положительных цен вариантов; оценка корзины недоступна",
+    "No positive nonconflicting catalogue SKU prices; basket proxy unavailable":
+        "Нет положительных непротиворечивых цен артикулов; оценка корзины недоступна",
+}
+CATALOG_LABELS = {
+    "large_families": (
+        "Крупные семейства", "Товары с не менее чем 1000 вариантами",
+        "Добавить фильтры лицензий и версий; сохранить исходные артикулы."),
+    "unknown_price_variants": (
+        "Варианты с неизвестной ценой", "Неизвестные, нулевые и отсутствующие цены",
+        "Показывать цену по запросу; проверить полноту данных у поставщика."),
+    "raw_zero_price_variants": (
+        "Нулевые цены в источнике", "Явная нулевая цена; отсутствие цены не считается нулём",
+        "Сохранить исходные нули; показывать цену по запросу, а не бесплатный товар."),
+    "all_unknown_price_products": (
+        "Семейства без известных цен", "Непустые семейства без известных положительных цен",
+        "Добавить запрос коммерческого предложения для этих семейств."),
+    "truncated_name_proxy": (
+        "Возможно обрезанные названия",
+        "Название длиной 119 символов: признак обрезки, не доказательство",
+        "Проверить исходные названия; использовать полные названия семейств и параметры."),
+    "duplicate_raw_names": (
+        "Повторяющиеся исходные названия", "Строки с одинаковым непустым названием (не менее двух)",
+        "Перед объединением проверить названия и параметры лицензий."),
+    "duplicate_display_names": (
+        "Повторяющиеся названия товаров", "Товары с одинаковым непустым названием (не менее двух)",
+        "Уточнить модель, конфигурацию или параметры лицензии."),
+    "repeated_skus": (
+        "Повторяющиеся артикулы", "Строки с одинаковым непустым артикулом (не менее двух)",
+        "Перед удалением дублей проверить артикулы и группировку при импорте."),
+    "category_anomalies": (
+        "Аномалии категорий",
+        "Противоречия товара, категории или параметров; кандидаты для проверки",
+        "Проверить размещение; различать исходную ветку и назначение товара."),
+    "missing_descriptions": (
+        "Отсутствующие описания", "Пустое описание; находимость поиском не оценивалась",
+        "Добавить описания назначения и функций с проверенными источниками."),
+}
+POPULATION_LABELS = {
+    "unspecified": "Проверенные товары; полнота источника не указана",
+    "stratified_fixture": "Стратифицированная выборка; не весь каталог",
+    "full_catalog": "Полный каталог по заявлению источника",
+    "synthetic": "Синтетическая тестовая выборка; не наблюдения каталога",
+}
+
+
+def _display(value):
+    if value is None or (isinstance(value, (float, Decimal)) and not isfinite(value)):
+        return "—"
+    return DISPLAY_TEXT.get(value, value) if isinstance(value, str) else value
+
 
 def _text(value):
-    return escape(str(value), quote=True)
+    return escape(str(_display(value)), quote=True)
 
 
 def _number(value, decimals=2):
     """Format presentation values without modifying the underlying JSON numbers."""
-    if value is None:
-        return "Недоступно"
+    if _display(value) == "—":
+        return "—"
     amount = Decimal(str(value)).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP)
     places = 0 if amount == amount.to_integral_value() else decimals
     return f"{amount:,.{places}f}".replace(",", "\u202f").replace(".", ",")
@@ -58,7 +122,8 @@ def _cell(value):
 
 def _details(label, value):
     payload = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)
-    return f"<details><summary>{_text(label)}</summary><pre>{_text(payload)}</pre></details>"
+    return (f"<details><summary>{_text(label)}</summary>"
+            f"<pre>{escape(payload, quote=True)}</pre></details>")
 
 
 def _table(headers, rows):
@@ -159,7 +224,8 @@ def _catalog_section(audit):
     body += _table(["Тип", "Продукты", "Варианты"], [
         (r["name"], r["products"], r["variant_rows"]) for r in audit["counts"]["by_type"]])
     body += _table(["Диагностика", "Число", "Знаменатель", "Единица", "Определение"], [
-        (key, m["count"], m["denominator"], m["unit"], m["definition"])
+        (CATALOG_LABELS[key][0], m["count"], m["denominator"], m["unit"],
+         CATALOG_LABELS[key][1])
         for key, m in audit["diagnostics"].items()])
     body += (
         "<p>DEPO Race ST918: рабочая станция в исходной ветке «Серверы и опции → "
@@ -169,7 +235,7 @@ def _catalog_section(audit):
         "Это известные риски классификации; наличие в текущей популяции подтверждают "
         "только примеры диагностики ниже.</p>")
     for key, metric in audit["diagnostics"].items():
-        body += _details(f"Примеры: {key} (не более 10)", metric["examples"])
+        body += _details(f"Примеры: {CATALOG_LABELS[key][0]} (не более 10)", metric["examples"])
     return body + _details("Корни и происхождение каталога", {
         "population": audit["population"], "counts": audit["counts"]})
 
@@ -178,8 +244,8 @@ def _query_section(splits):
     body = (
         "<p>Это распределение размеченного корпуса, включая сгенерированные опечатки, "
         "а не реальный клиентский трафик. Логов поисков и заказов нет. Теги пересекаются; "
-        "сумма по явлениям может превышать число запросов. Dev/test и дополнительный "
-        "challenge показаны отдельно.</p>")
+        "сумма по явлениям может превышать число запросов. Обучающая, тестовая и дополнительная "
+        "проверочная выборки показаны отдельно.</p>")
     if not splits:
         return body + "<p>Недоступно: метрики и состав корпуса не переданы.</p>"
     for dataset, split, data in splits:
@@ -200,7 +266,7 @@ def _query_section(splits):
 def _failure_section(metrics, splits, failures):
     body = (
         "<p>Hit@1 и Recall@4 — попадание любого допустимого продукта. Явные "
-        "relevant:false карточки дополнения исключены из качества поиска. Пустота и "
+        "карточки дополнения с признаком нерелевантности исключены из качества поиска. Пустота и "
         "правило четырёх карточек используют все показанные различные продукты. "
         "Недоступный сайт исключён из знаменателей; это не нулевая точность сайта.</p>")
     body += (
@@ -290,9 +356,9 @@ def _failure_section(metrics, splits, failures):
             elif record.get("hit_at_1") == 0:
                 outcome = "Первая позиция ошибочна. "
                 if record.get("recall_at_4") is not None:
-                    outcome += "Цель найдена в пределах top-4."
+                    outcome += "Цель найдена в пределах топ-4."
                 else:
-                    outcome += "Наличие цели в top-4 не измерено."
+                    outcome += "Наличие цели в топ-4 не измерено."
             elif record.get("hit_at_1") == 1:
                 outcome = "Цель найдена на первой позиции."
             else:
@@ -317,8 +383,8 @@ def _failure_section(metrics, splits, failures):
 
 def _recommendation_section(audit, splits, known_keys):
     body = _table(["Основание", "Действие", "Число / знаменатель"], [
-        (r["diagnostic"], r["action"],
-         f"{_number(r['count'])} / {_number(r['denominator'])} {r['unit']}")
+        (CATALOG_LABELS[r["diagnostic"]][0], CATALOG_LABELS[r["diagnostic"]][2],
+         f"{_number(r['count'])} / {_number(r['denominator'])} {_display(r['unit'])}")
         for r in audit["recommendations"]])
     body += (
         "<p>Для провалов жаргона и переименований проверить алиасы с источниками; "
@@ -326,7 +392,7 @@ def _recommendation_section(audit, splits, known_keys):
         "добавить проверенные описания. Теги провалов — кандидаты для проверки, "
         "а не доказательство отсутствия конкретного алиаса.</p>"
         "<h3>Находимость по естественным запросам</h3>"
-        "<p>Проверяется только top-4 на natural-запросах с единственным явным ключом. "
+        "<p>Проверяется только топ-4 на естественных запросах с единственным явным ключом. "
         "Категорийные и искусственно испорченные запросы не доказывают ненахождение "
         "продукта. Отсутствие успеха на проверенных запросах не означает невозможность "
         "найти товар любым естественным запросом. Непроверенные продукты остаются "
@@ -399,7 +465,7 @@ BUSINESS_SECTIONS = (
     ("analyst", "Аналитик неудачных поисков: кластеры"),
     ("content_manager", "Контент-менеджер: алиасы и пробелы каталога"),
     ("product_manager", "Продакт: отчёт о спросе"),
-    ("ecom", "E-com: деньги и допущения"),
+    ("ecom", "Электронная торговля: деньги и допущения"),
 )
 
 
@@ -422,17 +488,19 @@ def _business_table(headers, rows, *, group_sizes=None):
 
 
 def _brief(value):
-    value = str(value)
+    value = str(_display(value))
     return value if len(value) <= 180 else value[:177] + "…"
 
 
 def _counted(rows):
-    return _brief("; ".join(f"{row['value']} ({_number(row['count'])})" for row in rows))
+    return _brief("; ".join(f"{_display(row['value'])} ({_number(row['count'])})" for row in rows))
 
 
 def _business_analyst(data):
     return (
-        f"<p>{_text(data['limitations'])}</p>"
+        "<p>События версии 1 не содержат точных разделов, оценок и кликов. "
+        "Нельзя сделать вывод об отсутствии кликов или точных карточек. "
+        "Релевантность определена поиском, а не человеком.</p>"
         + _business_table(["Кластер", "Источник", "Намерение", "Событий", "Причины",
                            "Примеры запросов"], [
             (c["id"], c["source"], c["intent"], c["count"], _counted(c["reasons"]),
@@ -463,7 +531,10 @@ def _business_demand(data):
     body = "<p>Локальные события по источникам; это не оценка клиентского спроса.</p>"
     for source, demand in data.items():
         body += f"<h4>Источник: {_text(source)} — событий: {_number(demand['event_count'])}</h4>"
-        body += f"<p>{_text(demand['interpretation'])}</p>"
+        body += ("<p>Это число локальных запросов, а не клиентский спрос или популярность. "
+                 "Категории и вендоры определены только по релевантным семействам в выдаче; "
+                 "неразрешённым запросам они не назначаются. Отсутствие дня в списке "
+                 "не доказывает отсутствие трафика.</p>")
         for key, label in (("intents", "Намерение"), ("categories", "Категория"),
                            ("vendors", "Вендор")):
             body += _business_table([label, "Событий в этом источнике"], [
@@ -476,7 +547,11 @@ def _business_demand(data):
 def _business_money(data):
     model = data["baseline_model"]
     assumptions, prices = model["assumptions"], model["prices"]
-    body = f"<p>{_text(data['allocation_assumption'])}</p>"
+    body = ("<p>Предполагается, что доли кластеров неудачных поисков внутри каждого источника "
+            "представляют 40% неудач модели. Источники — независимые альтернативные сценарии, "
+            "их нельзя суммировать. Синтетические события не являются трафиком. "
+            "Восстановление, конверсия и 500 поисков в день — допущения. Исправление алиаса "
+            "само по себе не доказывает восстановление поиска или продажу.</p>")
     body += _table(["Допущение / показатель", "Значение"], [
         ("Поисков/день (допущение)", assumptions["searches_per_day"]),
         ("Неудачных (допущение)", _percent(assumptions['failure_rate'])),
@@ -510,7 +585,7 @@ def _business_section(report):
         "модель с допущениями, а не измеренные продажи.</p>")
     malformed = report["diagnostics"].get("malformed_lines", 0) if report else 0
     if malformed:
-        body += (f"<p>Нечитаемые строки лога: {_number(malformed)} (malformed lines). "
+        body += (f"<p>Нечитаемые строки лога: {_number(malformed)}. "
                  "Проверьте формат JSONL; использованы только валидные события.</p>")
     if report is not None and report["status"] == "unavailable_no_events" and malformed:
         body += "<p>В логе не найдено читаемых событий поиска.</p>"
@@ -568,7 +643,7 @@ def render_report(products, metrics=None, *, source_population="unspecified", so
         "pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.scroll{overflow:auto}"
         "summary{cursor:pointer;font-weight:600}details{margin:12px 0}a{color:#164d81}"
         "</style><header><h1>Аналитика умного поиска Softline</h1>"
-        f"<p>Популяция: {_text(audit['population']['label'])}. "
+        f"<p>Популяция: {_text(POPULATION_LABELS[source_population])}. "
         f"Продуктов: {_number(audit['counts']['products'])}; "
         f"вариантов: {_number(audit['counts']['variant_rows'])}.</p>"
         "<p>Наблюдения каталога, результаты размеченного корпуса и сценарные деньги "

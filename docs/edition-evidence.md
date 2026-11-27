@@ -106,6 +106,13 @@ Ignored evidence is retained under `data/edition-evidence-check/canonical/`:
 The earlier submission hold recorded with this validation was superseded by
 lead rule #5424 and the updated T-1412 contract. On resumption, `origin/main`
 was fetched and merged (already up to date at `b48db30`); the required next step
-is one unfiltered `bash scripts/check.sh`, followed by submission if it passes.
+was one unfiltered `bash scripts/check.sh`, followed by submission if it passes.
 This helper validation makes no public API, selected-SKU integration or full
 466-query dev evaluation claim. T-1408 remains the sole integration owner.
+
+The resumed check ran once at `a89a8ff7891499864a7d04947c483b1c67086d14`
+on Python 3.14.7 and exited 0: Ruff passed and **5,318 tests passed** in
+657.54 s, including all 49 helper regression cases for A1/A2. One existing
+Starlette TestClient deprecation warning was reported. The working tree and
+diff whitespace check were clean after completion. This evidence update changes
+only documentation; no implementation or tests changed after validation.

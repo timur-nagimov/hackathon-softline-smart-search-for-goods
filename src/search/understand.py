@@ -1075,7 +1075,7 @@ def understand(
     return result
 
 
-_NEGATION = re.compile(r"\b(?:не|без|not|without)\s+", re.IGNORECASE)
+_NEGATION = re.compile(r"\b(?:(?:не|без|not|without)\s+|кроме(?:\s+|$))", re.IGNORECASE)
 
 
 def is_excluded(product: Product, excluded_entities: list[dict]) -> bool:
@@ -1097,8 +1097,26 @@ def is_excluded(product: Product, excluded_entities: list[dict]) -> bool:
 
 def positive_query(query: str, excluded_entities: list[dict]) -> str:
     """Remove exactly resolved negative spans, preserving raw positive syntax."""
+    spans = []
     for entity in excluded_entities:
-        query = query.replace(entity["matched"], " ")
+        span = entity.get("raw_span")
+        if not isinstance(span, dict):
+            continue
+        start, end = span.get("start"), span.get("end")
+        if (type(start) is int and type(end) is int and 0 <= start < end <= len(query)
+                and query[start:end] == entity["matched"]):
+            spans.append((start, end))
+    merged = []
+    for start, end in sorted(spans):
+        if merged and start < merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    for start, end in reversed(merged):
+        query = query[:start] + " " + query[end:]
+    for entity in excluded_entities:
+        if "raw_span" not in entity:
+            query = query.replace(entity["matched"], " ")
     return query
 
 
@@ -1163,6 +1181,30 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             target = (entity["product_key"] if kind == "product" else entity["vendor"]
                       if kind == "vendor" else {"product_keys": entity["product_keys"]})
             add(row["source"], kind, target, evidence(row))
+    # A literal word inside a complete sourced name is not query syntax. Check
+    # exact normalized token context only; fuzzy/translit repair cannot protect
+    # (or create) an exclusion marker. This also covers names beginning with кроме.
+    literal_names = [phrase.split() for phrase in vocabulary if "кроме" in phrase.split()]
+    literal_names.extend(normalize(row["source"]).split() for row in rows
+                         if "кроме" in normalize(row["source"]).split()
+                         and _resolve(row, products, definitions))
+
+    def literal_krome(marker):
+        if marker[0].strip().casefold() != "кроме":
+            return False
+        before = normalize(query[:marker.start()]).split()
+        after = normalize(query[marker.end():]).split()
+        for words in literal_names:
+            for position, word in enumerate(words):
+                if word != "кроме":
+                    continue
+                left, right = words[:position], words[position + 1:]
+                if (not left or before[-len(left):] == left) and after[:len(right)] == right:
+                    return True
+        return False
+
+    protected_markers = [marker for marker in markers if literal_krome(marker)]
+    markers = [marker for marker in markers if marker not in protected_markers]
     exclusions, sources, scoped_spans = [], [], []
     for number, marker in enumerate(markers):
         next_marker = markers[number + 1].start() if number + 1 < len(markers) else len(query)
@@ -1191,7 +1233,7 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             query[boundary_start:next_marker], re.IGNORECASE,
         )
         scope_end = boundary_start + boundary.end() if boundary else next_marker
-        scoped_spans.append((suffix_start if best else marker.start(), scope_end))
+        scoped_spans.append((marker.start(), scope_end))
         if best is None:
             continue  # No fuzzy repair or invented exclusion for unknown names.
         length, selectors = best
@@ -1201,13 +1243,19 @@ def _scoped_negations(query: str, products: Sequence[Product], knowledge_dir: st
             if weight != priority:
                 continue
             exclusion = {"kind": kind, "target": target, "matched": matched}
+            if marker[0].strip().casefold() == "кроме" and any(
+                query.startswith(matched, protected.start()) for protected in protected_markers
+            ):
+                # The same bytes can also occur inside a protected literal name.
+                # Retrieval receives the original raw offsets only in this case.
+                exclusion["raw_span"] = {"start": marker.start(), "end": marker.end() + length}
             if exclusion not in exclusions:
                 exclusions.append(exclusion)
             if source and source not in sources:
                 sources.append(source)
     for start, end in reversed(scoped_spans):
         query = query[:start] + " " + query[end:]
-    return positive_query(query, exclusions), exclusions, sources
+    return query, exclusions, sources
 
 
 def _understand(

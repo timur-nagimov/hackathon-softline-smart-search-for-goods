@@ -198,10 +198,20 @@ def _prefer_specific(candidates: list, query: str, recognized: list[str]) -> lis
     def phrase(candidate: tuple) -> str:
         return normalize(candidate[4]["source"] if candidate[4] else candidate[3][0]["matched"])
 
+    # A sourced alias spelling the whole requested identity across scripts is as
+    # reliable as a literal match: its shorter family prefix cannot outrank it.
+    identity = compact(transliterate(_family_label(query)))
     reliable = recognized + [
         phrase(candidate)
         for candidate in candidates
-        if (match := _match(query, phrase(candidate))) and match[0] >= 95
+        if (match := _match(query, phrase(candidate))) and (
+            match[0] >= 95
+            or (
+                match[1] == "translit"
+                and candidate[4] is not None
+                and compact(transliterate(_family_label(phrase(candidate)))) == identity
+            )
+        )
     ]
     # A complete sourced literal-кроме alias already protected that token from
     # negation syntax. Its embedded shorter product cannot replace that identity.

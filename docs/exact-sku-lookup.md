@@ -61,4 +61,63 @@ and explicitly synthetic catalogues:
 These exercise original SKUs `487941`, `487942`, `197905`, `3574` and `503657`,
 novel identifiers, conflicting duplicates, ordering, Unicode and case controls,
 constraint/exclusion rejection, and catalogue mutation without stale results.
-They do not establish complete application integration or full-suite success.
+They do not establish complete application integration.
+
+## Guarded author validation, 2026-11-27
+
+Recovered durable task commit `d92737da85ec1dc23e27ed0763e8b9362a78d5df`
+and normally merged green main `b48db3049e34558dcd76aeeca7901a9d6ebcee9e`.
+One unfiltered `bash scripts/check.sh` passed on frozen integrated HEAD
+`0abdc44aaf8ea32e47ef8d01facc34ebd129207d`: **Ruff and all 5,337 tests**,
+including this helper's 68 tests, with one existing Starlette deprecation warning.
+Pytest took 570.53 s; the monitored command exited 0 in 582.684629 s,
+02:46:04.863399Z–02:55:47.548544Z. No retry or additional check followed.
+
+Actual host: `10.211.59.139-vpn.dhcp.yndx.net` (R1002); checkout:
+`/Users/mikemoiseev/.agflow/work/hackathon-softline-smart-49043f6c86/T-1376-e2-a2`.
+Runtime: existing Python 3.14.7 environment, uv 0.13.10. Lead clearance #4671
+and the current task contract admitted this author run after predecessor cleanup.
+Independent numeric PID-deduplicated preflight at 02:45:51.716165Z found runner
+root 27403, no heavy job and 616,972,288 B runner RSS. The guard's own fresh
+preflight at 02:46:04.862932Z measured 698,957,824 B and no heavy job.
+
+The unchanged 4,842-byte guard extracted from the committed T-1427 document
+has SHA-256 `2485ada3ab865a9f6803cf28e75bb925b8b1cfe1b90ed6ecc906fd07fad80ded`.
+Its 7,000,000,000 B job / 8,000,000,000 B runner-union thresholds did not fire.
+Sampled peaks were 5,669,142,528 B job and 6,294,814,720 B runner union.
+Configured polling was 0.5 s; 1,064 snapshots produced 1,063 gaps:
+min 0.534917 s, median 0.545133 s, nearest-rank p95 0.549788 s,
+p99 0.591921 s, max **2.179999 s**. Exactly one gap exceeded 1 s,
+elapsed 518.200991–520.380990 s. This deviation was reported; sampled maxima
+do not establish continuous memory bounds.
+
+All 1,637 tracked file hashes and HEAD were identical before/after the run.
+Guard cleanup found no remaining job processes. Independent complete numeric
+process readback at 02:56:19.556242Z found all 179 observed job PIDs,
+their descendants/process groups, job PGID 10716 and guard PID/group 10712 absent.
+
+Frozen owned source/test/document SHA-256 pins, respectively:
+
+- `src/search/exact_sku.py`: `d4c0460493641c3d56b46ab204c60230ad51d5cde8b3226be6219d26cc54b277`
+- `tests/test_exact_sku_lookup.py`: `05a9894bf3510d5f7ccf8f9845f7c6ba2b2cb675b0f02245c01338de0bd0b01c`
+- This document before this evidence-only update: `597eb0d8f67ab5031079b0ff54699213b5b1e75dc395052e35e78c8551714610`
+
+Ignored evidence is retained in `data/exact-sku-check/`; canonical files:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| check.log | 16959 | `4c97c7908632873967d504ce13eea96775486b657ea6fd0ca629ad11c35d99e4` |
+| memory.jsonl | 254953 | `f4a21327170280cf80623bf073da2d5e93ab3284f61fd12ad9f1bd95419f73b1` |
+| result.json | 27825 | `da16bee60265139eae149f9c5f7aa06683b4064e9b6a0c38005c0dbe9a1f3dbc` |
+| preflight.json | 1553 | `3b96131ac23e31d5abafc8a70bc4d11ad2bd62d3909bea45bfb15d72161a501e` |
+| frozen-before.json / frozen-after.json | 204813 each | `3e3f77563887df97bdab2beb508a9169b66c4c19cab420f3d8813528ae412097` |
+| cleanup.json | 2083 | `6c68f55730c212f7d156d8d6a750778ae0510f2a49d8062f51963e5fcf79e41c` |
+| cleanup-final.json (complete numeric process snapshot) | 207581 | `38e71c158ffbcf3763bd70c5398e491085ac0fe24447d18ffb0da9eb23e65a9f` |
+| audit.json (gap statistics and cleanup receipt) | 632 | `c0d71fb6d25c40483bd6b0e888a436b5be44b5f46aed8a37ff322e384501f5d0` |
+
+The independent preflight snapshot is 206821 bytes, SHA-256
+`406b4d2766c6684b5cf7fbc1dea2c00951e444a557ee8205daf2acc96bdd6a5b`.
+`canonical/hashes.json` also pins these files. This is component author evidence;
+T-1287's rank/API/selected-offer/memory–FTS/466 DEV integration remains external.
+Submission/publication remains blocked by the current contract pending actual
+other-vendor review, the T-1429/account review gate and new native placement.

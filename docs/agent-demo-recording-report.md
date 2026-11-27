@@ -1,6 +1,10 @@
-# Qwen pitch recording: partial, stopped by owner
+# Qwen pitch recording: partial, missing-row continuation authorized
 
 **A1 is not complete. Do not use this partial set as the final demo.** Owner stop condition #7169/#7170 arrived during the one authorized recording. The process was interrupted (exit 130); no live restart was made. The manifest remains `complete=false`, with 10 completed rows and six saved provider responses. Rows 11–15 have no completed recording.
+
+Owner #7193 subsequently authorized continuation of only rows 11–15, reusing the ten completed rows and all six saved responses. The old approximately-200-token stop is superseded: stop further live calls if any call exceeds 3 seconds, reported reasoning tokens exceed zero, parse output exceeds 300 tokens, or judge output exceeds 1500 tokens. The Qwen task cap remains 25 RUB including the partial run; the global cap is 300 RUB. No continuation call has yet been made in this attempt.
+
+Continuation preparation uses a detached worktree at the original revision `78f491ec`, with a consumer-owned copy of the committed partial output directory. An ignored invocation guard forbids live requests for completed queries, verifies their buyer outcomes, inspects raw usage without logging headers, and preserves a successful response before stopping on a threshold. Offline controls verified completed-query denial, the exact parse/judge token boundaries, positive reasoning usage and a call over 3 seconds. The existing recorder/deterministic suite passed all 33 tests. Restoring and verifying the full pinned catalogue remains the next prerequisite.
 
 UTC date: 2026-11-27T22:39:17.430163+00:00. Runner R-1001, Codex; recording revision `78f491ecf9add87be3159707081087d02f32abcc`. Model: `gpt://b1gior9ks9q2nh5h1vgg/qwen3.6-35b-a3b/latest`. `SEARCH_LLM_REASONING_EFFORT=none` was asserted before recording; provider timeout 30 s. Authorization bearer succeeded; credential stayed environment-only. Endpoint https://ai.api.cloud.yandex.net/v1.
 
@@ -8,7 +12,7 @@ Feed SHA-256: `27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148`
 
 ## Stop evidence
 
-The 567- and 582-output-token responses exceeded the owner threshold of about 200. Their measured provider latencies were 2065.68 and 2187.84 ms. Each saved response is a schema-conforming `items` array for 13 judge candidates, with `product_key`, `relevant` and a short `reason` per item. No separate chain-of-thought is present in the saved JSON. These fields do not establish whether hidden provider reasoning occurred; the stop condition remains binding. Other saved calls took 1187–1941 ms with 108–134 output tokens.
+The 567- and 582-output-token responses exceeded the then-current owner threshold of about 200. Their measured provider latencies were 2065.68 and 2187.84 ms. Each saved response is a schema-conforming `items` array for 13 judge candidates, with `product_key`, `relevant` and a short `reason` per item. No separate chain-of-thought is present in the saved JSON. These fields do not establish whether hidden provider reasoning occurred. Owner #7193 later replaced that threshold as described above. Other saved calls took 1187–1941 ms with 108–134 output tokens.
 
 ## Spend across all live passes
 

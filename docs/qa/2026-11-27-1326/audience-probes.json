@@ -1,0 +1,1791 @@
+[
+  {
+    "query": "офис для небольшой компании на 7 пользователей",
+    "response": {
+      "understanding": {
+        "normalized": "офис для небольшой компании на 7 пользователей",
+        "intent": "task",
+        "entities": [
+          {
+            "target": "category:office-suites",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "office-suites",
+            "semantic_category": "office-suites",
+            "product_type": "софт",
+            "product_keys": [
+              "group:162056",
+              "group:161807",
+              "group:161788",
+              "group:24300",
+              "group:65743",
+              "group:65824",
+              "group:165034",
+              "group:283494",
+              "group:222227",
+              "group:222293",
+              "group:255172",
+              "group:169704",
+              "group:284105",
+              "group:3170",
+              "group:330399",
+              "group:344604",
+              "group:391335",
+              "group:391338",
+              "group:414853"
+            ],
+            "category_ids": [
+              "1145",
+              "222323"
+            ],
+            "matched": "офис",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {
+          "users": 7
+        },
+        "mechanisms": [
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "офис",
+            "to": "category:office-suites",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+          }
+        ]
+      },
+      "results": [
+        {
+          "product_key": "group:222293",
+          "name": "«Р7-Офис» для высших образовательных учреждений",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+          "selected_sku": "267744",
+          "constraint_status": {
+            "users": "unknown"
+          },
+          "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/",
+          "price": null,
+          "selected_variant": {
+            "sku": "267744",
+            "name": "АО «Р7» «Р7-Офис» для высших образовательных учреждений (именные лицензии), Профессиональный (Десктопная + Серверная",
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Академическая",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт.",
+            "price": null,
+            "available": false,
+            "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/"
+          }
+        },
+        {
+          "product_key": "group:222227",
+          "name": "«Р7-Офис» для юридических лиц",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+          "selected_sku": "267672",
+          "constraint_status": {
+            "users": "unknown"
+          },
+          "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+          "price": null,
+          "selected_variant": {
+            "sku": "267672",
+            "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+            "params": [
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русский",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русский • Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт.",
+            "price": null,
+            "available": false,
+            "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/"
+          }
+        },
+        {
+          "product_key": "group:391335",
+          "name": "Microsoft Office 2024 для дома и учёбы",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+          "selected_sku": "473568",
+          "constraint_status": {
+            "users": "unknown"
+          },
+          "url": "https://store.softline.ru/microsoft/ep2-06797-473568/",
+          "price": 16547,
+          "selected_variant": {
+            "sku": "473568",
+            "name": "Microsoft Office для дома 2024, Электронная лицензия на 1 ПК, бессрочная",
+            "params": [
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "price": 16547,
+            "available": true,
+            "url": "https://store.softline.ru/microsoft/ep2-06797-473568/"
+          }
+        },
+        {
+          "product_key": "group:391338",
+          "name": "Microsoft Office 2024 для дома и бизнеса",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown).",
+          "selected_sku": "473582",
+          "constraint_status": {
+            "users": "unknown"
+          },
+          "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+          "price": 36584,
+          "selected_variant": {
+            "sku": "473582",
+            "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "price": 36584,
+            "available": true,
+            "url": "https://store.softline.ru/microsoft/ep2-06605-473582/"
+          }
+        }
+      ],
+      "projection": "Top four cards and their selected SKU; sibling variants omitted."
+    }
+  },
+  {
+    "query": "офис для бизнеса",
+    "response": {
+      "understanding": {
+        "normalized": "офис для бизнеса",
+        "intent": "software_category",
+        "entities": [
+          {
+            "target": "category:office-suites",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "office-suites",
+            "semantic_category": "office-suites",
+            "product_type": "софт",
+            "product_keys": [
+              "group:162056",
+              "group:161807",
+              "group:161788",
+              "group:24300",
+              "group:65743",
+              "group:65824",
+              "group:165034",
+              "group:283494",
+              "group:222227",
+              "group:222293",
+              "group:255172",
+              "group:169704",
+              "group:284105",
+              "group:3170",
+              "group:330399",
+              "group:344604",
+              "group:391335",
+              "group:391338",
+              "group:414853"
+            ],
+            "category_ids": [
+              "1145",
+              "222323"
+            ],
+            "matched": "офис",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "офис",
+            "to": "category:office-suites",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+          }
+        ]
+      },
+      "results": [
+        {
+          "product_key": "group:391338",
+          "name": "Microsoft Office 2024 для дома и бизнеса",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+          "selected_sku": "473582",
+          "constraint_status": {},
+          "url": "https://store.softline.ru/microsoft/ep2-06605-473582/",
+          "price": 36584,
+          "selected_variant": {
+            "sku": "473582",
+            "name": "Microsoft Office для дома и бизнеса 2024, Электронная лицензия на 1 ПК, бессрочная",
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "Не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Full",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русская версия • Платформа: Windows • Минимальная покупка: от 1 шт.",
+            "price": 36584,
+            "available": true,
+            "url": "https://store.softline.ru/microsoft/ep2-06605-473582/"
+          }
+        },
+        {
+          "product_key": "group:165034",
+          "name": "Microsoft 365 Family (для семьи)",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Приоритет продукта из проверенного каталожного словаря.",
+          "selected_sku": "195981",
+          "constraint_status": {},
+          "url": "https://store.softline.ru/microsoft/6gq-00084-195981/",
+          "price": 11250,
+          "selected_variant": {
+            "sku": "195981",
+            "name": "Microsoft 365 для семьи (Family) 6GQ-00084: подписка на 6 пользователей, 1 год",
+            "params": [
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "ПК",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "ESD",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Физлицо",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Назначение",
+                "value": "Для дома",
+                "unit": null
+              },
+              {
+                "name": "Разрядность",
+                "value": "32",
+                "unit": "bit"
+              },
+              {
+                "name": "Разрядность",
+                "value": "64",
+                "unit": "bit"
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Android/Apple Mac OS/Windows 10/Windows 11 • Тип лицензии: esd • Тип клиента: физлицо • Минимальная покупка: от 1 шт.",
+            "price": 11250,
+            "available": true,
+            "url": "https://store.softline.ru/microsoft/6gq-00084-195981/"
+          }
+        },
+        {
+          "product_key": "group:330399",
+          "name": "Р7-Офис. Для бизнеса",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории.",
+          "selected_sku": "405988",
+          "constraint_status": {},
+          "url": "https://store.softline.ru/novcommtech/r7dt-rtl-15-1y-be-405988/",
+          "price": null,
+          "selected_variant": {
+            "sku": "405988",
+            "name": "АО «Р7» для бизнеса, Электронная лицензия для 15 пользователей, на 1 год",
+            "params": [
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "К-во пользователей до",
+                "value": "15",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русский",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русский • Срок действия: 12 мес. • Тип лицензии: полная версия • К-во пользователей: 15 • Минимальная покупка: от 1 шт.",
+            "price": null,
+            "available": false,
+            "url": "https://store.softline.ru/novcommtech/r7dt-rtl-15-1y-be-405988/"
+          }
+        },
+        {
+          "product_key": "group:222293",
+          "name": "«Р7-Офис» для высших образовательных учреждений",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории.",
+          "selected_sku": "267744",
+          "constraint_status": {},
+          "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/",
+          "price": null,
+          "selected_variant": {
+            "sku": "267744",
+            "name": "АО «Р7» «Р7-Офис» для высших образовательных учреждений (именные лицензии), Профессиональный (Десктопная + Серверная",
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Академическая",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт.",
+            "price": null,
+            "available": false,
+            "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/"
+          }
+        }
+      ],
+      "projection": "Top four cards and their selected SKU; sibling variants omitted."
+    }
+  },
+  {
+    "query": "офис на 10 человек на линуксе",
+    "response": {
+      "understanding": {
+        "normalized": "офис на 10 человек на линуксе",
+        "intent": "task",
+        "entities": [
+          {
+            "target": "category:office-suites",
+            "relation": "slang",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "kind": "category",
+            "name": "office-suites",
+            "semantic_category": "office-suites",
+            "product_type": "софт",
+            "product_keys": [
+              "group:162056",
+              "group:161807",
+              "group:161788",
+              "group:24300",
+              "group:65743",
+              "group:65824",
+              "group:165034",
+              "group:283494",
+              "group:222227",
+              "group:222293",
+              "group:255172",
+              "group:169704",
+              "group:284105",
+              "group:3170",
+              "group:330399",
+              "group:344604",
+              "group:391335",
+              "group:391338",
+              "group:414853"
+            ],
+            "category_ids": [
+              "1145",
+              "222323"
+            ],
+            "matched": "офис",
+            "mechanism": "slang"
+          }
+        ],
+        "constraints": {
+          "users": 10,
+          "os": [
+            "Linux"
+          ]
+        },
+        "mechanisms": [
+          "slang"
+        ],
+        "sources": [
+          {
+            "source": "каталог",
+            "date": "2026-11-26",
+            "verified_by": "agent:A-1010",
+            "relation": "slang",
+            "from": "офис",
+            "to": "category:office-suites",
+            "scope": "Category/vendor only; preserve OS, users/devices, term and licence conditions.",
+            "evidence_status": "brief_supplied",
+            "note": "Office suites/workplace task; do not force Microsoft or a home/family licence."
+          }
+        ]
+      },
+      "results": [
+        {
+          "product_key": "group:222293",
+          "name": "«Р7-Офис» для высших образовательных учреждений",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown), os (unknown).",
+          "selected_sku": "267744",
+          "constraint_status": {
+            "users": "unknown",
+            "os": "unknown"
+          },
+          "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/",
+          "price": null,
+          "selected_variant": {
+            "sku": "267744",
+            "name": "АО «Р7» «Р7-Офис» для высших образовательных учреждений (именные лицензии), Профессиональный (Десктопная + Серверная",
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Академическая",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт.",
+            "price": null,
+            "available": false,
+            "url": "https://store.softline.ru/novcommtech/r7ds1y001e-267744/"
+          }
+        },
+        {
+          "product_key": "group:222227",
+          "name": "«Р7-Офис» для юридических лиц",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown), os (unknown).",
+          "selected_sku": "267672",
+          "constraint_status": {
+            "users": "unknown",
+            "os": "unknown"
+          },
+          "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+          "price": null,
+          "selected_variant": {
+            "sku": "267672",
+            "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+            "params": [
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русский",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русский • Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт.",
+            "price": null,
+            "available": false,
+            "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/"
+          }
+        },
+        {
+          "product_key": "group:344604",
+          "name": "МойОфис Стандартный 3",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown), os (unknown).",
+          "selected_sku": "463500",
+          "constraint_status": {
+            "users": "unknown",
+            "os": "unknown"
+          },
+          "url": "https://store.softline.ru/ncloudtech/x4-std-ne-unl-a-463500/",
+          "price": 295,
+          "selected_variant": {
+            "sku": "463500",
+            "name": "МойОфис Стандартный 3 (лицензия на обновление для образовательных организаций), на 1 год",
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Обновление",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "НКО",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Академическая",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Срок действия: 12 мес. • Тип лицензии: обновление • Тип клиента: нко • Минимальная покупка: от 1 шт.",
+            "price": 295,
+            "available": false,
+            "url": "https://store.softline.ru/ncloudtech/x4-std-ne-unl-a-463500/"
+          }
+        },
+        {
+          "product_key": "group:414853",
+          "name": "МойОфис Стандартный. Сертифицированный",
+          "section": "По намерению",
+          "relevant": true,
+          "explanation": "Найдено по алиасу (жаргон) «офис». Соответствует области категории. Ограничения требуют проверки: users (unknown), os (unknown).",
+          "selected_sku": "502706",
+          "constraint_status": {
+            "users": "unknown",
+            "os": "unknown"
+          },
+          "url": "https://store.softline.ru/ncloudtech/x5-std-cf-spnl-a-502706/",
+          "price": 2800,
+          "selected_variant": {
+            "sku": "502706",
+            "name": "МойОфис Стандартный, сертифицированный ФСТЭК (сертификат техподдержки уровня Премиальный для 1 экземпляра ПО на 1 год),",
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Юрлицо",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "НКО",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Техподдержка",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Срок действия: 12 мес. • Тип лицензии: техподдержка • Тип клиента: юрлицо, нко • Минимальная покупка: от 1 шт.",
+            "price": 2800,
+            "available": false,
+            "url": "https://store.softline.ru/ncloudtech/x5-std-cf-spnl-a-502706/"
+          }
+        }
+      ],
+      "projection": "Top four cards and their selected SKU; sibling variants omitted."
+    }
+  },
+  {
+    "query": "Р7-Офис для юридических лиц",
+    "response": {
+      "understanding": {
+        "normalized": "р7 офис для юридических лиц",
+        "intent": "product",
+        "entities": [
+          {
+            "kind": "product",
+            "product_key": "group:222227",
+            "name": "«Р7-Офис» для юридических лиц",
+            "matched": "р7 офис для юридических лиц",
+            "mechanism": "exact"
+          }
+        ],
+        "constraints": {},
+        "mechanisms": [
+          "normalization",
+          "exact"
+        ],
+        "sources": []
+      },
+      "results": [
+        {
+          "product_key": "group:222227",
+          "name": "«Р7-Офис» для юридических лиц",
+          "section": "Точное совпадение",
+          "relevant": true,
+          "explanation": "Найдено по точному названию «р7 офис для юридических лиц».",
+          "selected_sku": "267672",
+          "constraint_status": {},
+          "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/",
+          "price": null,
+          "selected_variant": {
+            "sku": "267672",
+            "name": "АО «Р7» «Р7-Офис» для юридических лиц (именные корпоративные лицензии), Профессиональный (Десктопная версия), лицензия",
+            "params": [
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Полная версия",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русский",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русский • Срок действия: 12 мес. • Тип лицензии: полная версия • Минимальная покупка: от 1 до 99 шт.",
+            "price": null,
+            "available": false,
+            "url": "https://store.softline.ru/novcommtech/r7dt1y001-267672/"
+          }
+        },
+        {
+          "product_key": "group:300796",
+          "name": "Workspad",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "selected_sku": "540783",
+          "constraint_status": {},
+          "url": "https://store.softline.ru/astralinux/rp-wpdb-umc-xs-st12-540783/",
+          "price": 976,
+          "selected_variant": {
+            "sku": "540783",
+            "name": "Группа Астра WorksPad DX Base (сертификаты техподдержки), Сертификат техподдержки WorksPad DX Base на 1 пользователя,",
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "Юрлицо",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Техподдержка",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "К-во пользователей до",
+                "value": "1",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Язык интерфейса",
+                "value": "Русская версия",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок техподдержки",
+                "value": "12 мес.",
+                "unit": null
+              },
+              {
+                "name": "Тип техподдержки",
+                "value": "Стандартная",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Язык интерфейса: русская версия • Срок действия: 12 мес. • Платформа: Linux • Тип лицензии: техподдержка • Тип клиента: юрлицо • К-во пользователей: 1 • Минимальная покупка: от 1 шт.",
+            "price": 976,
+            "available": true,
+            "url": "https://store.softline.ru/astralinux/rp-wpdb-umc-xs-st12-540783/"
+          }
+        },
+        {
+          "product_key": "group:316177",
+          "name": "Яндекс 360 для бизнеса",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "selected_sku": "500756",
+          "constraint_status": {},
+          "url": "https://store.softline.ru/yandex/ya360-min-add-500756/",
+          "price": 319,
+          "selected_variant": {
+            "sku": "500756",
+            "name": "Яндекс 360 для бизнеса, Тариф Минимальный на 1 учетную запись (продление подписки, дозакуп сервисов до конца",
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Продление",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Подписка",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "1 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Срок действия: 1 мес. • Платформа: Windows • Тип лицензии: подписка, продление • Минимальная покупка: от 1 шт.",
+            "price": 319,
+            "available": true,
+            "url": "https://store.softline.ru/yandex/ya360-min-add-500756/"
+          }
+        },
+        {
+          "product_key": "group:422088",
+          "name": "Яндекс 360 для бизнеса. Тариф Минимальный",
+          "section": "Популярное в категории",
+          "relevant": false,
+          "explanation": "Резервная подборка каталога; совпадение не подтверждено; данных о продажах нет. Та же функциональная категория каталога.",
+          "selected_sku": "500702",
+          "constraint_status": {},
+          "url": "https://store.softline.ru/yandex/ya360-min-m-500702/",
+          "price": 319,
+          "selected_variant": {
+            "sku": "500702",
+            "name": "Яндекс 360 для бизнеса, Тариф Минимальный (предоставление доступа к сервисам на 1 учетную запись на 1 месяц),",
+            "params": [
+              {
+                "name": "Компоненты пакетов",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип организации",
+                "value": "Коммерческая",
+                "unit": null
+              },
+              {
+                "name": "Пользователь",
+                "value": "не определено",
+                "unit": null
+              },
+              {
+                "name": "Лицензионная программа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Модель лицензирования",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Номер записи в реестре отечественного ПО",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Сертификаты и стандарты",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Срок действия",
+                "value": "1 мес.",
+                "unit": null
+              },
+              {
+                "name": "Совместимая архитектура/платформа",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Способ доставки",
+                "value": "Электронный",
+                "unit": null
+              },
+              {
+                "name": "Тип лицензии",
+                "value": "Подписка",
+                "unit": null
+              },
+              {
+                "name": "Версия",
+                "value": "другое или отсутствует",
+                "unit": null
+              },
+              {
+                "name": "Тип продукта",
+                "value": "софт",
+                "unit": null
+              },
+              {
+                "name": "Тип поставки",
+                "value": "электронная",
+                "unit": null
+              }
+            ],
+            "description": "Срок действия: 1 мес. • Платформа: Windows • Тип лицензии: подписка • Минимальная покупка: от 1 шт.",
+            "price": 319,
+            "available": true,
+            "url": "https://store.softline.ru/yandex/ya360-min-m-500702/"
+          }
+        }
+      ],
+      "projection": "Top four cards and their selected SKU; sibling variants omitted."
+    }
+  }
+]

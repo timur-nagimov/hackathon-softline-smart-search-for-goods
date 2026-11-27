@@ -80,7 +80,18 @@ def observe(client):
     suggestions = response.json()
     assert any(row["product_key"] == "group:556" for row in suggestions["products"])
     assert all(row["product_key"] in products for row in suggestions["products"])
-    nonprefix = client.get("/suggest", params={"q": "inc"})
+    inner = client.get("/suggest", params={"q": "inc"})
+    assert inner.status_code == 200
+    matched = inner.json()
+    source = products["group:556"]
+    assert source.name == "Adobe InCopy"
+    assert [(row["product_key"], row["name"], row["mechanism"])
+            for row in matched["products"]] == [(source.product_key, source.name, "exact")]
+    assert [(row["query"], row["mechanism"]) for row in matched["queries"]] == [
+        (source.name, "exact")
+    ]
+    assert matched["products"][0]["url"] in {v.url for v in source.variants}
+    nonprefix = client.get("/suggest", params={"q": "qzxvnonexistent"})
     assert nonprefix.status_code == 200
     assert nonprefix.json() == {"queries": [], "categories": [], "products": []}
     return payload, suggestions

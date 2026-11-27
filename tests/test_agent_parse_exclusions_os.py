@@ -55,11 +55,17 @@ def test_vendor_exclusion_in_any_script_or_case(products, query, vendor):
     assert vendor.split()[0].casefold() not in " ".join(record.search_queries).casefold()
 
 
-def test_exclusion_keeps_os_and_devices(products):
-    record, _ = parse_task("антивирус без Dr.Web на 7 устройств для Linux", products)
-    assert any("Доктор Веб" in v for v in record.vendors_exclude)
+@pytest.mark.parametrize(("query", "excluded", "devices"), [
+    ("антивирус без Dr.Web на 7 устройств для Linux", ("Доктор Веб",), 7),
+    ("антивирус без Dr.Web и Kaspersky для Linux", ("Доктор Веб", "Касперск"), None),
+])
+def test_exclusion_keeps_os_and_devices(products, query, excluded, devices):
+    record, meta = parse_task(query, products, provider=None)
+    assert meta["llm"] is None
+    for vendor in excluded:
+        assert any(vendor in name for name in record.vendors_exclude)
     assert record.constraints.os == "Linux"
-    assert record.constraints.devices == 7
+    assert record.constraints.devices == devices
 
 
 @pytest.mark.parametrize(
@@ -201,7 +207,14 @@ def test_explicit_antivirus_platform_survives_a_migration_source(products):
     assert record.constraints.os == "Linux"
 
 
-def test_platform_after_preposition_keeps_os(products):
+@pytest.mark.parametrize(("query", "systems"), [
+    ("антивирус для astra linux", {"Astra Linux"}),
+    ("антивирус под астру", {"Astra Linux"}),
+    ("антивирус для Windows и Linux", {"Windows", "Linux"}),
+    ("нужен антивирус с установкой на Windows", {"Windows"}),
+    ("антивирус для Windows, но не для Linux", {"Windows"}),
+])
+def test_platform_after_preposition_keeps_os(products, query, systems):
     answer = {
         "intent": "category", "kind": "software", "category": "антивирус",
         "vendors_include": [], "vendors_exclude": [], "family": None, "edition": None,
@@ -211,7 +224,7 @@ def test_platform_after_preposition_keeps_os(products):
             "license_type": None, "budget_rub": None,
         },
     }
-    for query in ("антивирус для astra linux", "антивирус под астру"):
-        record, meta = parse_task(query, products, provider=Replay(answer))
-        assert meta["error"] is None, meta["error"]
-        assert record.constraints.os and "astra" in record.constraints.os.casefold()
+    record, meta = parse_task(query, products, provider=Replay(answer))
+    assert meta["error"] is None and record.source == "llm", meta["error"]
+    assert record.constraints.os is not None
+    assert {value.strip() for value in record.constraints.os.split(",")} == systems

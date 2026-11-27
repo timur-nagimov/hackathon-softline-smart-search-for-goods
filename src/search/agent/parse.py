@@ -547,13 +547,16 @@ def _brand_vendors(residual: str, catalogue: _Catalogue) -> list[str]:
     return sorted(spellings[matches[0][0]])
 
 
-# A refusal word and the brand after it, up to a preposition or punctuation.
-_REFUSAL = re.compile(
-    r"(?<![\w])(?:кроме|за\s+исключением|исключая|без|не|except|excluding|without|not)\s+"
+# Read at most three brand words. Preserve the next request, quantity or platform clause.
+_BRAND_PHRASE = (
     r"(?P<brand>(?:(?![\s,;.]*(?:кроме|без|не|исключая|за\s+исключением|except|excluding|"
-    r"without|not|на|для|под|до|с|по|и|или|от|за|for|on|and|or)\b)[^\s,;()]+\s*){1,3})",
+    r"without|not|на|для|под|до|с|по|и|или|от|за|но|for|on|and|or|but)\b)[^\s,;()]+\s*){1,3})"
+)
+_REFUSAL = re.compile(
+    r"\b(?:кроме|за\s+исключением|исключая|без|не|except|excluding|without|not)\s+" + _BRAND_PHRASE,
     re.IGNORECASE,
 )
+_JOINED_BRAND = re.compile(r"\s*(?P<join>и|and)\s+" + _BRAND_PHRASE, re.IGNORECASE)
 _CASE_ENDINGS = (
     ("ого", "ий"), ("ого", "ый"), ("его", "ий"), ("ому", "ий"), ("ому", "ый"), ("ым", "ий"),
     ("ым", "ый"), ("им", "ий"), ("ом", ""), ("ов", ""), ("а", ""), ("у", ""), ("е", ""),
@@ -572,6 +575,28 @@ def _brand_forms(phrase: str) -> list[str]:
     return forms
 
 
+def _vendor_names(phrase: str, catalogue: _Catalogue) -> list[str]:
+    for form in _brand_forms(phrase):
+        if names := _brand_vendors(form, catalogue):
+            return names
+    return []
+
+
+def _expand_joined_refusals(text: str, catalogue: _Catalogue) -> str:
+    """Give each coordinated catalogue vendor its own exclusion marker before core parsing."""
+    joins = []
+    for refusal in _REFUSAL.finditer(text):
+        joined = _JOINED_BRAND.match(text, refusal.end())
+        if not joined or not _vendor_names(refusal["brand"].strip(), catalogue):
+            continue
+        while joined and _vendor_names(joined["brand"].strip(), catalogue):
+            joins.append(joined.span("join"))
+            joined = _JOINED_BRAND.match(text, joined.end())
+    for start, end in reversed(joins):
+        text = text[:start] + "без" + text[end:]
+    return text
+
+
 def _refused_vendors(text: str, catalogue: _Catalogue) -> tuple[list[str], list[tuple[int, int]]]:
     """Catalogue vendors after 'кроме/без/не/исключая X' in any script or case, with spans."""
     vendors: list[str] = []
@@ -582,24 +607,19 @@ def _refused_vendors(text: str, catalogue: _Catalogue) -> tuple[list[str], list[
             base = match.start("brand")
             end = base + words[count - 1].end()
             phrase = text[base + words[0].start() : end]
-            found = next(
-                (
-                    names
-                    for form in _brand_forms(phrase)
-                    if (names := _brand_vendors(form, catalogue))
-                ),
-                [],
-            )
-            if found:
+            if found := _vendor_names(phrase, catalogue):
                 vendors += found
                 spans.append((match.start(), end))
                 break
     return list(dict.fromkeys(vendors)), spans
 
 
-_MIGRATION = re.compile(r"\b(?:с|from)\s+\S+(?:\s+\S+)?\s+(?:на|to)\b", re.IGNORECASE)
+_MIGRATION = re.compile(
+    rf"\b(?:с|from)\s+(?:(?:ос|os)\s+)?{_PLATFORM}\s+(?:на|to)\b", re.IGNORECASE
+)
 _PLATFORM_REQUIREMENT = re.compile(
-    rf"\b(?:для|под|на|for|on|under)\s+(?:(?:ос|os)\s+)?(?P<os>{_PLATFORM})\b", re.IGNORECASE
+    rf"\b(?:для|под|на|for|on|under)\s+(?:(?:ос|os)\s+)?"
+    rf"(?P<os>{_PLATFORM}(?:\s+(?:и|and)\s+{_PLATFORM})*)\b", re.IGNORECASE
 )
 
 
@@ -947,13 +967,23 @@ def parse_task(
     if not (isinstance(timeout_s, int | float) and isfinite(timeout_s) and timeout_s > 0):
         raise ValueError(f"timeout_s must be a positive number of seconds: {timeout_s!r}")
     started = time.perf_counter()
+    checked: list[_Catalogue] = []
+
+    def catalogue() -> _Catalogue:
+        # Checked against the products at most once per call, and only when needed.
+        if not checked:
+            checked.append(_catalogue(products))
+        return checked[0]
+
     budget, text = _budget(query)
     text = _EXCEPT.sub("без ", text)
+    if re.search(r"\b(?:и|and)\b", text, re.IGNORECASE) and _REFUSAL.search(text):
+        text = _expand_joined_refusals(text, catalogue())
     understanding = understand(text, products, knowledge_dir)
     positive = positive_query(text, understanding.constraints.get("excluded_entities", []))
     refused: list[str] = []
     if _REFUSAL.search(positive):
-        refused, spans = _refused_vendors(positive, _catalogue(products))
+        refused, spans = _refused_vendors(positive, catalogue())
         for start, end in reversed(spans):
             positive = positive[:start] + " " + positive[end:]
     meta: dict[str, Any] = {
@@ -963,14 +993,6 @@ def parse_task(
         "latency_ms": 0.0,
         "notes": [],
     }
-    checked: list[_Catalogue] = []
-
-    def catalogue() -> _Catalogue:
-        # Checked against the products at most once per call, and only when needed.
-        if not checked:
-            checked.append(_catalogue(products))
-        return checked[0]
-
     def finish(record: TaskRecord) -> tuple[TaskRecord, dict[str, Any]]:
         meta["latency_ms"] = (time.perf_counter() - started) * 1000
         return record, meta

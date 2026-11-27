@@ -20,6 +20,11 @@ fast path and none failed.
 | `r2` (withdrawn) | 24/25 = 0.96 | 149/150 = 0.99 | 2873 ms | 61.71 ₽ |
 | `r3` (committed) | 24/25 = 0.96 | 149/150 = 0.99 | 2457 ms | 61.17 ₽ |
 
+Replaying the same 25 `r3` dev responses with the parser from `1c192c2` gave
+146 correct fields out of 150. With T-1658 it gives 149/150. Both runs classified
+24/25 intents correctly. The three corrected fields were operating systems in
+`b2b-012`, `b2b-034` and `b2b-043`. Both runs used the stored model answers offline.
+
 - **Dev intent**: the parsed intent equals the row's label. Comparison rows count as
   `comparison`, both catalogue-category intents as `category`.
 - **Dev fields**: six fields per row, compared with the row's machine-readable rules:

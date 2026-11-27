@@ -1,7 +1,7 @@
 # Requirement evidence ledger
 
 Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
-origin/main before validation. Audited revision at publication: **95b4f162ea1c**.
+origin/main before validation. Final checked main revision: **5788f9ca3725**.
 Normative scope: [SPEC §§0–7](../SPEC.md); appended source research is reference material.
 The complete fixture/full walks and metrics were taken before the final main merge;
 E15 rechecks the merged Office/suggestion changes through the actual demo. E10 is
@@ -30,7 +30,7 @@ All current artifacts below are under [this audit](qa/2026-11-27-1326/README.md)
 | E7 | [Real report CLIs](qa/2026-11-27-1326/reports.sh), [five-section analytics](qa/2026-11-27-1326/analytics-full.html), [explicitly mock-event analytics](qa/2026-11-27-1326/analytics-full-events.html), missing/bad input diagnostics, [business report](qa/2026-11-27-1326/business/business_agents.html), [report screen records](qa/2026-11-27-1326/report-observations.json). |
 | E8 | [Fresh fixture library probes](qa/2026-11-27-1326/fixture-agent-modules.json): none/replay/fake, schema/error/timeout fallback, tools, clarify, bundles, separate synthetic profiles and telemetry. Historical full-library edge/verifier evidence remains explicitly historical in [T-1522](qa/2026-11-27-1025/agent-verify.json). Served /agent still 404. |
 | E9 | [Merged committed-capture adapter probe](qa/2026-11-27-1326/baseline-adapter.json) versus the actual site toggle in E2/E3. The adapter works offline but is not registered in the current API. Historical T-1587 archive restoration/replay remains [here](qa/2026-11-27-1215/site-restore.log); no restoration or acquisition is claimed for this audit. |
-| E10 | [Initial canonical unfiltered check](qa/2026-11-27-1326/check.log): Ruff and 8394 passed in 751.38s. Final main-merged verification is recorded in [check-final.log](qa/2026-11-27-1326/check-final.log). |
+| E10 | [Initial canonical unfiltered check](qa/2026-11-27-1326/check.log): Ruff and 8394 passed in 751.38s. [Final main-merged check](qa/2026-11-27-1326/check-final.log): Ruff clean, 8478 passed, 3 upstream deprecation warnings in 617.30s, exit 0. |
 | E11 | [Merged history since prior audit](qa/2026-11-27-1326/merged-history.txt), [final main additions](qa/2026-11-27-1326/merged-after-audit.txt), [open tasks including working](qa/2026-11-27-1326/task-board.txt), [final board](qa/2026-11-27-1326/task-board-final.txt). |
 | E12 | Read SPEC, AGENTS, architecture and contracts; inspected actual API registration, app.js, profile integration, business router, adapter and pitch. Library existence does not establish a served user flow. |
 | E13 | E2/E3 contain category-selection request/response, accepted long-token desktop/mobile captures and cleanup evidence. Existing owners T-1620/T-1621 cover those defects. Historical auxiliary inspector evidence is separately labelled below. |

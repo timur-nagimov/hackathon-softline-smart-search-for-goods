@@ -70,3 +70,9 @@ Completed evidence: 317 screenshots (125 fixture, 125 full, 47 post-merge, 20 re
 processes were reaped and their ports refused connections. `verify_artifacts.py`
 checks every final screenshot hash, the 114-row ledger and the independently pinned
 feed hash. The first interrupted walk's old hashes are explicitly excluded.
+
+Final unfiltered `bash scripts/check.sh` on main `5788f9c` merged into this branch:
+Ruff clean, **8478 passed**, 3 upstream deprecation warnings, **617.30 seconds**,
+exit 0. Initial pre-merge unfiltered run: 8394 passed in 751.38 seconds. No tests
+were skipped, weakened or added by this audit. Only `docs/STATUS.md` and this QA
+folder differ from the merged main revision.

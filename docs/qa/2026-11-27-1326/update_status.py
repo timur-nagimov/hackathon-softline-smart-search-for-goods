@@ -284,11 +284,11 @@ def main():
     table = table.replace("no switcher or API (T-1217/T-1458)", "API present; no switcher (T-1598)")
     counts = Counter(re.findall(r"\| (working|broken|missing) \|", table))
     assert sum(counts.values()) == 114
-    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    head = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=ROOT, text=True).strip()
     preamble = f"""# Requirement evidence ledger
 
 Demo check **T-1622**, 2026-11-27. Started from clean main **49c03e6** and merged
-origin/main before validation. Audited revision at publication: **{head[:12]}**.
+origin/main before validation. Final checked main revision: **{head[:12]}**.
 Normative scope: [SPEC §§0–7](../SPEC.md); appended source research is reference material.
 The complete fixture/full walks and metrics were taken before the final main merge;
 E15 rechecks the merged Office/suggestion changes through the actual demo. E10 is
@@ -348,8 +348,8 @@ current API. Historical T-1587 archive restoration/replay remains \
 [here](qa/2026-11-27-1215/site-restore.log); no restoration or acquisition is claimed for this \
 audit. |
 | E10 | [Initial canonical unfiltered check](qa/2026-11-27-1326/check.log): Ruff and \
-8394 passed in 751.38s. Final main-merged verification is recorded in \
-[check-final.log](qa/2026-11-27-1326/check-final.log). |
+8394 passed in 751.38s. [Final main-merged check](qa/2026-11-27-1326/check-final.log): \
+Ruff clean, 8478 passed, 3 upstream deprecation warnings in 617.30s, exit 0. |
 | E11 | [Merged history since prior audit](qa/2026-11-27-1326/merged-history.txt), \
 [final main additions](qa/2026-11-27-1326/merged-after-audit.txt), [open tasks \
 including working](qa/2026-11-27-1326/task-board.txt), \

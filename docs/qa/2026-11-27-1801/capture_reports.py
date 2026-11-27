@@ -49,7 +49,7 @@ def main():
         browser = playwright.chromium.launch(
             headless=True,
             executable_path=str(SHELL),
-            args=["--no-sandbox", "--single-process", "--no-zygote"],
+            args=["--no-sandbox"],
         )
         page = browser.new_page(viewport={"width": 1280, "height": 900})
         errors = []

@@ -9,6 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 expected = [
+    "office2019-browser-diagnostic.json",
     "fixture-observations.json",
     "fixture-agent-observations.json",
     "replay-agent-observations.json",

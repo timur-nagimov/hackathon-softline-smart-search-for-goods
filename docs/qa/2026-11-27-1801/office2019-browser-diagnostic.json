@@ -1,0 +1,15 @@
+{
+  "status": "«Microsoft Office 2019» · 10 продуктов",
+  "errors": [],
+  "first": "Microsoft Office Standard 2019",
+  "screenshots": [
+    {
+      "file": "office2019-diagnostic.jpg",
+      "sha256": "862414758cbffdc708a7468f82655a3440153ce8d7bfb7ba0c3e16da732e932d",
+      "horizontal_overflow": false
+    }
+  ],
+  "page_errors": [],
+  "checked_head": "5bdc599d259f41b15d35c26a9e1d741c63155ed5",
+  "server_scope": "Borrowed own first-attempt demo; its final port-closed verification is interrupted-single-process/cleanup.json"
+}

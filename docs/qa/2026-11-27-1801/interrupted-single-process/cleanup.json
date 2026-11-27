@@ -1,0 +1,5 @@
+{
+  "port": 63472,
+  "listener_connect_errno": 61,
+  "reason": "Single-process Chromium driver exited; capture interrupted after 49 screens; manually terminated only own capture and demo process group. Fresh normal-browser diagnostic rendered Office 2019 successfully."
+}

@@ -116,7 +116,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian description conflict»."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained memory response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
   },
   {
@@ -233,7 +233,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian negative not other». Ограничения требуют проверки: duration_months (unknown)."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained memory response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -350,7 +350,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian unknown». Ограничения требуют проверки: duration_months (unknown)."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained memory response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -473,7 +473,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian compound source». Ограничения требуют проверки: duration_months (unknown)."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained memory response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -593,7 +593,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian compound no fragment». Ограничения требуют проверки: duration_months (unknown)."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained memory response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -713,7 +713,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian description conflict»."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained fts response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
   },
   {
@@ -830,7 +830,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian negative not other». Ограничения требуют проверки: duration_months (unknown)."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained fts response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -947,7 +947,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian unknown». Ограничения требуют проверки: duration_months (unknown)."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained fts response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -1070,7 +1070,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian compound source». Ограничения требуют проверки: duration_months (unknown)."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained fts response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -1190,7 +1190,7 @@
       "explanation": "Найдено по точному названию «synthetic meridian compound no fragment». Ограничения требуют проверки: duration_months (unknown)."
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Full retained fts response",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -1417,15 +1417,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:description-conflict",
-      "constraint_status": {
-        "duration_months": "match"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian description conflict»."
+      "duration_months": "match"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
   },
   {
@@ -1534,15 +1529,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:negative-not-other",
-      "constraint_status": {
-        "duration_months": "unknown"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian negative not other». Ограничения требуют проверки: duration_months (unknown)."
+      "section": "Точное совпадение"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -1651,15 +1641,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:unknown",
-      "constraint_status": {
-        "duration_months": "unknown"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian unknown». Ограничения требуют проверки: duration_months (unknown)."
+      "section": "Точное совпадение"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -1774,15 +1759,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:compound-source",
-      "constraint_status": {
-        "duration_months": "unknown"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian compound source». Ограничения требуют проверки: duration_months (unknown)."
+      "section": "Точное совпадение"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -1894,15 +1874,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:compound-no-fragment",
-      "constraint_status": {
-        "duration_months": "unknown"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian compound no fragment». Ограничения требуют проверки: duration_months (unknown)."
+      "section": "Точное совпадение"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -2014,15 +1989,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:description-conflict",
-      "constraint_status": {
-        "duration_months": "match"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian description conflict»."
+      "duration_months": "match"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:89: in check_outcome\n    assert card[\"constraint_status\"][\"duration_months\"] in case[\"allowed_search_status\"]\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
   },
   {
@@ -2131,15 +2101,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:negative-not-other",
-      "constraint_status": {
-        "duration_months": "unknown"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian negative not other». Ограничения требуют проверки: duration_months (unknown)."
+      "section": "Точное совпадение"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -2248,15 +2213,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:unknown",
-      "constraint_status": {
-        "duration_months": "unknown"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian unknown». Ограничения требуют проверки: duration_months (unknown)."
+      "section": "Точное совпадение"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -2371,15 +2331,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:compound-source",
-      "constraint_status": {
-        "duration_months": "unknown"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian compound source». Ограничения требуют проверки: duration_months (unknown)."
+      "section": "Точное совпадение"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -2491,15 +2446,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "selected_sku": "synthetic:compound-no-fragment",
-      "constraint_status": {
-        "duration_months": "unknown"
-      },
-      "section": "Точное совпадение",
-      "explanation": "Найдено по точному названию «synthetic meridian compound no fragment». Ограничения требуют проверки: duration_months (unknown)."
+      "section": "Точное совпадение"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:99: in test_a1_a2_source_duration_claims\n    check_outcome(case, entry(case))\ntests/test_source_duration_negative_evidence.py:91: in check_outcome\n    assert card[\"section\"] != \"Точное совпадение\"\nE   AssertionError: assert 'Точное совпадение' != 'Точное совпадение'"
   },
   {
@@ -2611,11 +2561,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "duration_months": "match",
-      "evidence": "pytest assertion observed match; direct assertion fails before cached assertion; full HTTP payload unavailable"
+      "duration_months": "match"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:104: in test_a1_a2_selection_claims_independently\n    check_selection(case, selection_entry(case))\ntests/test_source_duration_negative_evidence.py:69: in check_selection\n    assert selected_evidence[\"constraint_status\"][\"duration_months\"] in (\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
   },
   {
@@ -2727,11 +2676,10 @@
       "nonmatch_section_must_differ_from": "Точное совпадение"
     },
     "actual": {
-      "duration_months": "match",
-      "evidence": "pytest assertion observed match; direct assertion fails before cached assertion; full HTTP payload unavailable"
+      "duration_months": "match"
     },
     "full_http_payload_retained": false,
-    "search_details_provenance": "memory retained response plus mode-specific pytest assertion; no reconstructed HTTP response",
+    "search_details_provenance": "Exact mode-specific pytest assertion only; full HTTP response unavailable; independent selection stops at direct assertion before cached assertion",
     "assertion": "tests/test_source_duration_negative_evidence.py:104: in test_a1_a2_selection_claims_independently\n    check_selection(case, selection_entry(case))\ntests/test_source_duration_negative_evidence.py:69: in check_selection\n    assert selected_evidence[\"constraint_status\"][\"duration_months\"] in (\nE   AssertionError: assert 'match' in ['unknown', 'conflict']"
   }
 ]

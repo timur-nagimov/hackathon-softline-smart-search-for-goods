@@ -63,6 +63,17 @@ The lead was asked for the applicable retry-or-block decision in message #6178,
 given the two historical refusals and the explicitly authorized T-1530 resume.
 No check infrastructure or assertion changes were made in response.
 
+Lead message #6179 confirms this is a fresh cycle after T-1530 and authorizes
+one retry after merging current main and rechecking A1/A2. Main `d1918db` was
+merged as `f07be33`, including the newer selected-SKU platform-evidence changes.
+The same eleven complete focused files above pass again: **990 passed, one
+existing warning, 96.44 seconds, exit 0**. The log is
+`data/krome-exclusion-check/post-s1506-focused.log`. Repository Ruff and
+`git diff --check` pass. Task parser, rank, knowledge and runtime test assertions
+are unchanged from the completed local full run. No second local full run was
+started, following the timeout policy. If this authorized retry also times out,
+the task must block on check performance for the lead to handle.
+
 ## Initial integration history
 
 The resumed integration merged `origin/main` at `c8bad43` without conflicts

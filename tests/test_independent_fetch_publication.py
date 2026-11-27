@@ -43,6 +43,21 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+@pytest.fixture(scope="module")
+def transport_dir(tmp_path_factory):
+    """Write the curl stub once: its behaviour comes from each case's environment.
+
+    macOS assesses every new script file on its first exec, which takes seconds
+    on a loaded runner; re-executing the same file does not repeat that.
+    """
+    directory = tmp_path_factory.mktemp("fake transport bin")
+    transport = directory / "curl"
+    transport.write_text(f"#!/bin/sh\nexec {shlex.quote(sys.executable)} - \"$@\" <<'PY'\n"
+                         + TRANSPORT + "\nPY\n")
+    transport.chmod(0o755)
+    return directory
+
+
 @pytest.mark.parametrize(
     ("case", "exit_code", "diagnostic"),
     [
@@ -55,7 +70,9 @@ def sha256(path):
         ("valid-success", 0, None),
     ],
 )
-def test_a1_a2_public_fetch_preserves_inputs(tmp_path, case, exit_code, diagnostic):
+def test_a1_a2_public_fetch_preserves_inputs(
+    transport_dir, tmp_path, case, exit_code, diagnostic
+):
     original = FIXTURE.read_bytes()
     provenance_bytes = PROVENANCE.read_bytes()
     provenance = json.loads(provenance_bytes)
@@ -88,12 +105,6 @@ def test_a1_a2_public_fetch_preserves_inputs(tmp_path, case, exit_code, diagnost
     external_cwd.mkdir()
     caller_input = external_cwd / "feed.xml"
     caller_input.write_bytes(b"unrelated caller feed")
-    transport_dir = tmp_path / "fake transport bin"
-    transport_dir.mkdir()
-    transport = transport_dir / "curl"
-    transport.write_text(f"#!/bin/sh\nexec {shlex.quote(sys.executable)} - \"$@\" <<'PY'\n"
-                         + TRANSPORT + "\nPY\n")
-    transport.chmod(0o755)
     call_log = tmp_path / "curl arguments.json"
     env = {
         **os.environ,

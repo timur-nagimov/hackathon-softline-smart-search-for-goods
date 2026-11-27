@@ -134,6 +134,30 @@ def test_a1_explicit_family_and_repeated_identity_cannot_make_extra_cards():
     assert [r.reason_code for r in rejected] == ["duplicate_family"] * 2
 
 
+def test_a1_component_names_and_manufacturers_at_start_keep_model_identity():
+    items = [
+        candidate("s1", "SSD Samsung 990 PRO 1 TB", "Samsung"),
+        candidate("s2", "SSD Samsung 990 PRO 2 TB", "Samsung"),
+        candidate("s3", "SSD Samsung 980 PRO 1 TB", "Samsung"),
+        candidate("i1", "Intel NUC 12 Pro 16 GB", "Intel"),
+        candidate("i2", "Intel NUC 13 Pro 32 GB", "Intel"),
+    ]
+    cards, rejected = verify(TaskRecord("оборудование", "category"), items, max_cards=5)
+    assert [c.product_key for c in cards] == ["s1", "s3", "i1", "i2"]
+    assert [(r.product_key, r.reason_code) for r in rejected] == [("s2", "duplicate_family")]
+
+
+def test_a1_known_sku_suffixes_are_removed_without_erasing_model_numbers():
+    items = [
+        candidate("1", "DEPO Storm 3470E2A-467607", "DEPO", sku="467607"),
+        candidate("2", "DEPO Storm 3470E2A (467608)", "DEPO", selected_sku="467608"),
+        candidate("3", "DEPO Storm 3480E2A", "DEPO"),
+    ]
+    cards, rejected = verify(TaskRecord("сервер", "category"), items)
+    assert [c.product_key for c in cards] == ["1", "3"]
+    assert [(r.product_key, r.reason_code) for r in rejected] == [("2", "duplicate_family")]
+
+
 @pytest.mark.parametrize(
     "suffix",
     [
@@ -171,6 +195,16 @@ def test_a2_category_addon_is_checked_but_requested_renewal_is_allowed():
     assert "Не проверены" not in " ".join(cards[0].reasons)
     addon_record = TaskRecord("AnyDesk дополнительный пользователь", "product")
     assert len(verify(addon_record, [item])[0]) == 1
+
+
+@pytest.mark.parametrize(
+    "query", ["AnyDesk без дополнительных лицензий", "AnyDesk не техническая поддержка"]
+)
+def test_a2_negated_addon_request_still_requires_base_licence(query):
+    cards, rejected = verify(
+        TaskRecord(query, "product"), [candidate("1", "AnyDesk дополнительный пользователь")]
+    )
+    assert not cards and rejected[0].reason_code == "addon_not_base"
 
 
 @pytest.mark.parametrize(

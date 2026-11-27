@@ -65,14 +65,21 @@ def _family(item: dict, vendor: str) -> str:
     if item.get("family_key"):
         return vendor + ":" + normalize(str(item["family_key"]))
     title = _title(item).casefold().replace("ё", "е")
-    config = re.search(
+    sku = item.get("sku", item.get("selected_sku"))
+    if sku is not None:
+        title = re.sub(r"(?:\s+|[-/#(])" + re.escape(str(sku).casefold()) + r"\)?$", "", title)
+    configs = re.finditer(
         r"\b(?:cpu|ram|озу|процессор|intel|xeon|amd\s+epyc|epyc|ssd|hdd|nvme)\b"
         r"|\b\d+(?:[.,]\d+)?\s*(?:gb|tb|гб|тб)\b"
         r"|\b(?:sku|артикул|конфигурация)\s*[:#-]?",
         title,
     )
-    if config:
-        title = title[: config.start()]
+    for config in configs:
+        # A component or manufacturer at the start can be the actual identity
+        # (SSD Samsung 990 PRO, Intel NUC), rather than a configuration suffix.
+        if len(normalize(title[: config.start()]).split()) >= 2:
+            title = title[: config.start()]
+            break
     return vendor + ":" + normalize(title)
 
 
@@ -116,8 +123,10 @@ def _addon(record: TaskRecord, item: dict) -> bool:
     text = normalize(_title(item) + " " + _category(item))
     request = normalize(record.query + " " + (record.category or ""))
     addon = r"дополнительн\w*|расширени\w*|add on|addon|extension|техническ\w* поддержк\w*|support"
-    if re.search(addon, request):
-        return False
+    for mention in re.finditer(addon, request):
+        before = request[: mention.start()].split()
+        if not any(word in {"без", "не", "кроме", "исключая"} for word in before[-3:]):
+            return False
     if re.search(addon, text):
         return True
     return record.constraints.license_type != "renewal" and bool(

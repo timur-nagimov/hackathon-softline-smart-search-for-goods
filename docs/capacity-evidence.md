@@ -55,5 +55,47 @@ No ranking, API, context, parser, models or original catalogue files change here
 Focused validation: `uv run --offline --no-sync pytest -q
 tests/test_capacity_evidence.py` passes 322 cases. The corresponding focused
 ruff check passes. These are synthetic evidence controls, not catalogue,
-retrieval-metric or latency measurements. Canonical check results are recorded
-in the task submission after serial admission.
+retrieval-metric or latency measurements.
+
+## Canonical author check
+
+After recovering implementation commits
+`58f70fe9064efd689425426c883e071b6fe60256` and
+`367dcfea960a55d16a967d71778da6a9c8bfe58e`, the normal merge of main
+`b48db3049e34558dcd76aeeca7901a9d6ebcee9e` produced frozen check HEAD
+`a6567573199e7b82a5d4687b468f24618ab1e9f0`. On actual R1001
+(`nagimov-timur-x`), existing Python 3.15.0 / uv 0.13.8 ran one unfiltered
+`bash scripts/check.sh`: Ruff passed, **5,591 tests passed**, one dependency
+deprecation warning, pytest 577.29 s, guard exit 0 / elapsed 590.752657 s.
+The run lasted 2026-11-27 03:17:18.824501–03:27:09.649214 UTC.
+
+The exact 4,843-byte R1001 guard SHA-256 was
+`73ae787e3d5e50d69c0bd89bd8c3e16f367cd6befb41d70664ed6129928bd8b1`.
+Fresh all-host numeric process preflight found no heavy job and runner RSS
+1,236,516,864 B; the guard's launch preflight found 1,316,192,256 B.
+Sampled peaks were job 5,694,210,048 B and PID-deduplicated runner union
+6,937,214,976 B, below the unchanged 7e9 / 10e9 B thresholds. Configured
+polling was 0.5 s across 1,096 snapshots; actual gaps were minimum 0.526670 s,
+median 0.536526 s, p95 0.542978 s, p99 0.579256 s, maximum 2.070411 s,
+with one gap above 1 s. These are sampled observations, not continuous bounds.
+All 1,637 tracked-file hashes and HEAD stayed equal. Independent numeric
+process inspection confirmed all 185 observed job PIDs, their descendants,
+job PGID 86134 and guard PID/PGID 86130 absent after exit.
+
+Ignored evidence is retained in `data/capacity-evidence-check/`. SHA-256:
+
+| Evidence | SHA-256 |
+| --- | --- |
+| `canonical/check.log` | `7c8e27024a5b84a606605b6a1d37492c71f44e813b87e2b4ff6d661a412ea1b5` |
+| `canonical/memory.jsonl` | `cc0a69986121c252e4463c0af4feca837196f088c256fb7a028b00336e600b94` |
+| `canonical/frozen-before.json` and `frozen-after.json` | `044fc300f06f94b1a0b59e9a6a06c83bb8c89d5d12ec593408b2deae0b8dee67` |
+| `canonical/result.json` | `9a272b8e866e4991cd9611b95fc5753cd3870f900d3350c891ebbff4b99eb445` |
+| `canonical/independent-cleanup.json` | `6af3a6f735fb43e7ecbb4908ea66c307389b661b9d29c0a569c49d89c01f57df` |
+
+A1 covers excluded RU/EN title counts and unsupported description ranges,
+alongside ordinary positive/range/unit controls. A2 covers repeated evidence,
+unknown forms, numeric boundaries, source ordering and nonmutation. Their
+322 synthetic helper cases passed in the canonical suite. This author check
+does not establish catalogue/API integration or retrieval metrics. Publication
+still requires the separately assigned review and native-validation placement;
+T-1417 remains the runtime integration owner.

@@ -198,6 +198,7 @@ def test_measurement_reports_trace_latencies_and_gc_pauses(products):
     measured = [round(call.latency_ms, 3) for call in tools.calls[1:]]
     assert len(tools.calls) == 5 and report["latencies_ms"] == measured
     assert report["settled"] and report["frozen_objects"] > len(products)
+    assert report["settle_ms"]["wall"] > 0 and report["settle_ms"]["cpu"] >= 0
     assert report["gc_enabled"] and report["gc_threshold"] == threshold
     assert report["latency_ms"]["max"] == max(measured)
     assert report["latency_ms"]["p95"] == max(measured)  # Nearest rank of four calls.

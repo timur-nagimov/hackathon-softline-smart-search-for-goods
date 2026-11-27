@@ -23,7 +23,9 @@ An agent `search_catalog` call whose allocations triggered one stalled for
 
 `src/search/api.py` lifespan: after the snapshot is loaded and the suggestion
 vocabulary is warmed (`suggest("а", …)`), it calls `settle_long_lived()` once and then
-serves. At shutdown it calls `release_long_lived()` and `search.suggest.clear_cache()`.
+serves. On the full feed that single startup collection cost 1,028 ms of CPU and 1,647 ms
+wall at a load average of 25 (`settle_ms` in the measurement report). At shutdown it calls
+`release_long_lived()` and `search.suggest.clear_cache()`.
 The suggestion cache holds a reference to its snapshot, and this snapshot is being
 discarded; any other live snapshot rebuilds its vocabulary lazily.
 

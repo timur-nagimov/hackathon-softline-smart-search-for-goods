@@ -100,7 +100,12 @@ def measure_search_catalog(tools, query, filters, *, calls=30, warm=3, settle=Tr
     """
     for _ in range(warm):
         tools.search_catalog(query, filters)
+    clock, cpu_clock = perf_counter(), thread_time()
     frozen = settle_long_lived() if settle else 0
+    settling = {
+        "wall": round((perf_counter() - clock) * 1000, 3),
+        "cpu": round((thread_time() - cpu_clock) * 1000, 3),
+    }
     latencies, cpu, per_call = [], [], []
     try:
         with gc_pauses() as pauses:
@@ -128,6 +133,7 @@ def measure_search_catalog(tools, query, filters, *, calls=30, warm=3, settle=Tr
         "filters": filters,
         "settled": settle,
         "frozen_objects": frozen,
+        "settle_ms": settling,
         "gc_enabled": gc.isenabled(),
         "gc_threshold": list(gc.get_threshold()),
         "warm_calls": warm,

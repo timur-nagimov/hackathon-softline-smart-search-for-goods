@@ -103,7 +103,19 @@ def _match(query, vocabulary):
 
 def _alias_identity(query, constraints=None):
     """Keep the observed spelling, removing purchase and platform syntax."""
-    text = _identity(_without_platform(normalize(query)))
+    text = normalize(query)
+    platforms = (constraints or {}).get("os", [])
+    if not isinstance(platforms, list):
+        platforms = [platforms]
+    for platform in platforms:
+        if isinstance(platform, str) and normalize(platform):
+            # Remove the requirement clause, preserving OS words in identities
+            # such as Windows Server even when Windows is also a parsed constraint.
+            text = re.sub(
+                rf"\b(?:for|on|under|для|под|на)\s+{re.escape(normalize(platform))}(?!\w)",
+                " ", text,
+            )
+    text = _identity(_without_platform(text))
     text = re.sub(_EDITION, " ", text)
     # Agent-parsed editions need not include the explicit 'edition' marker.
     for key in ("edition", "os_edition"):

@@ -2,6 +2,7 @@
 
 import csv
 import shutil
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -93,7 +94,18 @@ def test_a2_longer_product_names_keep_priority(client, query, expected):
     ("Касперского Endpoint Security Cloud", "group:4052", "Kaspersky Endpoint Security Cloud"),
     ("касперского total security", "group:3971", "Kaspersky Total Security для бизнеса"),
 ])
-def test_review_mixed_script_product_names_keep_priority(client, query, key, name):
+def test_review_mixed_script_product_names_keep_priority(
+    client, products, tmp_path, query, key, name,
+):
+    knowledge = _baseline_knowledge(tmp_path)
+    with TestClient(create_app(
+        products=products, knowledge_dir=knowledge, baseline_dir=tmp_path / "baseline",
+    )) as previous:
+        baseline = previous.get("/search", params={"q": query})
+    assert baseline.status_code == 200
+    before = baseline.json()["results"][0]
+    assert before["relevant"] and before["product_key"] == key
+    assert before["name"] == name
     response = client.get("/search", params={"q": query})
     assert response.status_code == 200
     first = response.json()["results"][0]
@@ -113,15 +125,24 @@ def _other_frozen_queries():
                 yield row
 
 
-def _compare_queries(client, products, tmp_path, rows):
-    """Compare complete public responses with and without exactly our new rows."""
+def _baseline_knowledge(tmp_path):
+    """Use the literal reviewed main data, retaining identical other inputs."""
     knowledge = tmp_path / "previous-knowledge"
     shutil.copytree(project_path("knowledge"), knowledge)
-    aliases_path = knowledge / "intents.yaml"
-    document = yaml.safe_load(aliases_path.read_text())
-    assert ALIAS_IDS <= {row["id"] for row in document["entries"]}
-    document["entries"] = [r for r in document["entries"] if r["id"] not in ALIAS_IDS]
-    aliases_path.write_text(yaml.safe_dump(document, allow_unicode=True))
+    baseline = subprocess.check_output(
+        ["git", "show", "origin/main:knowledge/intents.yaml"], cwd=project_path(),
+    )
+    current_rows = yaml.safe_load(project_path("knowledge/intents.yaml").read_bytes())["entries"]
+    baseline_rows = yaml.safe_load(baseline)["entries"]
+    assert ALIAS_IDS <= {row["id"] for row in current_rows}
+    assert [row for row in current_rows if row["id"] not in ALIAS_IDS] == baseline_rows
+    (knowledge / "intents.yaml").write_bytes(baseline)
+    return knowledge
+
+
+def _compare_queries(client, products, tmp_path, rows):
+    """Compare complete public responses against literal main alias data."""
+    knowledge = _baseline_knowledge(tmp_path)
     checked = 0
     with TestClient(create_app(
         products=products, knowledge_dir=knowledge, baseline_dir=tmp_path / "baseline",

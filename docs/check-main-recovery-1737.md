@@ -155,6 +155,8 @@ worker-attempt handoff and are absent from this checkout. The historical hashes
 below identify the observation used here; they do not establish that the raw
 files remain available. This committed record preserves the tail and reported
 sampling metadata; the runner journal remains the authoritative terminal source.
+The embedded tail reproduces the original 4,096 bytes and SHA-256 below when
+the newline needed before the closing Markdown fence is excluded.
 
 | Original artifact (not retained in this checkout) | SHA-256 |
 | --- | --- |

@@ -126,16 +126,23 @@ product repair was justified by an actual assertion failure in this task.
 
 After the existing check terminated successfully, merge commit `91bf680`
 integrated the exact checked main SHA into this branch. Comparing that SHA to
-the final branch changes only this document. In particular:
+the branch at that checkpoint (`15b52c7`) changes only this document. In particular:
 
 ```bash
-git diff --exit-code 7d225baad6b8e57e0787b940e0943d1614023774 HEAD -- . ':!docs/check-main-recovery-1737.md'
+git diff --exit-code 7d225baad6b8e57e0787b940e0943d1614023774 15b52c7 -- . ':!docs/check-main-recovery-1737.md'
 git diff --check
 ```
 
+During the later submission wait, main advanced to T-1291 merge
+`88a4c55`. That main was merged into this branch before submission. The earlier
+check above does not verify T-1291's additional changes; the refreshed branch
+requires the normal runner submission check, whose result is retained by agflow.
+Comparing the refreshed branch to that main still changes only this document.
+
 - **A1:** The authoritative unfiltered `bash scripts/check.sh` passed on exact
-  current main, now merged into this documentation-only branch: 10,131 passing
-  tests, 400.30 s pytest time, 402.272 s executor duration.
+  main `7d225baa`, merged into this documentation-only branch: 10,131 passing
+  tests, 400.30 s pytest time, 402.272 s executor duration. A passing submission
+  check is also required for the subsequently refreshed branch.
 - **A2:** T-1737 changed no test, fixture, product code, dependency or check
   configuration. No tests were removed, weakened or marked skipped. The full
   successful executor summary contains no skipped or deselected category.

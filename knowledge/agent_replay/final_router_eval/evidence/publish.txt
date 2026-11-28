@@ -122,6 +122,7 @@ def main():
     r["host_load_timeline"] = json.loads((EVIDENCE / "host-load-timeline.json").read_text())
     r["generated_at"] = datetime.now(UTC).isoformat()
     r["provider"].update(
+        prices_rub_per_1k=dict(IN=0.2, OUT=0.3, CACHED=0.05),
         live_attempts=sum(e["source"] == "live" for e in ledger),
         live_successes=sum(e["source"] == "live" and e.get("outcome") == "success" for e in ledger),
         old_replay_calls=sum(e["source"] == "t1711_replay" for e in ledger),

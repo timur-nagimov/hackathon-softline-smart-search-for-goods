@@ -4,7 +4,7 @@ Keep the main page on rules. Router+agent main-test Hit@1 0.976048, rules 0.9760
 
 Challenge remains worse: router+agent Hit@1 0.451613 versus rules 0.919355; intent 0.785714 versus 0.900000. B2B has 50 unsuitable/unverifiable cards against a zero target. The successful main-test comparison does not establish an overall rollout pass.
 
-Measured main `3028cdea082af4238876e9eecf413d8b0554c578` on 2026-11-28T06:16:18.020841+00:00; configured model Qwen3.6 35B, Yandex AI Studio, reasoning off.
+Measured main `3028cdea082af4238876e9eecf413d8b0554c578` on 2026-11-28T06:20:24.687170+00:00; configured model Qwen3.6 35B, Yandex AI Studio, reasoning off.
 Provider evidence: 44 live attempts, 22 successful new live responses, 109 T-1711 replay calls.
 Quality run admitted at 06:02 UTC after full-check count dropped to one (T-1157). Our deterministic route-count command was also active. The host was contended; wall timings and default-budget skips reflect this load. Earlier contended preflight/setup was stopped before any live call and excluded from final quality metrics.
 At 06:02 UTC admission, one external full check (T-1157) and our deterministic routing count were active. The initial three/four-check preflight was interrupted before any live call; its rows are excluded from final quality. At 06:12 UTC, routing had completed but two newer external checks were active: main-check (parent 66935) and T-1157 (parent 70068). No extra full check was started by T-1749 during the quality run. Timings and wall-budget skips are measured under this shared-host load, not controlled isolated-host latency.

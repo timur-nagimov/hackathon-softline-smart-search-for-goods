@@ -1,6 +1,6 @@
 {
   "git_sha": "3028cdea082af4238876e9eecf413d8b0554c578",
-  "generated_at": "2026-11-28T06:16:18.020841+00:00",
+  "generated_at": "2026-11-28T06:20:24.687170+00:00",
   "variant": "a_default_budgets",
   "machine": {
     "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
@@ -69317,6 +69317,11 @@
     "model": "Qwen3.6 35B, Yandex AI Studio",
     "reasoning": "none",
     "mode": "hybrid_replay_live",
+    "prices_rub_per_1k": {
+      "IN": 0.2,
+      "OUT": 0.3,
+      "CACHED": 0.05
+    },
     "live_attempts": 44,
     "live_successes": 22,
     "old_replay_calls": 109,
@@ -69692,7 +69697,7 @@
     "quality_started_with_other_full_checks": 1,
     "late_quality_other_full_checks": 2
   },
-  "integration_revision": "6375bf1a5f963727ae1c085abe3bc585c9c90fc9",
+  "integration_revision": "c2894bac85ea9de65876c9895a6b5c9fd0977a7a",
   "integration_note": "Measured search revision stays pinned to post-router main 3028cdea. Before the required final check, upstream T-1753 was merged: catalogue display label and web toggle changes only; agent, rank, interpretation, index builder, metrics and frozen datasets are unchanged.",
   "main_page_gate": {
     "at_least_as_good_as_rules": true,

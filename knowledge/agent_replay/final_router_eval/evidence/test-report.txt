@@ -96,6 +96,15 @@ def test_a2_replay_live_accounting_and_explicit_gate():
                 Path("knowledge/agent_replay/final_eval") / (e["request_sha256"] + ".json")
             ).exists()
             assert e["spend_before"] < 39
+            if e.get("outcome") == "success":
+                usage = e["usage"]
+                cached = usage.get("cached_tokens", 0)
+                expected_cost = (
+                    (usage["prompt_tokens"] - cached) * 0.2
+                    + cached * 0.05
+                    + usage["completion_tokens"] * 0.3
+                ) / 1000
+                assert abs(e["cost_rub"] - expected_cost) < 1e-9
     assert "Keep the main page on rules" in r["main_page_decision"]
     gate = r["main_page_gate"]
     assert gate["at_least_as_good_as_rules"] == all(

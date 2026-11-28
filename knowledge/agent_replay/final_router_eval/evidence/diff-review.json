@@ -1,0 +1,8 @@
+{
+  "owned_files": 57,
+  "json_files_parsed": 42,
+  "all_paths_owned": true,
+  "product_or_frozen_data_changes": false,
+  "review": "Reviewed harness, generator, acceptance tests, final Markdown and provenance against contract; every published per-query record/quality score equals retained real-entry-point output; complete generated JSON parsed and credential-scanned",
+  "source_diff": ""
+}

@@ -67,6 +67,14 @@ def lookup(client, query):
     return response.json()
 
 
+@pytest.fixture(scope="module")
+def baseline_client(catalogue, tmp_path_factory):
+    with TestClient(create_app(
+        index_dir=catalogue[1], baseline_dir=tmp_path_factory.mktemp("vendor-baseline"),
+    )) as client:
+        yield client
+
+
 @pytest.mark.parametrize("query,key", [
     ("Касперского Endpoint Security Cloud", "group:4052"),
     ("касперский endpoint security cloud", "group:4052"),
@@ -79,13 +87,17 @@ def test_a1_short_vendor_does_not_replace_longer_product(client, query, key):
     assert result["results"][0]["relevant"]
 
 
-def test_a1_constraints_and_selected_sku_evidence_survive_vendor_spelling(client):
-    suffix = " на 2 года для 10 пользователей под Windows новая лицензия"
+@pytest.mark.parametrize("suffix,expected", [
+    (" на 2 года для 10 пользователей под Windows новая лицензия",
+     {"duration_months": 24, "users": 10, "os": ["Windows"], "license_type": "new"}),
+    (" версия 5.0 на 12 устройств продление",
+     {"version": "5.0", "devices": 12, "license_type": "renewal"}),
+])
+def test_a1_constraints_and_selected_sku_evidence_survive_vendor_spelling(client, suffix, expected):
     result = lookup(client, "касперского endpoint security cloud" + suffix)
     canonical = lookup(client, "Kaspersky Endpoint Security Cloud" + suffix)
-    assert result["understanding"]["constraints"] == canonical["understanding"]["constraints"] == {
-        "duration_months": 24, "users": 10, "os": ["Windows"], "license_type": "new",
-    }
+    assert result["understanding"]["constraints"] == canonical["understanding"]["constraints"]
+    assert result["understanding"]["constraints"] == expected
     first = result["results"][0]
     assert first["product_key"] == "group:4052" and first["relevant"]
     assert first["selected_sku"] == canonical["results"][0]["selected_sku"]
@@ -130,10 +142,20 @@ def test_a2_bare_vendor_and_category_requests_still_work(client, catalogue, quer
     ("Kaspersky Small Office Security", "group:3761"),
     ("Dr.Web Mail Security Suite", "group:4115"),
 ])
-def test_a2_exact_product_names_keep_priority(client, query, key):
+def test_a2_exact_product_names_keep_priority(client, baseline_client, query, key):
     result = lookup(client, query)
+    assert result == lookup(baseline_client, query)
     assert result["results"][0]["product_key"] == key
     assert result["results"][0]["relevant"]
+
+
+@pytest.mark.parametrize("query", [
+    "касперский endpoint security cloud unknownplan",
+    "касперского manager", "др веб mail security suite unknownplan",
+])
+def test_a2_unknown_or_noninitial_labels_do_not_create_product_identities(client, query):
+    result = lookup(client, query)
+    assert not any(e["kind"] == "product" for e in result["understanding"]["entities"])
 
 
 @pytest.mark.parametrize("query,vendor", [

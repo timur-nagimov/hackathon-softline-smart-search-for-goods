@@ -8,6 +8,7 @@ import json
 import re
 from decimal import Decimal, InvalidOperation
 
+from search.agent.budget import judge_timeout_s
 from search.agent.contracts import AgentCard, Provider, Rejection, TaskRecord
 from search.agent.tools import context_conditions, vendor_matches
 from search.feed import normalize_vendor
@@ -509,6 +510,7 @@ def _candidate_kind(item: dict) -> str | None:
 
 def _judge(record: TaskRecord, items: list[dict], provider: Provider) -> dict[str, str]:
     """Accept only a complete, unambiguous batch; malformed answers change nothing."""
+    timeout_s = judge_timeout_s()  # a bad SEARCH_AGENT_JUDGE_TIMEOUT_S is a configuration error
     try:
         candidates = [
             {
@@ -526,7 +528,7 @@ def _judge(record: TaskRecord, items: list[dict], provider: Provider) -> dict[st
                 {"task": record.to_dict(), "candidates": candidates}, ensure_ascii=False
             ),
             schema=_JUDGE_SCHEMA,
-            timeout_s=3.0,
+            timeout_s=timeout_s,
         )
         data = result.data
         if not isinstance(data, dict) or set(data) != {"items"}:

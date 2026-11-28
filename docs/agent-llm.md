@@ -74,6 +74,9 @@ capacity checks, not a vendor latency or production throughput claim.
 | `SEARCH_LLM_PROJECT` | Optional `OpenAI-Project` header for `openai`; unset or empty sends none |
 | `SEARCH_LLM_REASONING_EFFORT` | Optional request `reasoning_effort`; set `none` for Qwen3.6 35B with reasoning off; unset/empty omits the key |
 | `SEARCH_LLM_TIMEOUT_S` | Positive seconds, default `3` |
+| `SEARCH_AGENT_WALL_BUDGET_S` | Agent wall budget per search, positive finite seconds, default `4`; read at call time |
+| `SEARCH_AGENT_PARSE_TIMEOUT_S` | Parse call timeout, positive finite seconds, default `3`; read at call time |
+| `SEARCH_AGENT_JUDGE_TIMEOUT_S` | LLM judge call timeout, positive finite seconds, default `3`; read at call time |
 | `SEARCH_LLM_PRICE_IN_RUB_PER_1K` | Nonnegative input price, default `0` |
 | `SEARCH_LLM_PRICE_CACHED_RUB_PER_1K` | Nonnegative cached input price, defaults to the input price |
 | `SEARCH_LLM_PRICE_OUT_RUB_PER_1K` | Nonnegative output price, default `0` |

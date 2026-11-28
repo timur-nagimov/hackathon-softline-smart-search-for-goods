@@ -1,5 +1,5 @@
 {
-  "report_sha256": "357a83e9c4ca21fd37b95be96d1578aefcb174134738d8ea31ff5d66b229b05e",
+  "report_sha256": "54c6d25aa05a3c151b51460182a3a6281a26d05058d2b8521dbe5bb453c4d309",
   "recordings": {
     "path": "knowledge/agent_replay/final_eval",
     "responses": 176,
@@ -198,5 +198,13 @@
     "returncode": 0,
     "terminal_summary": "================ 10358 passed, 3 warnings in 483.06s (0:08:03) =================",
     "log_sha256": "741f02ba38678b20a35285e02d66616805b9de8bb98a1cc3c03f094141a53157"
+  },
+  "post_check_merge": {
+    "head": "7616ddbb294e17771138272367cd8ca60dcec545",
+    "origin_main": "0ee7e6dda6d35a696a2dcf245d807dca36f71704",
+    "focused_command": "uv run --offline --no-sync pytest -q tests/test_agent_pitch_replay.py data/t1711/test_harness.py data/t1711/test_report_contract.py",
+    "focused_summary": "14 passed in 1.85s",
+    "full_check_repeated": false,
+    "note": "T-1647 pitch documents/replay/tests and vocabulary source products hash were merged after the single frozen-product check. Frozen live evidence retains original72b7405f knowledge hashes and requests; no live calls repeated."
   }
 }

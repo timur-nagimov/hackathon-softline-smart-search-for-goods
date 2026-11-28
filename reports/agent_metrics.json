@@ -68093,7 +68093,8 @@
     "No main/challenge SKU suitability labels: their unsuitable counts are unavailable, never zero.",
     "Full scope amendment occurred during the initial sample; retained per-row measurements preserve the actual order and timestamps.",
     "Timeout errors return no usage or replay response; these cannot be replayed as successful model answers. No failed request was retried for this task.",
-    "Measurements ran on shared R-1001 alongside admitted project checks under the 16 GB envelope; latency is observed concurrent-run latency, not an isolated service benchmark."
+    "Measurements ran on shared R-1001 alongside admitted project checks under the 16 GB envelope; latency is observed concurrent-run latency, not an isolated service benchmark.",
+    "Post-measurement T-1647 main merge repairs knowledge/agent_vocabulary.json source products hash. This frozen72b7405f measurement does not include that metadata update; later replay consumers must inspect prompt-key coverage."
   ],
   "economics": {
     "successful_response_spend_rub": 40.47510000000001,
@@ -68336,6 +68337,14 @@
         "parse": 152
       },
       "verified_replay_files": 176
+    },
+    "post_check_merge": {
+      "head": "7616ddbb294e17771138272367cd8ca60dcec545",
+      "origin_main": "0ee7e6dda6d35a696a2dcf245d807dca36f71704",
+      "focused_command": "uv run --offline --no-sync pytest -q tests/test_agent_pitch_replay.py data/t1711/test_harness.py data/t1711/test_report_contract.py",
+      "focused_summary": "14 passed in 1.85s",
+      "full_check_repeated": false,
+      "note": "T-1647 pitch documents/replay/tests and vocabulary source products hash were merged after the single frozen-product check. Frozen live evidence retains original72b7405f knowledge hashes and requests; no live calls repeated."
     }
   }
 }

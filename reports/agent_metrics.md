@@ -60,3 +60,5 @@ Harness command and SHA-256 are in JSON. Use replay for reproduction; never repe
 Latency was measured on shared R-1001 alongside other admitted project checks.
 
 Validation: `bash scripts/check.sh` exited 0; ================ 10358 passed, 3 warnings in 483.06s (0:08:03) =================. Focused report/guard tests passed; replay and credential validation passed. Terminal logs are retained in the replay evidence directory.
+
+Post-check origin/main merge: `0ee7e6dda6d35a696a2dcf245d807dca36f71704` (T-1647 pitch evidence and vocabulary source-hash metadata). Post-merge focused result: 14 passed in 1.85s. The full check was run once on the frozen product; live evidence retains the original frozen knowledge and requests.

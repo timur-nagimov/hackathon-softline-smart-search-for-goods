@@ -490,3 +490,118 @@ def test_agent_empty_result_cause_is_stated_from_report():
         assert f"отброшены {len(nonsense) - len(unanswerable)} запросов" in text
         assert "23 завершились" in text and "не сверен с инвойсом" in text.replace(
             "сверки с инвойсом нет", "не сверен с инвойсом")
+
+
+ROUTER_START, ROUTER_END = "<!-- router-metrics:start -->", "<!-- router-metrics:end -->"
+
+
+def router_report():
+    return json.loads((ROOT / "reports/agent_router_metrics.json").read_text())
+
+
+def router_block():
+    text = (ROOT / "README.md").read_text()
+    assert text.count(ROUTER_START) == text.count(ROUTER_END) == 1
+    return text.split(ROUTER_START)[1].split(ROUTER_END)[0]
+
+
+def router_systems(report, dataset):
+    return report["datasets"][dataset]["splits"]["test"]["systems"]
+
+
+def table_row(block, label):
+    row = next(line for line in block.splitlines() if line.startswith(f"| {label} |"))
+    return [cell.strip() for cell in row.strip("|").split("|")][1:]
+
+
+def test_readme_router_figures_equal_json():
+    report = router_report()
+    block = router_block()
+    main, challenge = router_systems(report, "main"), router_systems(report, "challenge")
+    status = report["target_status"]
+    expected = {}
+    for label, key in (("Hit@1", "hit_at_1"), ("Recall@4", "recall_at_4"),
+                       ("намерение", "intent_accuracy"), ("nDCG@10", "ndcg_at_10"),
+                       ("доля выдач с четырьмя карточками", "four_card_rate"),
+                       ("доля пустых выдач", "empty_rate")):
+        expected[f"main test {label}"] = [f"{main[s]['quality'][key]:.3f}"
+                                          for s in ("agent", "rules")]
+    expected["challenge (трудные запросы) Hit@1"] = [
+        f"{challenge[s]['quality']['hit_at_1']:.3f}" for s in ("agent", "rules")]
+    expected["B2B test неподходящих карточек в топ-4"] = [
+        str(status["b2b_test_agent_unsuitable_zero"]["value"]),
+        str(status["b2b_test_rules_unsuitable_zero"]["value"])]
+    for label, cells in expected.items():
+        assert table_row(block, label) == cells, label
+    # The router is not at parity: the README must say so, from the measured values.
+    agent, rules = main["agent"]["quality"], main["rules"]["quality"]
+    assert agent["four_card_rate"] < rules["four_card_rate"]
+    assert agent["empty_rate"] > rules["empty_rate"] and agent["ndcg_at_10"] < rules["ndcg_at_10"]
+    readme = " ".join((ROOT / "README.md").read_text().split())
+    assert "Это не паритет" in readme
+    prose = (f"{agent['four_card_rate']:.3f} строк против {rules['four_card_rate']:.3f}",
+             f"пустых выдач {agent['empty_rate']:.3f} против {rules['empty_rate']:.0f}",
+             f"nDCG@10 {agent['ndcg_at_10']:.3f} против {rules['ndcg_at_10']:.3f}",
+             f"намерение выше ({agent['intent_accuracy']:.3f} против "
+             f"{rules['intent_accuracy']:.3f})",
+             f"Hit@1 {challenge['agent']['quality']['hit_at_1']:.3f} против "
+             f"{challenge['rules']['quality']['hit_at_1']:.3f}",
+             f"({status['b2b_test_agent_unsuitable_zero']['value']}), ни у правил "
+             f"({status['b2b_test_rules_unsuitable_zero']['value']})")
+    for phrase in prose:
+        assert phrase in readme, phrase
+
+
+def test_readme_router_routing_spend_and_decision_equal_json():
+    report = router_report()
+    block = " ".join(router_block().split())
+    counts = {(row["dataset"], row["split"]): row
+              for row in report["routing_measurement"]["counts"]}
+    main, b2b = counts[("main", "test")], counts[("b2b", "test")]
+    assert f"{main['complex']} из {main['queries']} запросов main test" in block
+    assert f"{b2b['complex']} из {b2b['queries']} B2B-запросов" in block
+    provider, economics = report["provider"], report["economics"]
+    assert f"потрачено {economics['successful_live_spend_rub']:.2f} RUB" in block
+    assert (f"{provider['live_attempts'] - provider['live_successes']} из "
+            f"{provider['live_attempts']} живых вызовов завершились ошибкой") in block
+    assert economics["actual_billed_spend_rub"] is None and "биллинг неизвестен" in block
+    timeouts = {}
+    for dataset in ("b2b", "challenge", "main"):
+        rows = router_systems(report, dataset)["agent"]["per_query"].values()
+        timeouts[dataset] = sum(
+            any("request timed out" in note for note in row["trace"]["notes"]) for row in rows)
+    assert (f"в B2B в {timeouts['b2b']} строках, в challenge в {timeouts['challenge']}, "
+            f"в main в {timeouts['main']}") in block
+    assert f"бюджет всего запроса — {report['default_budgets']['wall_s']} с" in block
+    assert report["main_page_decision"].startswith("Keep the main page on rules")
+    readme = " ".join((ROOT / "README.md").read_text().split())
+    assert "Главная страница остаётся на правилах" in readme
+    assert "таймауты Qwen при бюджете 4 с" in readme
+    assert "agent_router_metrics.json" in readme
+
+
+def test_agent_report_markdown_cells_equal_json_for_latency_unsuitable_reliability():
+    report = json.loads((ROOT / "reports/agent_metrics.json").read_text())
+    block = agent_block((ROOT / "reports/agent_metrics.md").read_text())
+    for dataset, systems in agent_systems(report).items():
+        for system, data in systems.items():
+            row = next(line for line in block.splitlines()
+                       if line.startswith(f"| {dataset} | {system} |"))
+            cells = [cell.strip() for cell in row.strip("|").split("|")]
+            paths = data["operations"]["all_paths"]
+            assert cells[7] == f"{paths['p50_ms']:.2f} / {paths['p95_ms']:.2f}"
+            if dataset == "b2b":
+                assert cells[6] == str(data["b2b"]["unsuitable_count"])
+            else:
+                assert cells[6] == "not scored"
+    for dataset in ("b2b", "main", "challenge"):
+        reliability = report["datasets"][dataset]["provider_reliability"]
+        row = next(line for line in block.splitlines()
+                   if line.startswith(f"| {dataset} | ") and len(line.split("|")) == 9)
+        cells = [cell.strip() for cell in row.strip("|").split("|")]
+        summary = reliability["successful_call_latency_summary"]
+        assert cells[1:6] == [str(reliability["attempts"]), str(reliability["successes"]),
+                              str(reliability["errors"]),
+                              f"{reliability['success_rate'] * 100:.2f}%",
+                              str(reliability["rules_fallback_rows"])]
+        assert cells[6] == f"{summary['p50_ms']} / {summary['p95_ms']}"

@@ -322,8 +322,8 @@ def test_published_pitch_matches_real_reports_and_analytics():
     assert "26.11.2026 12:03 UTC" in readme
 
 
-AGENT_UNFINISHED = ("T-1696", "T-1658", "T-1676", "T-1682", "T-1685", "T-1688", "T-1699",
-                    "T-1710")
+AGENT_UNFINISHED = ("T-1658", "T-1676", "T-1682", "T-1685", "T-1688", "T-1699", "T-1710",
+                    "T-1751")
 AGENT_START, AGENT_END = "<!-- agent-metrics:start -->", "<!-- agent-metrics:end -->"
 
 
@@ -400,12 +400,14 @@ def test_agent_prose_numbers_come_from_report_and_keep_failures():
             assert f"{value:.6f}" in doc
         assert "хуже правил" in doc and "остаются на правилах" in doc.replace("**", "")
         assert "indeterminate" in doc
-        assert "не вошёл в заморозку" in doc or "не попал в заморозку" in doc
+        flat = " ".join(doc.split())
+        assert "T-1748" in flat and ("после замера" in flat)
+        assert "не измерен" in flat or "не отражён" in flat
         for task in AGENT_UNFINISHED:
             assert task in doc
         assert "78f491ec" in doc
     assert report["git_sha"] in readme and report["git_sha"] != ""
-    assert report["unfinished_not_in_main"] == [t for t in AGENT_UNFINISHED if t != "T-1696"]
+    assert report["unfinished_not_in_main"] == [t for t in AGENT_UNFINISHED if t != "T-1751"]
     assert report["router"]["included"] is False
     b2b = systems["b2b"]
     assert (f"| {b2b['agent']['b2b']['unsuitable_count']} | "

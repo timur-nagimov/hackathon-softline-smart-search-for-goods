@@ -60,3 +60,14 @@ Integration preserves the API's optional synthetic context, agent routes and pin
 FTS validation. T-1291's final verification is the project check after merging
 origin/main, as specified by its current contract. No full-feed measurement is
 claimed by these fixture tests.
+
+T-1753 verification (2026-11-28): the single worker `bash scripts/check.sh`
+at `ad23a66e` reported 10,376 passes and two obsolete switch/request assertions.
+`fb09ff20` updates only the navigation radio assertion and preserves explicit
+`mode=smart`, leaving the category regression unchanged. The final focused run
+of all web/scope/navigation/category tests and related API, provenance and agent
+route controls passed 554 tests; ruff passed. Full terminal output and input
+manifests are retained in the T-1753 agflow handoff. The final complete verdict
+belongs to the submission runner; no second worker full check was run. Optional
+Chromium commands were not executed because Playwright is absent; the required
+Node DOM tests executed the actual `app.js` with real offline API responses.

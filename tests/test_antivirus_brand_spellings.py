@@ -130,7 +130,7 @@ def _baseline_knowledge(tmp_path):
     knowledge = tmp_path / "previous-knowledge"
     shutil.copytree(project_path("knowledge"), knowledge)
     baseline = subprocess.check_output(
-        ["git", "show", "origin/main:knowledge/intents.yaml"], cwd=project_path(),
+        ["git", "show", "origin/main:knowledge/intents.yaml"], cwd=project_path("."),
     )
     current_rows = yaml.safe_load(project_path("knowledge/intents.yaml").read_bytes())["entries"]
     baseline_rows = yaml.safe_load(baseline)["entries"]

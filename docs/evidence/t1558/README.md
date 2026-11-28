@@ -50,3 +50,16 @@ Serial affected check:
 `uv run --offline --no-sync pytest -n 0 -q tests/test_suggest_layout_inner_words.py tests/test_suggest_category_ranking.py`
 passed all 25 tests, one dependency warning, in 16.98 seconds. Ruff passed.
 This is focused repair evidence; it does not make the failed canonical run green.
+
+The one admitted replacement canonical check **passed** Ruff and all **10,343
+tests**, three dependency warnings, in **356.27 seconds** (wrapper 358.48 seconds),
+exit 0, on exact tested commit `65180c5e8cc4c075c97b6227d7c3ded5aba1c017`.
+Main remained `903283d6f5c6f728ad1bebe02bdfc8c9e6210000`.
+Complete output, metadata and manifests are retained in `replacement/`.
+All 3,825 tracked inputs remained identical; start/end manifest SHA-256:
+`cb0f5a74be53907ecd4f634fd99cb0dbd062932a85dcaa4d1c8683010b5f0ce0`.
+Replacement log SHA-256:
+`a25352fcbd52e73ec72442a674bdb04e10e461a953882bc6201ded724dd09d87`.
+The copied terminal files were read and checked for credentials/customer data;
+none were found. Their later documentation commit is distinct from the tested
+commit; the normal runner submission check must cover that final commit.

@@ -1,0 +1,324 @@
+"""Budgeted measurement harness; uses unchanged frozen evaluator functions."""
+
+import json
+import math
+import os
+import subprocess
+import sys
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+from threading import Lock
+
+from search.agent import evaluate as ev
+from search.agent.contracts import LLMError
+from search.agent.llm import ReplayProvider, cost_rub, get_provider
+from search.metrics import _summary
+
+ROOT = Path.cwd()
+EVIDENCE = ROOT / "data/t1711/evidence"
+REPLAY = ROOT / "knowledge/agent_replay/final_eval"
+FROZEN = "72b7405f7eff5951898af90056fa97d8db57a5cf"
+
+
+class BudgetProvider:
+    def __init__(self, inner, guard=24, cap=25):
+        self.inner, self.name, self.model = inner, inner.name, inner.model
+        self.cache_identity = None
+        self.spent = 0.0
+        self.attempts = self.failures = self.blocked = 0
+        self.row = None
+        self.lock = Lock()
+        self.guard, self.cap = guard, cap
+
+    def complete_json(self, **kwargs):
+        with self.lock:
+            if self.spent >= self.guard or self.spent + 0.9 > self.cap:
+                self.blocked += 1
+                raise LLMError("Evaluation budget exhausted")
+            before = self.spent
+            self.attempts += 1
+            try:
+                response = self.inner.complete_json(**kwargs)
+            except Exception:
+                self.failures += 1
+                with (EVIDENCE / "provider-ledger.jsonl").open("a") as out:
+                    out.write(
+                        json.dumps(
+                            dict(
+                                row=self.row,
+                                outcome="provider_error",
+                                spend_before=before,
+                                billing="unknown; no usage returned",
+                            )
+                        )
+                        + "\n"
+                    )
+                raise
+            cost = cost_rub(response, 0.2, 0.3, 0.05)
+            self.spent += cost
+            with (EVIDENCE / "provider-ledger.jsonl").open("a") as out:
+                out.write(
+                    json.dumps(
+                        dict(
+                            row=self.row,
+                            outcome="success",
+                            spend_before=before,
+                            cost_rub=cost,
+                            spend_after=self.spent,
+                            usage={
+                                k: v
+                                for k, v in asdict(response).items()
+                                if k not in ("data", "model")
+                            },
+                        )
+                    )
+                    + "\n"
+                )
+            return response
+
+
+def wilson(successes, n):
+    if not n:
+        return None
+    z = 1.959963984540054
+    p = successes / n
+    den = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / den
+    radius = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return [max(0, center - radius), min(1, center + radius)]
+
+
+def combine(parts, evidence):
+    systems = {}
+    for system in ("agent", "rules"):
+        per_query = {
+            qid: record
+            for part in parts
+            for qid, record in part["systems"][system]["per_query"].items()
+        }
+        records = list(per_query.values())
+        metrics = [r["metrics"] for r in records]
+        quality = _summary(metrics)
+        result = dict(
+            quality=quality,
+            per_query=per_query,
+            per_phenomenon={},
+            operations=ev._operations([r["trace"] for r in records]),
+        )
+        result["confidence_intervals"] = {
+            key: dict(
+                method="95% Wilson descriptive binomial interval; systematic sample is not random, no population guarantee",
+                n=quality["denominators"][key],
+                bounds=wilson(
+                    sum(m[key] for m in metrics if m[key] is not None), quality["denominators"][key]
+                ),
+            )
+            for key in ("hit_at_1", "recall_at_4", "intent_accuracy")
+        }
+        if evidence is not None:
+            result["b2b"] = ev._b2b_summary(records)
+        systems[system] = result
+    result = dict(population=len(parts), systems=systems)
+    if evidence is not None:
+        result["comparison"] = ev.paired_comparison(
+            systems["agent"]["per_query"], systems["rules"]["per_query"]
+        )
+    return result
+
+
+def main():
+    continuation = "--extend-unmeasured" in sys.argv
+    plan_path = EVIDENCE / ("full-plan.json" if continuation else "plan.json")
+    plan = json.loads(plan_path.read_text())
+    assert plan["git_sha"] == FROZEN
+    assert not subprocess.check_output(
+        ["git", "diff", FROZEN, "--", "src", "data/eval", "knowledge/aliases.yaml"], text=True
+    )
+    if not continuation:
+        assert not (EVIDENCE / "live-start.json").exists(), "Never repeat the live run"
+    assert os.environ["SEARCH_LLM_REASONING_EFFORT"] == "none"
+    assert "qwen3.6-35b-a3b/latest" in os.environ["SEARCH_LLM_MODEL"]
+    for key, expected in [("IN", 0.2), ("OUT", 0.3), ("CACHED", 0.05)]:
+        assert float(os.environ[f"SEARCH_LLM_PRICE_{key}_RUB_PER_1K"]) == expected
+    if not continuation:
+        assert not list(REPLAY.glob("[0-9a-f]" * 64 + ".json"))
+    os.environ.pop("SEARCH_LLM_REPLAY_DIR", None)
+    os.environ.pop("SEARCH_LLM_RECORD", None)
+    os.environ["SEARCH_LLM_PROVIDER"] = "openai"
+    raw = get_provider()
+    meter = BudgetProvider(
+        ReplayProvider(REPLAY, inner=raw, record=True),
+        guard=114 if continuation else 24,
+        cap=115 if continuation else 25,
+    )
+    if continuation:
+        ledger = [
+            json.loads(line)
+            for line in (EVIDENCE / "provider-ledger.jsonl").read_text().splitlines()
+        ]
+        meter.spent = sum(row.get("cost_rub", 0) for row in ledger)
+        meter.attempts = len(ledger)
+        meter.failures = sum(row["outcome"] == "provider_error" for row in ledger)
+    observed = ev.ObservedProvider(meter)
+    index = ROOT / "data/t1711/index"
+    products = ev.load_products(index)
+    provenance = ev.catalogue_provenance(index, products, ROOT / "data/t1711/feed.xml")
+    assert provenance["verified_full_catalogue"]
+    expected = json.loads((EVIDENCE / "expected.json").read_text())
+    assert provenance["data_hashes"]["feed.xml"] == expected["feed.xml"]
+    provenance["historical_manifest_comparison"] = json.loads(
+        (EVIDENCE / "index-verification.json").read_text()
+    )
+    provenance["local_build_authorization"] = (
+        "Lead #8181: independently verified full feed, frozen builder; derived index differs from older historical handoff; same index used for both systems."
+    )
+    b2b, binfo, evidence = ev.load_b2b(ROOT / "data/eval/agent_b2b")
+    main_rows, minfo = ev.corpus(ROOT / "data/eval/queries.csv")
+    challenge, cinfo = ev.corpus(ROOT / "data/eval/challenge.csv")
+    loaded = [
+        ("b2b", b2b, binfo, evidence),
+        ("main", main_rows, minfo, None),
+        ("challenge", challenge, cinfo, None),
+    ]
+    ev.prepare_catalogue(products)
+    ev.search("astra linux", products, index_dir=index, knowledge_dir=ROOT / "knowledge")
+    ev.agent_search("astra linux", products, index_dir=index, knowledge_dir=ROOT / "knowledge")
+    ev.clear_response_cache()
+    ev.settle_long_lived()
+    started = datetime.now(UTC).isoformat()
+    (EVIDENCE / ("extension-start.json" if continuation else "live-start.json")).write_text(
+        json.dumps(
+            dict(
+                started=started,
+                frozen_sha=FROZEN,
+                harness_sha256=ev.digest(Path(__file__)),
+                plan_sha256=ev.digest(plan_path),
+            )
+        )
+    )
+    report = dict(
+        schema_version=2,
+        git_sha=FROZEN,
+        checkout_sha=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        git_dirty=False,
+        final=True,
+        generated_at=started,
+        provider=dict(
+            mode="openai_record",
+            model="Qwen3.6 35B in Yandex AI Studio",
+            reasoning_effort="none",
+            live_model_evidence=False,
+            prices_rub_per_1k=dict(IN=0.2, OUT=0.3, CACHED=0.05),
+        ),
+        catalogue=provenance,
+        knowledge_hashes={
+            str(p.relative_to(ROOT / "knowledge")): ev.digest(p)
+            for p in sorted((ROOT / "knowledge").rglob("*"))
+            if p.is_file() and "final_eval" not in p.parts
+        },
+        datasets={},
+        target_status={},
+        dev_shortfalls=[],
+        measurement_order="B2B test then fixed main sample; each query agent then rules via frozen evaluate_population([row]); rules can benefit from shared caches",
+        intent_taxonomy=dict(mapping="frozen evaluate._agent_intent"),
+        command="set -a; . /Users/nagimov-timur/.softline-search/yandexgpt.env; set +a; uv run --offline --no-sync python data/t1711/run_evaluation.py",
+        harness=dict(path=str(Path(__file__).relative_to(ROOT)), sha256=ev.digest(Path(__file__))),
+        measurement_plan=plan["measurement_plan"],
+        router=plan["router"],
+        unfinished_not_in_main=plan["unfinished_not_in_main"],
+        limitations=[
+            *ev.LIMITATIONS,
+            "The measurement order here is explicitly agent then rules per row, overriding the general alternating-order limitation.",
+            "Budgeted deterministic sample cannot establish full main-test quality. Wilson intervals are descriptive, not design-valid population confidence guarantees.",
+            "Main/challenge unsuitable-in-top4 is not scored: frozen suitability labels exist only for B2B.",
+            "Frozen loop trace cost ignores cached-input discounts; actual successful-response spend uses provider usage and 0.2/0.05/0.3 tariffs. Provider errors may be billable without returned usage; invoice reconciliation is unavailable.",
+            "Project known prior successful spend 22.132 RUB; older billing unknown, so total project compliance cannot be independently established.",
+        ],
+    )
+    for name, rows, info, rules in loaded:
+        selected = set(plan["measurement_plan"]["sets"][name]["planned_query_ids"])
+        parts = []
+        measured_ids = []
+        for row in rows:
+            if row["query_id"] not in selected:
+                continue
+            retained = EVIDENCE / (name + "-" + row["query_id"] + ".json")
+            if continuation and retained.exists():
+                parts.append(json.loads(retained.read_text()))
+                measured_ids.append(row["query_id"])
+                continue
+            if meter.spent >= meter.guard or meter.spent + 0.9 > meter.cap:
+                break
+            if datetime.now(UTC).hour >= 6:
+                break
+            meter.row = name + "/" + row["query_id"]
+            part = ev.evaluate_population(
+                [row],
+                products,
+                index=index,
+                knowledge=ROOT / "knowledge",
+                provider=observed,
+                evidence=rules,
+            )
+            parts.append(part)
+            measured_ids.append(row["query_id"])
+            (EVIDENCE / (name + "-" + row["query_id"] + ".json")).write_text(
+                json.dumps(part, ensure_ascii=False, indent=2) + "\n"
+            )
+            print(
+                name,
+                row["query_id"],
+                "measured",
+                len(parts),
+                "spend_rub",
+                round(meter.spent, 6),
+                flush=True,
+            )
+        test_rows = [r for r in rows if r["split"] == "test"]
+        report["datasets"][name] = dict(
+            provenance=info,
+            splits={"test": combine(parts, rules)} if parts else {},
+            coverage=dict(
+                measured=len(parts),
+                population=len(test_rows),
+                measured_query_ids=measured_ids,
+                not_measured=[
+                    dict(
+                        query_id=r["query_id"],
+                        query=r["query"],
+                        reason="budget sample not selected"
+                        if r["query_id"] not in selected
+                        else "budget guard stopped before row",
+                    )
+                    for r in test_rows
+                    if r["query_id"] not in measured_ids
+                ],
+            ),
+        )
+        report["target_status"] = ev.target_status(report["datasets"])
+        report["economics"] = dict(
+            successful_response_spend_rub=meter.spent,
+            actual_billed_spend_rub=None,
+            billing_note="Provider-returned successful usage is measured; errors/older project billing not reconciled.",
+            attempts=meter.attempts,
+            provider_errors=meter.failures,
+            budget_blocked_calls=meter.blocked,
+            cap_rub=meter.cap,
+            guard_rub=meter.guard,
+            known_project_successful_spend_rub=22.132 + meter.spent,
+        )
+        report["provider"]["live_model_evidence"] = meter.attempts > meter.failures
+        report["main_page_decision"] = (
+            "Keep main page on rules: deterministic main-test sample cannot establish full-test Hit@1 >= .95 and >= rules on identical rows."
+        )
+        report["generated_at"] = datetime.now(UTC).isoformat()
+        (EVIDENCE / "live-result.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        )
+    ev.release_long_lived()
+    print("LIVE RUN FINISHED", round(meter.spent, 6), "RUB", flush=True)
+
+
+if __name__ == "__main__":
+    main()

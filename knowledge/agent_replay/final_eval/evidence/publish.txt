@@ -1,0 +1,311 @@
+"""Publish measured results and retain reviewed replay/provenance artifacts."""
+
+import json
+import platform
+import shutil
+from datetime import UTC, datetime
+from pathlib import Path
+
+from search.agent import evaluate as ev
+
+ROOT = Path.cwd()
+EVIDENCE = ROOT / "data/t1711/evidence"
+OUT = ROOT / "knowledge/agent_replay/final_eval"
+
+
+def main():
+    report = json.loads((EVIDENCE / "live-result.json").read_text())
+    report["machine"] = dict(platform=platform.platform(), python=platform.python_version())
+    report["catalogue"]["feed_handoff"] = dict(
+        source_url="https://drive.usercontent.google.com/download?id=1l0PIJWQ6u7nwymZhp-A2tVTTkg7ugg2E&export=download&confirm=t",
+        catalog_date="2026-11-25",
+        consumer_copy_date="2026-11-28",
+        producer="T-1647/A-2056 ordinary verified feed, retained from T-1193",
+        acknowledgment="agflow #8162/#8164; independently expected canonical feed SHA from docs/data-handoff.md",
+        build_revision=report["git_sha"],
+    )
+    ledger = [
+        json.loads(line) for line in (EVIDENCE / "provider-ledger.jsonl").read_text().splitlines()
+    ]
+    for name, dataset in report["datasets"].items():
+        subset = [r for r in ledger if r["row"].startswith(name + "/")]
+        success = [r for r in subset if r["outcome"] == "success"]
+        cost = sum(r.get("cost_rub", 0) for r in subset)
+        for system, result in dataset.get("splits", {}).get("test", {}).get("systems", {}).items():
+            records = list(result["per_query"].values())
+            result["operations"]["all_paths"] = ev._latencies(
+                [r["trace"]["latency_ms"] for r in records]
+            )
+            result["actual_usage_economics"] = dict(
+                successful_response_cost_rub=cost if system == "agent" else 0,
+                cost_per_query_rub=cost / len(records) if system == "agent" else 0,
+                accounting="Provider-returned usage, cached-input discount included; error billing unknown",
+            )
+            result["operations"]["frozen_trace_cost_rub_before_cached_discount"] = result[
+                "operations"
+            ]["cost_rub"]
+            result["operations"]["frozen_trace_cost_per_query_rub_before_cached_discount"] = result[
+                "operations"
+            ]["cost_per_query_rub"]
+            result["operations"]["cost_rub"] = result["actual_usage_economics"][
+                "successful_response_cost_rub"
+            ]
+            result["operations"]["cost_per_query_rub"] = result["actual_usage_economics"][
+                "cost_per_query_rub"
+            ]
+        agent_records = list(
+            dataset.get("splits", {})
+            .get("test", {})
+            .get("systems", {})
+            .get("agent", {})
+            .get("per_query", {})
+            .values()
+        )
+        fallback = [
+            r["query_id"]
+            for r in agent_records
+            if r["trace"].get("understood", {}).get("source") == "rules_fallback"
+        ]
+        dataset["provider_reliability"] = dict(
+            attempts=len(subset),
+            successes=len(success),
+            errors=len(subset) - len(success),
+            success_rate=len(success) / len(subset) if subset else None,
+            rows_with_timeout_notes=sum(
+                "timed out" in " ".join(r["trace"].get("notes", [])).lower()
+                or "timeout" in " ".join(r["trace"].get("notes", [])).lower()
+                or "не ответила" in " ".join(r["trace"].get("notes", [])).lower()
+                for r in agent_records
+            ),
+            successful_call_latency_ms=[r["usage"]["latency_ms"] for r in success],
+            successful_call_latency_summary=ev._latencies(
+                [r["usage"]["latency_ms"] for r in success]
+            ),
+            replay_cache_responses=sum(r["usage"]["cached"] for r in success),
+            rules_fallback_rows=len(fallback),
+            rules_fallback_query_ids=fallback,
+            judge_timeout_fallback_rows=sum(
+                any("LLM-судья не ответил" in note for note in r["trace"].get("notes", []))
+                for r in agent_records
+            ),
+            judge_skipped_rows=sum(
+                any("LLM-судья пропущен" in note for note in r["trace"].get("notes", []))
+                for r in agent_records
+            ),
+        )
+    main_split = report["datasets"]["main"].get("splits", {}).get("test")
+    complete = report["datasets"]["main"]["coverage"]["measured"] == 169
+    agent = main_split["systems"]["agent"]["quality"]["hit_at_1"] if main_split else None
+    rules = main_split["systems"]["rules"]["quality"]["hit_at_1"] if main_split else None
+    good = complete and agent is not None and agent >= 0.95 and agent >= rules
+    report["main_page_decision"] = (
+        "Full frozen main test establishes agent Hit@1 >= .95 and >= rules on identical rows."
+        if good
+        else "Keep the main page on rules: "
+        + (
+            "agent is worse than rules and/or below Hit@1 .95 on full main test."
+            if complete
+            else "incomplete main test cannot establish agent Hit@1 >= .95 and >= rules."
+        )
+    )
+    if complete and not good:
+        reasons = []
+        if agent < rules:
+            reasons.append("agent is worse than rules")
+        if agent < 0.95:
+            reasons.append("agent is below the 0.95 target")
+        report["main_page_decision"] = (
+            f"Keep the main page on rules: agent main-test Hit@1 {agent:.6f}, "
+            f"rules {rules:.6f}; " + " and ".join(reasons) + "."
+        )
+    report["main_page_gate"] = dict(
+        full_main_test=complete, agent_hit_at_1=agent, rules_hit_at_1=rules, pass_=good
+    )
+    report["router"]["share"] = 0
+    report["router"]["description"] = (
+        "T-1696 router is not included; only existing parse rules fast path. T-1749 evaluates the router separately."
+    )
+    report["unfinished_not_in_main"] = [
+        "T-1658",
+        "T-1676",
+        "T-1682",
+        "T-1685",
+        "T-1688",
+        "T-1699",
+        "T-1710",
+    ]
+    report["timeout_configuration"] = dict(
+        parse_s=3,
+        judge_requested_s=3,
+        whole_request_wall_s=4,
+        judge_min_remaining_s=1,
+        finding="Frozen verify.py requests 3 s for the judge, not 6 s; the 4 s loop wall also limits remaining time. Calls that time out fall back to rules or omit the judge. No product constants/configuration were changed.",
+        pause="Lead #8190 requested a low-success checkpoint; SIGSTOP/SIGCONT was used once, recorded separately. One in-flight timeout can include this pause.",
+    )
+    report["measurement_order"] = (
+        "Initially all35B2B/test then22 main/test sample rows; owner#8182 extended to remaining main rows in frozen order then challenge. No measured row repeated. Each row agent then rules via unchanged evaluate_population([row])."
+    )
+    report["harness"]["initial_sha256"] = ev.digest(EVIDENCE / "initial_harness.py")
+    report["harness"]["extension_sha256"] = ev.digest(ROOT / "data/t1711/run_evaluation.py")
+    report["harness"]["command"] = (
+        "uv run --offline --no-sync python data/t1711/run_evaluation.py; then owner-authorized extension: uv run --offline --no-sync python data/t1711/run_evaluation.py --extend-unmeasured (both commands source owner environment without printing credentials)"
+    )
+    report["limitations"] = [
+        s
+        for s in report["limitations"]
+        if "Budgeted deterministic sample" not in s
+        and not s.startswith("System order alternates")
+        and not s.startswith("The measurement order here")
+    ]
+    report["limitations"] += [
+        "No main/challenge SKU suitability labels: their unsuitable counts are unavailable, never zero.",
+        "Full scope amendment occurred during the initial sample; retained per-row measurements preserve the actual order and timestamps.",
+        "Timeout errors return no usage or replay response; these cannot be replayed as successful model answers. No failed request was retried for this task.",
+    ]
+    report["generated_at"] = datetime.now(UTC).isoformat()
+    response_paths = sorted(OUT.glob("[0-9a-f]" * 64 + ".json"))
+    report["recording"] = dict(
+        path="knowledge/agent_replay/final_eval",
+        responses=len(response_paths),
+        files={p.name: ev.digest(p) for p in response_paths},
+        format="search.agent.llm.ReplayProvider keyed request/response JSON; missing timed-out responses stay missing",
+    )
+    end_hashes = {
+        name: ev.digest(ROOT / "data/t1711" / name)
+        for name in (
+            "feed.xml",
+            "index/products.json",
+            "index/search.sqlite3",
+            "index/metadata.json",
+        )
+    }
+    assert end_hashes == report["catalogue"]["data_hashes"]
+    report["input_end_verification"] = dict(
+        verified_at=datetime.now(UTC).isoformat(), hashes=end_hashes, unchanged_since_start=True
+    )
+    Path("reports/agent_metrics.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    )
+    lines = [
+        "# Final agent versus rules evaluation",
+        "",
+        report["main_page_decision"],
+        "",
+        f"Frozen product: `{report['git_sha']}`. Measured {report['generated_at']} on R-1001.",
+        "Qwen3.6 35B in Yandex AI Studio, reasoning=none; provider mode openai_record. Router T-1696 is **not included** (share 0); T-1749 measures it separately. Existing rules fast-path shares are below.",
+        "",
+        f"Successful-response usage spend: **{report['economics']['successful_response_spend_rub']:.6f} RUB**, cap 115 RUB, stop-new-call guard 114 RUB. Timed-out/error billing is unknown. Known project successful spend: {report['economics']['known_project_successful_spend_rub']:.6f} RUB; older billing is unknown.",
+        "",
+        "| Test set | System | Coverage | Hit@1 | Recall@4 | Intent | Unsuitable top4 | p50 / p95 ms | RUB/query | Rules fast path |",
+        "|---|---|---|---:|---:|---:|---:|---|---:|---:|",
+    ]
+    for name, dataset in report["datasets"].items():
+        for system, result in dataset.get("splits", {}).get("test", {}).get("systems", {}).items():
+            q = result["quality"]
+            o = result["operations"]
+            latency = o["all_paths"]
+            coverage = dataset["coverage"]
+            lines.append(
+                f"| {name} | {system} | {coverage['measured']}/{coverage['population']} | {q['hit_at_1']:.6f} | {q['recall_at_4']:.6f} | {q['intent_accuracy']:.6f} | {result.get('b2b', {}).get('unsuitable_count', 'not scored')} | {latency['p50_ms']:.2f} / {latency['p95_ms']:.2f} | {result['actual_usage_economics']['cost_per_query_rub']:.6f} | {o['fast_path_share']:.2%} |"
+            )
+    lines += [
+        "",
+        "Hit/Recall denominators exclude unanswerable rows; full counts and per-query scores are in JSON. B2B labels are partial; unknown relevance receives no credit. Unsuitable includes conflicting and unverifiable required SKU attributes.",
+        "",
+        "| Test set | Attempts | Successes | Errors | Success rate | Parser rules fallback rows | Successful-call p50 / p95 ms |",
+        "|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for name, dataset in report["datasets"].items():
+        r = dataset["provider_reliability"]
+        latency = r["successful_call_latency_summary"]
+        lines.append(
+            f"| {name} | {r['attempts']} | {r['successes']} | {r['errors']} | {r['success_rate'] or 0:.2%} | {r['rules_fallback_rows']} | {latency['p50_ms']} / {latency['p95_ms']} |"
+        )
+    lines += [
+        "",
+        "The frozen parser and judge request 3 seconds; the entire request has a 4-second wall budget. Timeouts/fallbacks and skipped judge calls are measured behavior. Successful responses are retained; timed-out attempts have no response recording and their billing is unknown.",
+        "",
+        "The original 57-row sample started before owner #8182 raised the cap. The full extension retained completed rows, then measured only missing rows. Each row runs agent then rules; shared caches can benefit the rules. A lead-requested low-success checkpoint paused the process once.",
+        "",
+        "| Target | Status | Measured |",
+        "|---|---|---|",
+    ]
+    for name, target in report["target_status"].items():
+        lines.append(
+            f"| {name} | {target['status']} | {target.get('value', target.get('metric', 'not measured'))} |"
+        )
+    lines += [
+        "",
+        "All not-measured query IDs and reasons are listed in JSON; unmeasured targets are unavailable, never failures or passes.",
+        "",
+        "Full feed SHA-256 `27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148` was independently verified before building and measuring. Both systems used the same durable local index (12,538 products; 136,040 SKUs). Derived index hashes differ from the older supplied manifest; lead #8181 authorized this consumer local build from the frozen builder. All expected/observed hashes are in JSON.",
+        "",
+        "Replay: `knowledge/agent_replay/final_eval/`. The manifest records every successful parse/judge response hash, the harness, per-call usage ledger, plans and input manifests. No product code or frozen evaluation files changed.",
+        "",
+        "Unfinished: "
+        + ", ".join(report["unfinished_not_in_main"])
+        + ". Router T-1696 was absent from this measurement and is handled separately by T-1748/T-1749.",
+        "",
+        "Harness command and SHA-256 are in JSON. Use replay for reproduction; never repeat this live run.",
+    ]
+    Path("reports/agent_metrics.md").write_text("\n".join(lines) + "\n")
+    retained = OUT / "evidence"
+    retained.mkdir(exist_ok=True)
+    for name in (
+        "plan.json",
+        "full-plan.json",
+        "live-start.json",
+        "extension-start.json",
+        "expected.json",
+        "index-verification.json",
+        "build.log",
+        "provider-ledger.jsonl",
+        "live.log",
+        "extension.log",
+    ):
+        if (EVIDENCE / name).exists():
+            shutil.copyfile(EVIDENCE / name, retained / name)
+    for source, target in [
+        ("data/t1711/run_evaluation.py", "harness.txt"),
+        ("data/t1711/evidence/initial_harness.py", "initial-harness.txt"),
+        ("data/t1711/test_harness.py", "test-harness.txt"),
+        ("data/t1711/test_report_contract.py", "test-report-contract.txt"),
+        ("data/t1711/validate_recordings.py", "validate-recordings.txt"),
+        ("data/t1711/publish.py", "publish.txt"),
+    ]:
+        shutil.copyfile(source, retained / target)
+    (retained / "manifest.json").write_text(
+        json.dumps(
+            dict(
+                report_sha256=ev.digest(Path("reports/agent_metrics.json")),
+                recordings=report["recording"],
+                harness=report["harness"],
+            ),
+            indent=2,
+        )
+        + "\n"
+    )
+    (retained / "input-manifest.json").write_text(json.dumps(end_hashes, indent=2) + "\n")
+    (OUT / "README.md").write_text(
+        "# Frozen live evaluation recording\n\n"
+        f"Frozen product `{report['git_sha']}`; Qwen3.6 35B, Yandex AI Studio, reasoning=none. "
+        f"{len(response_paths)} successful parse/judge response files, each addressed by the "
+        "SHA-256 of its canonical request. Authored frozen queries and catalogue candidates only. "
+        "Reviewed for credentials and auth headers before committing.\n\n"
+        "This directory is directly readable by search.agent.llm.ReplayProvider. "
+        "The evidence directory retains plans, safe usage ledger, input manifest, harness text "
+        "and acceptance-test text. Reports contain per-row outcomes, coverage and recorded hashes. "
+        "Provider timeouts/errors have no response file: missing keys must remain missing, "
+        "never replaced with invented model answers.\n\n"
+        "For offline product evaluation, use SEARCH_LLM_PROVIDER=replay and "
+        "SEARCH_LLM_REPLAY_DIR=knowledge/agent_replay/final_eval with "
+        "python -m search.agent.evaluate --index <verified-local-index> --feed <verified-feed> "
+        "--split test --final --out <offline-output>. Never rerun the live harness. "
+        "Offline timings are replay timings, not measured network latency. "
+        "Different router/tool decisions can request responses absent from this recording.\n"
+    )
+    print(report["main_page_decision"], report["economics"])
+
+
+if __name__ == "__main__":
+    main()

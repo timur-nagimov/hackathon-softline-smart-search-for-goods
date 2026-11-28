@@ -164,12 +164,11 @@ def browser_check():
             def submit(q):
                 query.fill(q)
                 query.press("Enter")
-                return request("/search", q, page.locator('input[name="mode"]:checked')
-                               .input_value())
+                return request("/search", q)
 
             def snapshot(case):
                 state = {"case": case, "query": query.input_value(),
-                         "mode": page.locator('input[name="mode"]:checked').input_value(),
+                         "mode": "smart",
                          "status": page.locator("#status").inner_text(),
                          "cards": page.locator("#results h3").all_text_contents(),
                          "suggestions_hidden": page.locator("#suggestions").is_hidden(),
@@ -180,7 +179,7 @@ def browser_check():
 
             def latest(token, q, mode="smart"):
                 expect(query).to_have_value(q)
-                expect(page.locator('input[name="mode"]:checked')).to_have_value(mode)
+                expect(page.locator('input[name="mode"]')).to_have_count(0)
                 expect(page.locator("#results .card")).to_have_count(4)
                 expect(page.locator("#results h3").first).to_have_text(
                     f"SYNTHETIC {mode} {q} #{token} / 0"
@@ -209,27 +208,21 @@ def browser_check():
             latest(new, "хранилище Ω")
             snapshot("query ABA: newest, middle, oldest")
 
-            # Mode ABA with identical query and two obsolete contexts.
+            # Repeated smart submissions with identical query retain the latest response.
             old = submit("режим Ω")
-            page.locator('input[value="site"]').check()
-            site = request("/search", "режим Ω", "site")
-            page.locator('input[value="smart"]').check()
-            new = request("/search", "режим Ω")
+            middle = submit("режим Ω")
+            new = submit("режим Ω")
             finish(new)
-            finish(site)
+            finish(middle)
             finish(old)
             latest(new, "режим Ω")
-            snapshot("smart → site → smart; obsolete contexts complete after newest")
-            # Also require latest site response to survive older engine completion.
+            snapshot("smart repeated submit; obsolete responses complete after newest")
             old = submit("снимок β")
-            page.locator('input[value="site"]').check()
-            site = request("/search", "снимок β", "site")
-            finish(site)
+            new = submit("снимок β")
+            finish(new)
             finish(old)
-            latest(site, "снимок β", "site")
-            snapshot("smart → site; engine completes last")
-            page.locator('input[value="smart"]').check()
-            finish(request("/search", "снимок β"))
+            latest(new, "снимок β")
+            snapshot("smart repeated submit; older response completes last")
 
             # Suggestions compete without a form submission or focus change.
             query.fill("резерв α")

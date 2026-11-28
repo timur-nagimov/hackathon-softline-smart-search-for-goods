@@ -200,13 +200,10 @@ def browser_check():
             page.goto(origin)
             query = page.locator('#query')
 
-            def search(key, site=False):
+            def search(key):
                 query.fill(key)
-                if page.locator('input[value="site"]').is_checked() != site:
-                    page.locator('input[value="site"]' if site else
-                                 'input[value="smart"]').check()
-                else:
-                    query.press('Enter')
+                expect(page.locator('input[name="mode"]')).to_have_count(0)
+                query.press('Enter')
                 expect(page.locator('#results .card')).to_have_count(1)
                 expect(page.locator('#status')).to_contain_text('«' + key + '»')
 
@@ -235,10 +232,6 @@ def browser_check():
                 safe_state(key)
                 observations.append({'case': key, 'uri': uri, 'smart_anchors': 0,
                                      'smart_images': 0, 'nested_conditions': 'readable fallback'})
-                search(key, site=True)
-                assert page.locator('#results a, #status a').count() == 0, key
-                expect(page.locator('#results h3')).to_have_text(LITERAL)
-                safe_state(key + ':site')
                 with page.expect_response(origin + '/suggest?' +
                                           urlencode({'q': key})) as suggested:
                     query.fill(key)

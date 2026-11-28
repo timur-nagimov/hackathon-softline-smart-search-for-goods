@@ -2,6 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const roles = {exact: "Точное", analog: "Аналог", upsell: "Допродажа"};
+  const countFields = new Set(["users", "devices"]);
   const checkLabels = {match: "подтверждено", conflict: "конфликт", unknown: "нужно проверить"};
   const fields = {os: "ОС", users: "Пользователи", devices: "Устройства", budget_rub: "Бюджет", duration_months: "Срок, мес.", license_type: "Тип лицензии", edition: "Редакция", version: "Версия"};
   let current = null;
@@ -25,6 +26,16 @@
     if (tens >= 11 && tens <= 14) return many;
     if (last === 1) return one;
     return last >= 2 && last <= 4 ? few : many;
+  }
+  function countAnswer(raw) {
+    const value = Number(raw);
+    const parts = /^(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(raw);
+    if (!parts || !Number.isSafeInteger(value) || value < 1) return null;
+    // Number can round a fractional spelling to an integer. Check the original digits.
+    const [, whole, fraction = "", exponent = "0"] = parts;
+    const decimalPlaces = fraction.length - Number(exponent);
+    if (decimalPlaces > 0 && /[1-9]/.test((whole + fraction).slice(-decimalPlaces))) return null;
+    return String(value);
   }
   const families = n => `${n} ${plural(n, "семейство", "семейства", "семейств")}`;
   const emptyHint = "Ничего не нашли — уточните запрос, например «антивирус для 50 компьютеров» или «офисный пакет для Linux».";
@@ -98,10 +109,12 @@
       const input = node("input");
       input.id = id;
       input.name = question.id;
-      const numeric = ["users", "devices", "budget", "budget_rub"].includes(question.id);
+      const count = countFields.has(question.id);
+      const numeric = count || question.id === "budget" || question.id === "budget_rub";
       input.type = numeric ? "number" : "text";
       if (numeric) { input.min = "1"; input.step = "1"; }
       else input.maxLength = 200;
+      if (count) input.max = String(Number.MAX_SAFE_INTEGER);
       input.placeholder = numeric ? "Своё положительное число" : "Свой вариант";
       const options = node("div", undefined, "options");
       for (const option of question.options) {
@@ -173,8 +186,14 @@
     event.preventDefault();
     const answers = {};
     for (const [field, value] of new FormData($("answers-form"))) {
-      const answer = value.trim();
-      if (answer) answers[field] = answer;
+      const raw = value.trim();
+      if (!raw) continue;
+      const answer = countFields.has(field) ? countAnswer(raw) : raw;
+      if (answer === null) {
+        $("status").textContent = `Введите целое число ${field === "users" ? "пользователей" : "устройств"} от 1 до ${Number.MAX_SAFE_INTEGER}.`;
+        return;
+      }
+      answers[field] = answer;
     }
     search(answers);
   });

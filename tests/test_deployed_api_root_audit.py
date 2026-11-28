@@ -105,7 +105,7 @@ def test_a1_external_api_assets_and_sourced_aliases_match_checkout_control(deplo
         filename = "index.html" if path == "/" else path[1:]
         expected = (root / "web" / filename).read_text(encoding="utf-8")
         if path == "/":
-            label = html.escape(f"Индекс: {root / 'data/index'}")
+            label = html.escape("Снимок каталога: охват источника не подтверждён")
             expected = expected.replace(
                 "<main>", f'<main><p role="note" class="catalog-note">{label}</p>', 1,
             )
@@ -125,8 +125,10 @@ def test_a1_external_api_assets_and_sourced_aliases_match_checkout_control(deplo
         )
     for response in actual["search"].values():
         assert response["catalog"] == {
-            "label": f"Индекс: {root / 'data/index'}", "fixture": False,
+            "label": "Снимок каталога: охват источника не подтверждён", "fixture": False,
             "count": stats["products"],
+            "source_population": "unknown", "source_sha256": None,
+            "source_scope_evidence": "unavailable",
         }
         assert len({card["product_key"] for card in response["results"]}) >= 4
     assert actual["suggest"]["products"]
@@ -189,7 +191,9 @@ def test_a2_missing_asset_returns_404_without_cwd_substitution(
     assert "error" not in report, report
     assert report["assets"][path]["status"] == 404
     assert report["assets"][path]["text"] == '{"detail":"Not Found"}'
-    assert report["search"]["анидеск"]["catalog"]["label"].endswith(str(tmp_path / "data/index"))
+    assert report["search"]["анидеск"]["catalog"]["label"] == (
+        "Снимок каталога: охват источника не подтверждён"
+    )
 
 
 def test_a2_same_root_fixture_fallback_is_labelled_and_smoke_exits(deployment, tmp_path):

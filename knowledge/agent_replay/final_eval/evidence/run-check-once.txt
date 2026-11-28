@@ -1,0 +1,20 @@
+import json
+import subprocess
+from datetime import UTC, datetime
+from pathlib import Path
+
+root = Path("data/t1711/evidence")
+marker = root / "check-start.json"
+assert not marker.exists(), "Task authorizes exactly one full check"
+start = dict(
+    started_at=datetime.now(UTC).isoformat(),
+    command="bash scripts/check.sh",
+    revision=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+)
+marker.write_text(json.dumps(start, indent=2) + "\n")
+with (root / "check.log").open("w") as output:
+    result = subprocess.run(["bash", "scripts/check.sh"], stdout=output, stderr=subprocess.STDOUT)
+summary = dict(**start, finished_at=datetime.now(UTC).isoformat(), returncode=result.returncode)
+(root / "check-result.json").write_text(json.dumps(summary, indent=2) + "\n")
+print(json.dumps(summary))
+raise SystemExit(result.returncode)

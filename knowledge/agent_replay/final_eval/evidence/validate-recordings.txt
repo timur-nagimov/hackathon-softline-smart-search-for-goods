@@ -1,0 +1,45 @@
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+
+from search.agent.llm import ReplayProvider
+
+root = Path("knowledge/agent_replay/final_eval")
+provider = ReplayProvider(root)
+files = sorted(root.glob("[0-9a-f]" * 64 + ".json"))
+counts = {"parse": 0, "judge": 0}
+secret = os.environ["SEARCH_LLM_API_KEY"]
+for path in root.rglob("*"):
+    if path.is_file():
+        assert secret not in path.read_text(), "Credential detected: filename withheld"
+for path in files:
+    text = path.read_text()
+    assert secret not in text, "Credential detected: filename withheld"
+    assert not re.search(
+        r"(?i)authorization\s*[:=]|bearer\s+[a-z0-9_-]{20,}|SEARCH_LLM_API_KEY\s*=", text
+    )
+    recording = json.loads(text)
+    assert set(recording) == {"request", "response"}
+    canonical = json.dumps(
+        recording["request"], sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+    assert hashlib.sha256(canonical.encode()).hexdigest() == path.stem
+    loaded = provider.complete_json(**recording["request"])
+    assert loaded.cached
+    props = recording["request"]["schema"].get("properties", {})
+    counts["parse" if "intent" in props else "judge"] += 1
+    # Deliberately authored frozen queries and catalogue-only candidate cards;
+    # review the full structured response as data and reject unexpected types.
+    assert isinstance(recording["response"]["data"], dict)
+print(
+    json.dumps(
+        dict(
+            verified_replay_files=len(files),
+            kind_counts=counts,
+            credential_scan="passed; no key/auth header",
+        ),
+        sort_keys=True,
+    )
+)

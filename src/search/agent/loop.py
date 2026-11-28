@@ -19,6 +19,7 @@ import os
 import re
 import threading
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import replace
 from math import inf
 from pathlib import Path
 from time import perf_counter
@@ -30,6 +31,7 @@ from search.agent.contracts import (
     AgentCard,
     AgentResult,
     AgentTrace,
+    Constraints,
     LLMError,
     LLMResult,
     Provider,
@@ -40,9 +42,12 @@ from search.agent.contracts import (
 from search.agent.llm import cost_rub
 from search.agent.parse import parse_task, provider_identity
 from search.agent.profiles import apply_profile, load_profiles, profile_bias
+from search.agent.route import _EXCLUSION, Route, _Names, route
 from search.agent.tools import CatalogTools, vendor_matches
-from search.agent.verify import verify
+from search.agent.verify import _excluded_brand, verify
 from search.models import Product
+from search.normalize import normalize
+from search.rank import search as rules_search
 
 # The whole request: after it no round and no LLM call starts.
 WALL_BUDGET_S = 4.0
@@ -149,6 +154,11 @@ class _Meter:
         with self._lock:
             if self._open:
                 self._failures.append((phase, message))
+
+    def answered(self, phase: str) -> bool:
+        """Whether a call of this phase returned a result that counts."""
+        with self._lock:
+            return any(name == phase for name, _ in self._results)
 
     def close(self) -> tuple[list[tuple[str, LLMResult]], list[tuple[str, str]]]:
         """Stop counting and return the (phase, result) and (phase, failure) lists."""
@@ -755,6 +765,8 @@ def _economics(results: list[LLMResult], notes: list[str]) -> dict[str, Any]:
     prices = (
         os.environ.get("SEARCH_LLM_PRICE_IN_RUB_PER_1K", "0"),
         os.environ.get("SEARCH_LLM_PRICE_OUT_RUB_PER_1K", "0"),
+        # Unset: the provider's cached input tokens cost the input price.
+        os.environ.get("SEARCH_LLM_PRICE_CACHED_RUB_PER_1K") or None,
     )
     try:
         cost = sum(cost_rub(result, *prices) for result in results)
@@ -767,7 +779,290 @@ def _economics(results: list[LLMResult], notes: list[str]) -> dict[str, Any]:
         "completion_tokens": sum(result.completion_tokens for result in results),
         "cost_rub": float(cost),
         "cache_hits": sum(1 for result in results if result.cached),
+        "cached_tokens": sum(result.cached_tokens for result in results),
     }
+
+
+def _rules_answer(
+    query: str,
+    products: Sequence[Product],
+    record: TaskRecord,
+    *,
+    index_dir: str | Path | None,
+    knowledge_dir: str | Path,
+) -> tuple[dict[str, Any], str | None, float]:
+    """The rules pipeline's response to the query, the text it answered and its time in ms.
+
+    A brand only the rules' parse corrected ('kasperski') leaves the pipeline without a
+    relevant card; the pipeline then answers the vendor the parse recognised.
+    """
+    started = perf_counter()
+    response = rules_search(query, products, index_dir=index_dir, knowledge_dir=knowledge_dir)
+    answered = None
+    if (
+        not any(card.get("relevant") is True for card in response["results"])
+        and not response["understanding"]["entities"]
+        and record.intent == "product"
+        and record.vendors_include
+        and not record.family
+    ):
+        vendor = record.vendors_include[0]
+        corrected = rules_search(
+            vendor, products, index_dir=index_dir, knowledge_dir=knowledge_dir
+        )
+        if any(card.get("relevant") is True for card in corrected["results"]):
+            response, answered = corrected, vendor
+    return response, answered, (perf_counter() - started) * 1000
+
+
+def _rules_card(card: Mapping[str, Any]) -> AgentCard:
+    sku, price = card.get("selected_sku"), card.get("price")
+    status = card.get("constraint_status") or {}
+    return AgentCard(
+        product_key=card["product_key"],
+        role="exact",
+        title=str(card.get("name") or card["product_key"]),
+        selected_sku=str(sku) if sku is not None else None,
+        price=str(price) if price is not None else None,
+        url=card.get("url"),
+        reasons=["Найден правилами: " + str(card.get("explanation") or "").strip()],
+        checks={k: v for k, v in status.items() if v in {"match", "conflict", "unknown"}},
+    )
+
+
+def _rules_floor(
+    run: _Run,
+    response: Mapping[str, Any],
+    decision: Route,
+    *,
+    answered: str | None,
+    latency_ms: float,
+    rules_excluded: Sequence[str] = (),
+    rules_constraints: Constraints | None = None,
+    judged: bool = False,
+) -> None:
+    """The agent never shows fewer relevant cards than the rules, nor loses their product.
+
+    Only what the rules recognised counts, and only their relevant cards nothing in the
+    agent turned down: not an excluded vendor, not rejected by the verifier or vetoed by
+    the judge, not conflicting with a stated constraint. When the agent read nonsense or
+    found nothing, those cards are the answer. Unless the LLM judge answered, an analog
+    card the rules found relevant becomes an exact match and the rules' cards fill the
+    exact places the agent left short. On a simple route, or when the rules named one
+    product, the rules' first card leads.
+    """
+    if not decision.recognised:
+        return
+    asked = normalize(run.record.query)
+    for call in run.tools.calls:
+        held = call.args.get("alternatives") if call.tool == "search_catalog" else None
+        if held and (held.get("context") or held.get("absent")) and (
+            normalize(str(call.args.get("query") or "")) == asked
+        ):
+            # The agent's search of this very query read what the rules recognised as a
+            # condition ('на сервере') or a word of a missing name: not what is asked for.
+            return
+    turned_down = {rejection.product_key for rejection in run.rejected} | run.vetoed.keys()
+    # The agent's own search of this very query found these not relevant.
+    turned_down |= {
+        key
+        for key, item in run.items.items()
+        if item.get("relevant") is False and normalize(str(item.get("found_by") or "")) == asked
+    }
+    # Exclusions either reading resolved: an LLM that read nonsense resolved none.
+    excluded = list(dict.fromkeys([*run.record.vendors_exclude, *rules_excluded]))
+    if "exclusion" in decision.signs and (
+        (not excluded and not response["understanding"]["constraints"].get("excluded_entities"))
+        or _unresolved_exclusion(run.record.query, response, excluded)
+    ):
+        # The query excludes something no reading resolved: the rules' cards may show it.
+        return
+    hard = _hard_constraints(run.record.constraints, rules_constraints)
+    eligible = [
+        card
+        for card in response["results"]
+        if card.get("relevant") is True
+        and card["product_key"] not in turned_down
+        and not any(
+            vendor_matches(str(card.get("vendor") or ""), name, knowledge_dir=run.knowledge_dir)
+            for name in excluded
+        )
+        and not (excluded and _excluded_brand(card, excluded))
+        and "conflict" not in (card.get("constraint_status") or {}).values()
+        and _meets_hard_constraints(card, hard)
+    ][:_MAX_CARDS]
+    if not eligible:
+        return
+    by_key = {card["product_key"]: card for card in eligible}
+    named = {
+        entity.get("product_key")
+        for entity in response["understanding"]["entities"]
+        if entity.get("kind") in {"product", "successor"}
+    }
+    nonsense = run.record.intent == "nonsense"
+    max_exact = _max_exact(run)
+    actions: list[str] = []
+    # After a judge answer, free places stay free of products the judge never saw; only
+    # the product the rules named is never lost.
+    if (nonsense or not run.cards) and not judged:
+        run.cards = [_rules_card(card) for card in eligible]
+        actions.append(
+            ("запрос сочтён бессмысленным" if nonsense else "агент не нашёл подходящих карточек")
+            + ", показаны карточки правил: "
+            + _titles(eligible)
+        )
+    else:
+        if not judged:
+            # A search result the rules found relevant matches the query: no stand-in.
+            confirmed = []
+            for card in run.cards:
+                exact = sum(c.role == "exact" for c in run.cards)
+                if (
+                    card.product_key in by_key
+                    and exact < max_exact
+                    and _confirmable(run, card, product=bool(named))
+                ):
+                    _confirm(card, by_key[card.product_key])
+                    confirmed.append(card)
+            if confirmed:
+                actions.append(
+                    "совпадения правил показаны как совпадения: "
+                    + ", ".join(f"«{card.title}»" for card in confirmed)
+                )
+            shown = {card.product_key for card in run.cards}
+            exact = sum(card.role == "exact" for card in run.cards)
+            fill = [card for card in eligible if card["product_key"] not in shown]
+            fill = fill[: max(min(len(eligible), max_exact) - exact, 0)]
+            if fill:
+                run.cards = [_rules_card(card) for card in fill] + run.cards
+                actions.append("у агента меньше точных совпадений, чем у правил: " + _titles(fill))
+        top = by_key[eligible[0]["product_key"]]
+        first = next((card for card in run.cards if card.role == "exact"), None)
+        if (decision.simple or len(named) == 1) and (
+            first is None or first.product_key != top["product_key"]
+        ):
+            # The rules' first card leads: as the agent shows it, or as the rules do. One
+            # the agent shows with a caveat (a stand-in, an unconfirmed check) keeps it.
+            shown = next((c for c in run.cards if c.product_key == top["product_key"]), None)
+            if (
+                shown is None
+                or shown.role == "exact"
+                or _confirmable(run, shown, product=bool(named))
+            ):
+                if shown is None:
+                    shown = _rules_card(top)
+                else:
+                    run.cards.remove(shown)
+                    _confirm(shown, top)
+                run.cards.insert(0, shown)
+                # The exact places stay limited: the agent's last exact card gives way.
+                exact = [card for card in run.cards if card.role == "exact"]
+                run.cards = [card for card in run.cards if card not in exact[max_exact:]]
+                actions.append(f"первым показан товар, который узнали правила: «{shown.title}»")
+    if not actions:
+        return
+    # Exact matches lead, each group in its order.
+    run.cards = sorted(run.cards, key=lambda card: card.role != "exact")[:_MAX_CARDS]
+    run.tools.calls.append(
+        ToolCall("rules_search", {"query": answered or run.record.query}, len(eligible), latency_ms)
+    )
+    source = f" (правила исправили бренд: «{answered}»)" if answered else ""
+    run.notes.append(f"Страховка правилами{source}: " + "; ".join(actions) + ".")
+
+
+_HARD = ("users", "devices", "duration_months", "os", "license_type", "budget_rub")
+# Words that join excluded names: 'кроме Dr.Web и Kaspersky'.
+_JOINERS = frozenset({"и", "или", "а", "также", "тоже"})
+
+
+def _hard_constraints(*readings: Constraints | None) -> dict[str, Any]:
+    """Every hard constraint either reading of the task carries; the first reading wins."""
+    hard: dict[str, Any] = {}
+    for constraints in readings:
+        for key in _HARD:
+            value = getattr(constraints, key, None) if constraints is not None else None
+            if value is not None and key not in hard:
+                hard[key] = value
+    return hard
+
+
+def _meets_hard_constraints(card: Mapping[str, Any], hard: Mapping[str, Any]) -> bool:
+    """The card's SKU is confirmed to meet every hard constraint; unknown never counts.
+
+    A budget needs a known price within it; any other constraint needs the rules' own
+    check of that SKU to say 'match'.
+    """
+    status = card.get("constraint_status") or {}
+    for key, value in hard.items():
+        if key == "budget_rub":
+            try:
+                price = float(card.get("price"))
+            except (TypeError, ValueError):
+                return False
+            if price > float(value):
+                return False
+        elif status.get(key) != "match":
+            return False
+    return True
+
+
+def _unresolved_exclusion(
+    query: str, response: Mapping[str, Any], excluded: Sequence[str]
+) -> bool:
+    """A word of an exclusion clause that no resolved exclusion explains ('касперыча')."""
+    text = normalize(query)
+    clauses = [text[match.end():] for match in _EXCLUSION.finditer(text)]
+    if not clauses:
+        return False
+    names = [normalize(str(name)) for name in excluded]
+    for entity in response["understanding"]["constraints"].get("excluded_entities") or []:
+        if isinstance(entity, Mapping):
+            names += [normalize(str(entity.get(k) or "")) for k in ("matched", "target")]
+    resolved = _Names([name for name in names if name])
+    return any(
+        word not in _JOINERS
+        and not (_EXCLUSION.fullmatch(word))
+        and not resolved.explain(word)
+        for clause in clauses
+        for word in clause.split()
+    )
+
+
+def _titles(cards: Iterable[Mapping[str, Any]]) -> str:
+    return ", ".join(f"«{card.get('name')}»" for card in cards)
+
+
+_STAND_IN = ("Отличие от запрошенного", "Найден по запросу")
+
+
+def _confirmable(run: _Run, card: AgentCard, *, product: bool) -> bool:
+    """An analog the verifier called so only for want of a named family or category.
+
+    Never one found as another product's analog or a kit item, never one with a
+    requirement its SKU does not confirm. When the rules named a product, never a card
+    shown in its place; when they named a vendor or category, the agent's wording of its
+    search results as stand-ins for the query's words ('каспер') does not hold.
+    """
+    item = run.items.get(card.product_key, {})
+    return (
+        card.role == "analog"
+        and item.get("role_hint") is None
+        and item.get("section") != _KIT_SECTION
+        and all(value == "match" for value in card.checks.values())
+        and not (product and any(reason.startswith(_STAND_IN) for reason in card.reasons))
+    )
+
+
+def _confirm(card: AgentCard, rules: Mapping[str, Any]) -> None:
+    """An agent card the rules found relevant becomes an exact match, said as such."""
+    if card.role == "exact":
+        return
+    card.role = "exact"
+    card.reasons = _rules_card(rules).reasons + [
+        reason
+        for reason in card.reasons
+        if not reason.startswith(("Альтернатива:", *_STAND_IN))
+    ]
 
 
 def _profile_notes(record: TaskRecord, profile: str | None, stated: str | None) -> list[str]:
@@ -832,12 +1127,31 @@ def agent_search(
         raise ValueError(f"unknown synthetic profile: {profile!r}")
     products = list(products)
     wait_s = DETERMINISTIC_TIMEOUT_S if deterministic else None
-    meter = None
-    if provider is not None:
-        meter = _Meter(provider, deadline - _ROUND_MIN_S, wait_s=wait_s)
-    record, meta = parse_task(
-        query, products, knowledge_dir, provider=meter, timeout_s=wait_s or PARSE_TIMEOUT_S
+    timeout_s = wait_s or PARSE_TIMEOUT_S
+    # The router reads the rules only: their record and the rules pipeline's answer.
+    record, meta = parse_task(query, products, knowledge_dir, timeout_s=timeout_s)
+    rules, answered, rules_ms = _rules_answer(
+        query, products, record, index_dir=index_dir, knowledge_dir=knowledge_dir
     )
+    decision = route(query, rules["understanding"], record)
+    floor = {
+        "answered": answered,
+        "latency_ms": rules_ms,
+        "rules_excluded": list(record.vendors_exclude),
+        "rules_constraints": record.constraints,
+    }
+    meter = None
+    if decision.simple:
+        # The rules answer a simple query: no LLM call, whatever provider is connected.
+        meta = {**meta, "fast_path": True}
+        if provider is not None:
+            meta["notes"] = [n for n in meta["notes"] if not n.startswith("LLM не подключена")]
+        record = replace(record, source="rules", confidence=1.0)
+    elif provider is not None:
+        meter = _Meter(provider, deadline - _ROUND_MIN_S, wait_s=wait_s)
+        record, meta = parse_task(
+            query, products, knowledge_dir, provider=meter, timeout_s=timeout_s
+        )
     fast_path = bool(meta["fast_path"])
     notes: list[str] = []
     if deterministic:
@@ -845,6 +1159,7 @@ def agent_search(
             "Детерминированный режим записи и повтора: бюджет времени запроса не действует, "
             "ни раунд, ни LLM-вызов не зависят от времени; задержка измерена."
         )
+    notes.append(decision.note())
     if fast_path:
         notes.append("Быстрый путь: правила уверенно узнали товар, LLM не вызывалась.")
     notes += [str(note) for note in meta["notes"]]
@@ -867,8 +1182,12 @@ def agent_search(
         names = ", ".join(_distinct_vendors(record.vendors_exclude, knowledge_dir))
         notes.append(f"Исключены производители: {names}; их товары отклоняет проверка.")
     if record.intent == "nonsense":
-        notes.append("Запрос не похож на товар, категорию или задачу: карточки не подставлены.")
-        notes.append(_SUGGESTION)
+        _rules_floor(run, rules, decision, **floor)
+        if not run.cards:
+            notes.append(
+                "Запрос не похож на товар, категорию или задачу: карточки не подставлены."
+            )
+            notes.append(_SUGGESTION)
     else:
         if record.intent == "product":
             _product(run, max_rounds)
@@ -901,6 +1220,8 @@ def agent_search(
                     f"{max(left, 0):.1f} с; действуют программные проверки."
                 )
         _drop_vetoed_kit(run, notes)
+        judged = meter is not None and meter.answered("judge")
+        _rules_floor(run, rules, decision, judged=judged, **floor)
         if not run.cards:
             notes.append(
                 "Подходящих товаров не найдено: лучше пустая выдача, чем неподходящие "

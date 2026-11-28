@@ -353,6 +353,8 @@ class AgentTrace:
     cache_hits: int = 0
     latency_ms: float = 0.0
     notes: list[str] = field(default_factory=list)
+    # Prompt tokens the provider served from its own cache, priced at the cached rate.
+    cached_tokens: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

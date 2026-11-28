@@ -20,13 +20,14 @@ def products():
     return parse_feed(project_path("tests/fixtures/feed_sample.xml"))
 
 
-def test_ui_served_with_same_query_toggle_and_license_fields(products, tmp_path):
+def test_ui_served_without_mode_toggle_and_with_license_fields(products, tmp_path):
     with TestClient(create_app(products=products, baseline_dir=tmp_path)) as client:
         page = client.get("/")
         assert page.status_code == 200
-        for fragment in ('value="smart"', 'value="site"', "/app.js", "/style.css"):
+        for fragment in ("/app.js", "/style.css"):
             assert fragment in page.text
-        assert "Наш поиск" in page.text and "Как сейчас на сайте" in page.text
+        assert 'name="mode"' not in page.text
+        assert "Режим поиска" not in page.text and "Как сейчас на сайте" not in page.text
         for asset, content_type in (("/app.js", "javascript"), ("/style.css", "text/css")):
             response = client.get(asset)
             assert response.status_code == 200

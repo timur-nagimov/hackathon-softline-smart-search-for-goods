@@ -5,6 +5,8 @@ No fixture data is shipped in web/, no external HTTP calls and no server is star
 """
 
 import json
+import shutil
+import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -31,7 +33,8 @@ def test_a1_landing_has_accessible_live_search_and_unbuilt_assets():
     assert attrs["query"]["aria-controls"] == "suggestions"
     assert attrs["suggestions"]["role"] == "listbox"
     assert attrs["status"]["aria-live"] == "polite"
-    assert {a["value"] for _, a in document.tags if a.get("name") == "mode"} == {"smart", "site"}
+    assert not any(a.get("name") == "mode" for _, a in document.tags)
+    assert not any(tag == "fieldset" for tag, _ in document.tags)
     for tag, attribute in (("script", "src"), ("link", "href")):
         references = [a[attribute] for t, a in document.tags if t == tag]
         assert references
@@ -50,6 +53,54 @@ def test_a2_assets_keep_fixture_data_out_and_use_safe_dom_and_race_guards():
     assert "AbortController" in script
     assert "synthetic-" not in script
     assert "grid-template-columns:1fr" in (WEB / "style.css").read_text()
+
+
+def test_main_page_node_dom_always_submits_smart_search():
+    from fastapi.testclient import TestClient
+    from test_web_long_query import DOM_TEST, Elements
+
+    from search.api import create_app
+
+    # Reuse the existing Node DOM implementation, with a focused submit scenario.
+    harness = DOM_TEST.split("(async () => {")[0]
+    harness = harness.replace(
+        "calls.push([parsed.pathname, q]);",
+        "assert.equal(parsed.searchParams.has('mode'), false); "
+        "calls.push([parsed.pathname, q]);",
+    ).replace(
+        "querySelector: () => ({value: 'smart'}), querySelectorAll: () => []",
+        "querySelector: () => null, querySelectorAll: () => []",
+    )
+    harness += r"""
+Element.prototype.prepend = function(...nodes) { this.children.unshift(...nodes); };
+(async () => {
+  for (const q of ['astra linux', 'сервер Ω']) {
+    await edit(q); await submit();
+    assert.deepEqual(calls.at(-1), ['/search', q]);
+    assert.ok(nodes.results.querySelectorAll('.card').length >= 4, status.textContent);
+    assert.equal(nodes.understanding.hidden, false);
+    assert.ok(status.textContent.includes('продуктов'));
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+    with TestClient(create_app()) as client:
+        responses = {
+            "/search:" + q: {"status": 200, "body": client.get("/search", params={"q": q}).json()}
+            for q in ("astra linux", "сервер Ω")
+        }
+        html = client.get("/").text
+    assert 'name="mode"' not in html
+    assert "Режим поиска" not in html and "Как сейчас на сайте" not in html
+    node = shutil.which("node")
+    assert node, "Node.js is required for the main-page DOM test"
+    result = subprocess.run(
+        [node, "-e", harness],
+        input=json.dumps({
+            "elements": Elements(html).elements,
+            "script": (WEB / "app.js").read_text(), "responses": responses,
+        }), text=True, capture_output=True, timeout=30,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
 
 
 def synthetic_card(index=0):
@@ -234,28 +285,10 @@ def browser_check():
             )
             expect(first).to_contain_text("Версия: 4.0")
             expect(page.locator("#recommendations")).to_contain_text("Проверьте функции")
-            page.locator('input[value="site"]').check()
-            expect(query).to_have_value("Synthetic запрос")
-            expect(page.locator("#status")).to_contain_text("Выдача сайта недоступна")
-            expect(page.locator("#status")).to_contain_text("2026-11-26")
-            assert calls[-1] == ("Synthetic запрос", "site")
-            query.fill("cached")
+            expect(page.locator('input[name="mode"]')).to_have_count(0)
+            assert calls and all(mode == "smart" for _, mode in calls)
+            query.fill("astra linux")
             query.press("Enter")
-            expect(page.locator("#results .site-observation")).to_have_count(1)
-            observation = page.locator(".site-observation")
-            expect(observation).to_contain_text("не сопоставлено с каталогом")
-            expect(observation.locator("a")).to_have_attribute(
-                "href", "https://example.invalid/original"
-            )
-            assert observation.locator("select, .price").count() == 0
-            assert observation.get_attribute("data-product-key") is None
-            assert page.evaluate("window.pwned") is None
-            expect(page.locator("#status")).to_contain_text("2026-11-26")
-            query.fill("cached-empty")
-            query.press("Enter")
-            expect(page.locator("#status")).to_contain_text("0 наблюдений")
-            assert "недоступна" not in page.locator("#status").inner_text()
-            page.locator('input[value="smart"]').check()
             expect(page.locator("#results .card")).to_have_count(4)
             query.fill("escape")
             expect(page.locator("#suggestions")).to_be_visible()
@@ -297,7 +330,7 @@ def browser_check():
                 json.dumps(
                     {
                         "A1": "keyboard search, 4 safe distinct cards, variants and evidence",
-                        "A2": "stale results/suggestions, unavailable site, errors, 360px layout",
+                        "A2": "stale results/suggestions, smart-only UI, errors, 360px layout",
                         "requests": calls,
                     },
                     ensure_ascii=False,

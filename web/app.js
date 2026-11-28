@@ -344,28 +344,7 @@
     } else selectVariant(null);
     node.append(details, priceBlock, linkSlot); return node;
   }
-  function siteObservation(row) {
-    const node = el('article', undefined, 'card site-observation');
-    node.append(el('h3', row.name), el('p', 'Сохранённое наблюдение выдачи сайта', 'reason'));
-    node.append(el('p', 'Цена, статус предложения, SKU, фото и наличие в снимке не представлены.', 'unavailable'));
-    evidence(node, row);
-    const url = safeURL(row.url);
-    if (url) {
-      const link = el('a', 'Открыть исходную страницу ↗', 'product-link');
-      link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; node.append(link);
-    } else node.append(el('span', 'Ссылка наблюдения недоступна', 'unavailable'));
-    return node;
-  }
-  function renderCards(target, products, seen, site = false, search = null) {
-    if (site) {
-      // Preserve every ordered occurrence, including identical rows. A catalogue
-      // family mapping supplies neither deduplication nor commercial evidence.
-      const group = el('section', undefined, 'result-section'), cards = el('div', undefined, 'cards');
-      group.append(el('h2', 'Сохранённая выдача сайта'), cards);
-      for (const row of products || []) cards.append(siteObservation(row));
-      if (cards.childElementCount) target.append(group);
-      return;
-    }
+  function renderCards(target, products, seen, search = null) {
     const groups = new Map();
     for (const product of products || []) {
       if (!product.product_key || seen.has(product.product_key)) continue;
@@ -394,12 +373,11 @@
     searchController?.abort();
     $('results').replaceChildren(); $('recommendations').replaceChildren(); $('recommendations').hidden = true;
     $('understanding').replaceChildren(); $('understanding').hidden = true; status.className = '';
-    const mode = document.querySelector('input[name="mode"]:checked').value;
     if (selectedCategory && selectedCategory.query !== input.value) selectedCategory = null;
-    const category = mode === 'smart' ? selectedCategory : null;
+    const category = selectedCategory;
     showCategory(category);
     if (!q) { status.textContent = 'Введите запрос для поиска.'; return; }
-    const params = new URLSearchParams({q, mode});
+    const params = new URLSearchParams({q});
     if (category) params.set('category', category.id);
     status.textContent = `Ищем «${q}»…`; searchController = new AbortController();
     try {
@@ -408,22 +386,14 @@
       const data = await response.json();
       if (serial !== searchSerial) return;
       if (category && data.category !== category.id) throw new Error('Сервер не подтвердил выбранную категорию');
-      const baseline = data.baseline;
-      if (mode === 'site' && (!baseline || baseline.status !== 'available')) {
-        status.textContent = `Выдача сайта недоступна: ${baseline?.reason || 'нет подтверждённого сохранённого снимка для этого запроса'}.`;
-        evidence(status, baseline); return;
-      }
       const seen = new Set();
-      const cardSearch = mode === 'smart' ? {...data.understanding, query: q, category: category?.id} : null;
-      renderCards($('results'), data.results, seen, mode === 'site', cardSearch);
+      const cardSearch = {...data.understanding, query: q, category: category?.id};
+      renderCards($('results'), data.results, seen, cardSearch);
       const count = $('results').querySelectorAll('.card').length;
       renderCards($('recommendations'), data.recommendations, seen);
       $('recommendations').hidden = !$('recommendations').childElementCount;
-      status.textContent = mode === 'site'
-        ? `«${data.query || q}» · Сохранённая выдача сайта: ${count} наблюдений`
-        : count ? `«${data.query || q}» · ${count} продуктов` : 'Продукты не найдены. Попробуйте другое название или задачу.';
-      if (baseline) evidence(status, baseline);
-      if (data.understanding && mode === 'smart') {
+      status.textContent = count ? `«${data.query || q}» · ${count} продуктов` : 'Продукты не найдены. Попробуйте другое название или задачу.';
+      if (data.understanding) {
         const u = data.understanding, box = $('understanding'); box.hidden = false;
         box.append(el('p', `Поняли запрос: ${u.normalized || q} · Намерение: ${intents[u.intent] || u.intent || 'не определено'}`));
         // Retrieval identity metadata is not a licence/SKU requirement.
@@ -502,5 +472,4 @@
   });
   input.addEventListener('blur', cancelSuggestions);
   $('search-form').addEventListener('submit', event => { event.preventDefault(); runSearch(); });
-  document.querySelectorAll('input[name="mode"]').forEach(radio => radio.addEventListener('change', runSearch));
 })();

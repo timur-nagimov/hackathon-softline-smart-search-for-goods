@@ -46,9 +46,21 @@ under owner #8135; this artifact must not be presented as a final-main replay.
 Merged-head affected validation: 42 tests passed in 23.10 seconds
 (`test_agent_pitch_replay`, `test_agent_demo_recording`,
 `test_agent_deterministic_replay`); ruff and diff whitespace checks pass.
-The single authorized failfast verbose full check is pending admission after
-the automatic main check. Fresh logs are retained under consumer-owned ignored
-`data/`; no historical timeout log is claimed locally available.
+The single authorized `bash scripts/check.sh -x -v --tb=short` completed with
+exit 0: ruff clean, **10,367 passed**, three existing Starlette deprecation
+warnings, 422.23 seconds. It ran at `1658babf` after owner #8169 raised the
+concurrent memory envelope to 16 GB and lead #8177 admitted it. Start/end
+manifests match all 3,851 tracked file hashes, HEAD and clean worktree status.
+No duplicate full check was started.
+
+Fresh full terminal/replay logs, start/end input manifests, public result
+captures and offline wrapper are committed in
+[`offline-validation.tar.gz`](../knowledge/agent_replay/pitch/validation/offline-validation.tar.gz),
+SHA-256 `4a59211673e286a3082c068656d94926c7973c44ad460308117f054998cdb065`.
+Every archive member was read back and verified against its embedded
+`validation-inventory.json` hashes. No historical timeout log is claimed
+locally available. All original recording JSON bytes remain identical to
+`9416121c`; the evidence archive adds no provider recording or live spend.
 
 UTC recording date: 2026-11-27T22:39:17.430163+00:00; final continuation
 2026-11-27T23:04:00–23:04:16 UTC. Runner R-1001, Codex. Original recording revision

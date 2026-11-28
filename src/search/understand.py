@@ -1394,6 +1394,10 @@ def _disjunction(
         for match in re.finditer(
             rf"\b(?:(?:для|на|for|on|under)\s+)?{_COUNT}\b", part, re.IGNORECASE
         ):
+            # A word boundary also occurs inside 1.5 or 10–20. Do not remove
+            # that suffix and turn an unresolved numeric request into a name.
+            if re.search(r"[.,/⁄+\-−‐‑‒–—―~∼〜]\s*$", part[:match.start(1)]):
+                continue
             outside = part[:match.start()] if prefix else part[match.end():]
             # Only request framing may occur beyond a common count. A name or
             # another condition there makes it a condition of this choice.

@@ -143,6 +143,38 @@ def test_a3_explicit_exclusion_survives_shared_count(client):
     assert [card["product_key"] for card in relevant] == ["group:61968"]
 
 
+@pytest.mark.parametrize("number", [
+    "1.5", "1,5", "1. 5", "10–20", "10 – 20", "10-20", "10—20", "10‑20",
+    "1/2", "1⁄2", "1 ⁄ 2", "1.5–2.5",
+])
+@pytest.mark.parametrize("unit", ["пользователей", "устройств"])
+@pytest.mark.parametrize("prefix", [False, True])
+def test_a3_embedded_numeric_suffixes_keep_whole_query_baseline(
+    client, monkeypatch, number, unit, prefix,
+):
+    query = (f"Для {number} {unit} нужны AnyDesk или TeamViewer" if prefix
+             else f"AnyDesk или TeamViewer для {number} {unit}")
+    actual = lookup(client, query)
+    module = importlib.import_module("search.understand")
+    monkeypatch.setattr(module, "_disjunction", lambda *args: None)
+    baseline = lookup(client, query)
+    assert actual == baseline
+    if prefix:
+        # The existing whole-query parser resolves only the trailing name in
+        # these prefix forms. Preserve it, rather than inventing two choices.
+        assert actual["understanding"]["intent"] == "product"
+        assert identities(actual) == {"group:61968"}
+        assert actual["relevant_count"] == 1
+        assert {card["product_key"] for card in actual["results"] if card["relevant"]} == {
+            "group:61968",
+        }
+    else:
+        assert actual["understanding"]["intent"] == "unknown"
+        assert not identities(actual)
+        assert actual["relevant_count"] == 0
+        assert not any(card["relevant"] for card in actual["results"])
+
+
 def test_a4_retained_dev_comparison_uses_unchanged_frozen_labels(catalogue):
     document = (ROOT / "docs/disjunction-shared-counts.md").read_text()
     evidence = json.loads(document.split("```json\n", 1)[1].split("\n```", 1)[0])

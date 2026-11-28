@@ -43,6 +43,27 @@ different per-choice licence conditions.
 
 ## Frozen DEV comparison
 
+The retained comparison below is the original S-1699 evidence, submitted at
+`5f80ba9e8aa310f5e86ac33099aedb2ae5336cbe`. Its full project check passed 10,139 tests
+in 677.87 seconds. That result is historical and does not validate the later review repair.
+The replacement immutable full-check result is recorded separately against its exact commit
+in the task's progress and resubmission evidence.
+
+Review T-1739 found that a numeric suffix such as `5` in `1.5 пользователей` or `20`
+in `10–20 пользователей` could be removed as a shared integer count. The narrow repair
+checks raw punctuation before the candidate's digits and leaves those requests to the
+existing whole-query parser. It preserves that parser's existing constraints, including
+any version/numeric interpretation, without promoting the request to two exact families.
+The reported suffix forms stay unknown with no relevant cards; the prefix forms already
+resolve only the trailing TeamViewer name in the baseline and retain that exact result.
+The HTTP regression matrix covers dot/comma decimals, spaced punctuation, ASCII and
+Unicode fractions, and multiple range dashes, before and after the disjunction, with
+both users and devices. Existing valid positive count and asymmetric-condition tests remain.
+This changes no general signed-number/count parsing outside shared extraction.
+The frozen DEV population has 18 separator-bearing queries, all slash-name forms without
+count clauses; this guard-only repair therefore does not enter its new numeric branch
+for that population. The original retained response comparison is preserved below.
+
 Both measurements used the same fixture-built SQLite FTS index and ordinary public
 `GET /search?q=...` via FastAPI TestClient, with no products injection, no agent mode,
 no LLM calls and no external network. The baseline is

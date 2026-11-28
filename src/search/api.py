@@ -21,6 +21,7 @@ from search.badges import load_badges, selected_feed_badges
 from search.baseline import default_site_response
 from search.baseline_cache import PUBLIC_CACHE_ERROR_REASON, validate_cached_record
 from search.build import load_products
+from search.catalogue_scope import catalogue_scope
 from search.context import apply_context
 from search.feed import parse_feed
 from search.heap import release_long_lived, settle_long_lived
@@ -244,7 +245,7 @@ def create_app(
         if products is not None:
             snapshot = deepcopy(products)
             index = None
-            label, fixture = "Переданный снимок каталога", False
+            scope, fixture = catalogue_scope(snapshot), False
         elif chosen is not None or (default / "products.json").exists():
             path = project_path(chosen) if chosen is not None else default
             # Pin before loading JSON: the public directory's .current pointer
@@ -260,7 +261,7 @@ def create_app(
                 _validate_fts_index(fts_path)
             else:
                 index = None
-            label, fixture = f"Индекс: {path}", False
+            scope, fixture = catalogue_scope(snapshot, product_file=product_file), False
         else:
             fixture_path = project_path("tests/fixtures/feed_sample.xml")
             snapshot = parse_feed(fixture_path)
@@ -268,9 +269,9 @@ def create_app(
                 with fixture_path.open("rb") as stream:
                     parents = _feed_category_parents(stream)
             index = None
-            label, fixture = "Демонстрационная выборка фида (не полный каталог)", True
+            scope, fixture = catalogue_scope(snapshot, fallback=True), True
         app.state.products = snapshot
-        app.state.catalog = {"label": label, "fixture": fixture, "count": len(snapshot)}
+        app.state.catalog = {**scope, "fixture": fixture, "count": len(snapshot)}
         app.state.by_key = {p.product_key: p for p in snapshot}
         # Reuse the original interpretation when a shopper chooses another licence.
         app.state.query_constraints = {}

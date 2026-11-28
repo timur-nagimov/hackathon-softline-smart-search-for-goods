@@ -90,7 +90,12 @@ def _direct(endpoint, query, products, index, knowledge):
         variant = next(v for v in product.variants if v.sku == card["selected_sku"])
         card["badges"] = load_badges(product, variant, knowledge_dir=knowledge)
     result["catalog"] = {
-        "label": f"Индекс: {index}", "fixture": False, "count": len(products)
+        "label": "Репрезентативная выборка фида (не полный каталог)",
+        "fixture": False,
+        "count": len(products),
+        "source_population": "representative_sample",
+        "source_sha256": hashlib.sha256(FEED.read_bytes()).hexdigest(),
+        "source_scope_evidence": "verified_fixture",
     }
     return result
 

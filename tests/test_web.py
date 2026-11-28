@@ -84,7 +84,7 @@ def test_fixture_fallback_is_labeled_on_page_and_api(tmp_path, monkeypatch):
         api, "project_path", lambda p: tmp_path / "absent" if p == "data/index" else original(p)
     )
     with TestClient(create_app()) as client:
-        assert "Демонстрационная выборка фида" in client.get("/").text
+        assert "Репрезентативная выборка фида (не полный каталог)" in client.get("/").text
         data = client.get("/search", params={"q": "сервер"}).json()
         assert data["catalog"]["fixture"] is True
         assert data["catalog"]["count"] >= 4

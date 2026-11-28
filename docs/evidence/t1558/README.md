@@ -32,3 +32,21 @@ that historical log and manifest are absent locally, not recovered here.
 The baseline revision stays pinned so merging the aliases cannot silently
 change the control data. The intervening main merge changed UI code and its
 test only; search runtime, YAML, fixture and frozen queries remained identical.
+
+The subsequent narrow retained-comparison repair preserves the original digest
+against literal baseline knowledge and pins the current complete digest
+`695e0a5530d1a3f60b3ca4b432ce9888bc0e2c419f448a1c6b912eb32fbcf446`
+after checking exactly the existing 26 changed inputs. Every field is compared.
+Three of those inputs also change category lists as sourced vendor candidates
+replace product guesses; category objects retain their original names/counts:
+
+- `Др`: IDs `327030,5584,3775,650` → `327030,5584,650,3775`.
+- `Касперс` and `Касперск`: IDs
+  `3775,687,171505,3656,650,121467,62564,233731` →
+  `3656,650,3775,687,121467,62564,171505`. The displaced firewall leaf
+  `233731` (Межсетевые экраны, count 2) disappears.
+
+Serial affected check:
+`uv run --offline --no-sync pytest -n 0 -q tests/test_suggest_layout_inner_words.py tests/test_suggest_category_ranking.py`
+passed all 25 tests, one dependency warning, in 16.98 seconds. Ruff passed.
+This is focused repair evidence; it does not make the failed canonical run green.

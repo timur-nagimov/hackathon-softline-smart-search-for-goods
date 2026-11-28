@@ -1383,6 +1383,38 @@ def _disjunction(
     parts = [query[:separator.start()].strip(), query[separator.end():].strip()]
     if not all(parts):
         return None
+    # An order size before both names or after both names scopes over the
+    # complete choice. Keep counts between names local, just like terms/OS.
+    # Work on raw spans so literal separators and fractional terms keep their
+    # guards above, and reuse exactly the count syntax accepted by constraints.
+    shared_counts = {}
+    for side, prefix in ((0, True), (1, False)):
+        part = parts[side]
+        spans = []
+        for match in re.finditer(
+            rf"\b(?:(?:для|на|for|on|under)\s+)?{_COUNT}\b", part, re.IGNORECASE
+        ):
+            # A word boundary also occurs inside 1.5 or 10–20. Do not remove
+            # that suffix and turn an unresolved numeric request into a name.
+            # Slice raw offsets first, then use the parser's numeric NFKC view.
+            numeric_prefix = unicodedata.normalize("NFKC", part[:match.start(1)])
+            if re.search(r"[.,/⁄+\-−‐‑‒–—―~∼〜]\s*$", numeric_prefix):
+                continue
+            outside = part[:match.start()] if prefix else part[match.end():]
+            # Only request framing may occur beyond a common count. A name or
+            # another condition there makes it a condition of this choice.
+            if set(normalize(outside).split()) - _STOP:
+                continue
+            count = {key: value for key, value in _constraints(normalize(match[0])).items()
+                     if key in {"users", "devices"}}
+            if any(key in shared_counts and shared_counts[key] != value
+                   for key, value in count.items()):
+                return None
+            shared_counts.update(count)
+            spans.append(match.span())
+        for start, end in reversed(spans):
+            part = part[:start] + " " + part[end:]
+        parts[side] = part.strip()
     understood = [_understand(part, products, knowledge_dir) for part in parts]
     # A shared category ("Dr.Web или Kaspersky антивирус") keeps its full
     # membership and brand priorities in the ordinary category parser.
@@ -1403,6 +1435,10 @@ def _disjunction(
          and (k != "os" or re.search(_PLATFORM_CLAUSE, normalize(part)))}
         for part, side in zip(parts, understood, strict=True)
     ]
+    if any(key in conditions and conditions[key] != value
+           for conditions in constraints for key, value in shared_counts.items()):
+        return None
+    constraints = [{**shared_counts, **conditions} for conditions in constraints]
     if any(constraints[0][key] != constraints[1][key]
            for key in constraints[0].keys() & constraints[1].keys()):
         return None

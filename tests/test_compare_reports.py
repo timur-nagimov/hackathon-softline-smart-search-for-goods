@@ -12,7 +12,7 @@ import pytest
 
 from search import project_path
 from search.compare_reports import compare_reports, main, render_comparison
-from search.metrics import METRICS
+from search.metrics import METRICS, evaluate
 
 
 @pytest.fixture
@@ -43,6 +43,18 @@ def synthetic_scores(report, value, *, dataset="v1", split="test"):
     return sign(report)
 
 
+def synthetic_missing_website(report):
+    """An explicit missing-evidence scenario, independent of genuine captures."""
+    block = report["quality"]["datasets"]["v1"]["splits"]["test"]
+    block["systems"]["website"] = evaluate(block["cases"], {})
+    for case in block["cases"]:
+        case["systems"]["website"] = {
+            "results": None, "predicted_intent": None, "relevant_count": None,
+            "understanding": None, "failures": [],
+        }
+    return sign(report)
+
+
 def test_genuine_self_comparison_preserves_denominators_and_inputs(report):
     original = copy.deepcopy(report)
     result = compare_reports(report, report)
@@ -54,13 +66,14 @@ def test_genuine_self_comparison_preserves_denominators_and_inputs(report):
             original_block = report["quality"]["datasets"][dataset_name]["splits"][split]
             assert block["population"] == original_block["population"]
             for system_name, metrics in block["systems"].items():
-                for metric in metrics.values():
+                for key, metric in metrics.items():
                     assert metric["denominator_before"] == metric["denominator_after"]
                     expected = 0 if metric["denominator_before"] else None
                     assert metric["delta"] == expected
-                    if system_name == "website":
-                        assert metric["status"] == "unavailable"
-                        assert metric["before"] is metric["after"] is None
+                    actual = original_block["systems"][system_name]["aggregate"][key]
+                    assert metric["before"] == metric["after"] == actual
+                    assert metric["status"] == ("measured" if actual is not None
+                                                else "unavailable")
     text = render_comparison(result)
     for dataset_name in ("v1", "challenge"):
         n = result["datasets"][dataset_name]["test"]["population"]
@@ -270,6 +283,7 @@ def synthetic_unobserved_scores(report, metrics):
 
 @pytest.mark.parametrize("metric", METRICS)
 def test_unobserved_records_cannot_supply_any_metric(report, metric):
+    report = synthetic_missing_website(report)
     after = synthetic_unobserved_scores(copy.deepcopy(report), [metric])
     for before, following in ((report, after), (after, report), (after, after)):
         result = compare_reports(before, following)
@@ -281,7 +295,7 @@ def test_unobserved_records_cannot_supply_any_metric(report, metric):
 
 def test_review_reproduction_cli_rejects_zero_metrics_without_observations(report, tmp_path):
     genuine = project_path("reports/metrics.json")
-    after = synthetic_unobserved_scores(copy.deepcopy(report), METRICS)
+    after = synthetic_unobserved_scores(synthetic_missing_website(copy.deepcopy(report)), METRICS)
     block = after["quality"]["datasets"]["v1"]["splits"]["test"]
     assert all(case["systems"]["website"]["results"] is None for case in block["cases"])
     synthetic = tmp_path / "SYNTHETIC.json"
@@ -311,6 +325,7 @@ def test_observation_flag_requires_boolean(report, flag):
 
 
 def test_observed_flag_cannot_replace_missing_case_evidence(report):
+    report = synthetic_missing_website(report)
     after = copy.deepcopy(report)
     measured = system(after, name="website")
     next(iter(measured["per_query"].values()))["observed"] = True
@@ -321,6 +336,7 @@ def test_observed_flag_cannot_replace_missing_case_evidence(report):
 
 
 def test_observed_empty_website_results_keep_measured_zero(report):
+    report = synthetic_missing_website(report)
     after = copy.deepcopy(report)
     measured = system(after, name="website")
     query_id, record = next((q, r) for q, r in measured["per_query"].items() if r["answerable"])

@@ -6,10 +6,12 @@ import os
 import re
 import subprocess
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from html import unescape
 from pathlib import Path
 
 import pytest
+from lxml import html as html_document
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
@@ -272,24 +274,47 @@ def test_published_pitch_matches_real_reports_and_analytics():
     assert report["quality_sha256"] in pitch and report["quality_sha256"] in html
     challenge = report["quality"]["datasets"]["challenge"]["splits"]["test"]
     intent = challenge["systems"]["engine"]["aggregate"]["intent_accuracy"]
-    assert f"{intent:.6f}" in pitch and "**провал**" in pitch
-    assert split["systems"]["website"]["aggregate"]["counts"]["observed"] == 0
+    outcome = "**пройден**" if intent >= 0.9 else "**провал**"
+    assert f"{intent:.6f}" in pitch and outcome in pitch
+    counts = split["systems"]["website"]["aggregate"]["counts"]
+    assert counts["observed"] == 155 and counts["unavailable"] == 14
     for doc in (pitch, readme):
-        assert "0/169" in doc and "e2db485" in doc and "T-1155/1156/1157" in doc
+        assert f"{counts['observed']}/{counts['queries']}" in doc
+        assert "1d213d3e" in doc and "T-1155/1156/1157" in doc
+    parsed = html_document.fromstring(html)
     for key, count, denominator, unit in (
         ("large_families", 6, 12538, "products"),
         ("unknown_price_variants", 80269, 136040, "variant_rows"),
         ("all_unknown_price_products", 2656, 12538, "products"),
         ("category_anomalies", 5, 12538, "products"),
     ):
-        assert (f"<td>{key}</td><td>{count}</td><td>{denominator}</td>"
-                f"<td>{unit}</td>") in html
+        rows = parsed.get_element_by_id("catalog").xpath(".//tr[td[1]=$key]", key=key)
+        assert len(rows) == 1
+        cells = [cell.text_content() for cell in rows[0].xpath("./td")]
+        assert [int(re.sub(r"\s", "", value)) for value in cells[1:3]] == [count, denominator]
+        assert cells[3] == unit
         assert str(count) in pitch and str(denominator) in pitch
     assert "DEPO Race ST918" in pitch and "DEPO Race ST918" in html
-    for value in ("55771", "404346.8391133385", "63100", "12130405.17",
-                  "24260810.35", "30326012.93", "60652025.87",
-                  "121304051.73"):
-        assert value in pitch and value in html
+    financial = parsed.get_element_by_id("financial")
+    model = next(value for pre in financial.xpath(".//pre")
+                 if (value := json.loads(pre.text_content())).get("kind")
+                 == "financial_scenario_model")
+    assert model["prices"]["known_count"] == 55771
+    assert model["prices"]["mean"] == 404346.8391133385
+    assert model["prices"]["median"] == 63100
+    for value in ("55771", "404346.8391133385", "63100"):
+        assert value in pitch
+    expected_ranges = (("12130405.17", "24260810.35"),
+                       ("30326012.93", "60652025.87"),
+                       ("60652025.87", "121304051.73"))
+    for scenario, expected_range in zip(model["scenarios"], expected_ranges, strict=True):
+        period = scenario["modeled_incremental_revenue"]["period"]
+        for bound, expected in zip(("low", "high"), expected_range, strict=True):
+            amount = Decimal(str(period[bound]))
+            assert amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) == Decimal(expected)
+            assert expected in pitch
+            rubles = amount.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+            assert f"{rubles}₽" in re.sub(r"\s", "", financial.text_content())
     assert "это не средний чек" in pitch
     assert "Модель не доказывает причинный рост" in pitch
     # Dated ledger references must not turn old missing-module observations into current claims.

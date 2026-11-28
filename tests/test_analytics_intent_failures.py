@@ -92,9 +92,18 @@ def test_a1_published_dev_task_zero_of_four_is_visible_without_changing_inputs()
     assert task[6:] == ["0,00", "0 / 4", "4", "0", "1,00"]
     article = next(a for a in doc.xpath("//article[@class='failure']")
                    if "q-4338e0419ce90e66" in a.text_content())
-    assert ["Наш поиск", "task", "product", "Ошибка намерения"] in _table_rows(
+    case = next(case for case in dev["cases"] if case["query_id"] == "q-4338e0419ce90e66")
+    record = dev["systems"]["engine"]["per_query"][case["query_id"]]
+    expected = record["expected_intent"]
+    predicted = case["systems"]["engine"]["predicted_intent"]
+    assert expected == case["intent"] == "task" and predicted and predicted != expected
+    assert record["intent_accuracy"] == 0 and record["observed"] is True
+    assert ["Наш поиск", expected, predicted, "Ошибка намерения"] in _table_rows(
         article, "Ожидаемое намерение")
-    assert ["Наш поиск", "1,00", "1,00", "10", "измерено"] in _table_rows(
+    assert record["hit_at_1"] == record["recall_at_4"] == 1
+    assert ["Наш поиск", f"{record['hit_at_1']:.2f}".replace(".", ","),
+            f"{record['recall_at_4']:.2f}".replace(".", ","),
+            str(record["result_count"]), "измерено"] in _table_rows(
         article, "Hit@1")
     assert metrics == before
     assert source.read_bytes() == source_before

@@ -8,12 +8,15 @@ from statistics import median
 
 import pytest
 from fastapi.testclient import TestClient
+from test_antivirus_brand_spellings import _baseline_knowledge
+from test_suggest_category_ranking import ANTIVIRUS_ADDITIONS, antivirus_expectations
 
 import search.suggest as module
 from search.api import create_app
 from search.bench import SUGGEST_QUERIES, measure
 from search.build import build_index, load_products
 from search.normalize import correct_layout
+from search.price_labels import decimal_price_text
 
 ROOT = Path(__file__).resolve().parents[1]
 PAIRS = (("утвзщште", "endpoint"), ("утвзщ", "endpo"),
@@ -106,18 +109,64 @@ def test_a2_original_script_precedes_layout(built_catalogue, monkeypatch, query)
     assert module.suggest(query, built_catalogue[1])["products"]
 
 
-def test_a3_retained_2395_input_comparison(built_catalogue):
+def test_a3_retained_2395_input_comparison(built_catalogue, tmp_path):
     # Full-payload digest captured from unmodified e837558, including categories.
     with gzip.open(ROOT / "tests/fixtures/suggest_pre_leaf.json.gz", "rt") as stream:
         queries = json.load(stream)["outputs"]
     assert len(queries) == 2395
-    outputs = {q: module.suggest(q, built_catalogue[1]) for q in queries}
-    encoded = json.dumps(outputs, ensure_ascii=False, sort_keys=True,
+    knowledge = _baseline_knowledge(tmp_path)
+    baseline = {q: module.suggest(q, built_catalogue[1], knowledge_dir=knowledge)
+                for q in queries}
+    encoded = json.dumps(baseline, ensure_ascii=False, sort_keys=True,
                          separators=(",", ":")).encode()
     assert hashlib.sha256(encoded).hexdigest() == (
         "4a1239035d5b73351e8aff21fdadc4510af869b70b148fdac02be98ec3226c0c"
     )
-    print("Retained comparison: 2395 inputs; 0 changed full payloads")
+    outputs = {q: module.suggest(q, built_catalogue[1]) for q in queries}
+    changed = {q for q in queries if baseline[q] != outputs[q]}
+    assert changed == set(ANTIVIRUS_ADDITIONS)
+    by_key = {p.product_key: p for p in built_catalogue[1]}
+    for query in changed:
+        before = baseline[query]
+        products = [{k: v for k, v in card.items() if k != "price_label"}
+                    for card in before["products"]]
+        expected_queries, expected_products = antivirus_expectations(
+            query, list(before["queries"]), products, by_key,
+        )
+        for card in expected_products:
+            if card["price"] is None:
+                card["price_label"] = "Цена по запросу"
+            else:
+                currencies = {v.currency for v in by_key[card["product_key"]].variants
+                              if v.url == card["url"] and v.price == card["price"]}
+                assert len(currencies) == 1
+                currency = currencies.pop()
+                suffix = "₽" if currency in {"RUR", "RUB"} else currency
+                card["price_label"] = f"{decimal_price_text(card['price'])} {suffix}"
+        expected_categories = before["categories"]
+        if query == "Др":
+            # Vendor candidates replace product guesses; direct leaves remain first.
+            assert [c["category_id"] for c in expected_categories] == [
+                "327030", "5584", "3775", "650",
+            ]
+            expected_categories = [expected_categories[i] for i in (0, 1, 3, 2)]
+        elif query in {"Касперс", "Касперск"}:
+            # The sourced vendor's selected candidates reorder their own leaves;
+            # the displaced product guess's firewall leaf no longer appears.
+            assert [c["category_id"] for c in expected_categories] == [
+                "3775", "687", "171505", "3656", "650", "121467", "62564", "233731",
+            ]
+            expected_categories = [expected_categories[i] for i in (3, 4, 0, 1, 5, 6, 2)]
+        assert outputs[query] == {
+            **before, "queries": expected_queries, "products": expected_products,
+            "categories": expected_categories,
+        }, query
+    encoded = json.dumps(outputs, ensure_ascii=False, sort_keys=True,
+                         separators=(",", ":")).encode()
+    assert hashlib.sha256(encoded).hexdigest() == (
+        "695e0a5530d1a3f60b3ca4b432ce9888bc0e2c419f448a1c6b912eb32fbcf446"
+    )
+    print("Retained comparison: 2395 inputs; exactly 26 sourced-alias full payload changes")
 
 
 def test_a3_fixture_benchmark_p95(built_catalogue):

@@ -122,6 +122,60 @@ ALLOWED_CHANGES = {
     **dict.fromkeys(TRANSLIT_INNER_MATCHES, "translit"),
 }
 
+# T-1558: exact differential over all 2395 protected inputs against main without
+# our six rows. Prefixes add sourced vendor queries; deletion typos gain evidence.
+# Only Др / Касперс / Касперск replace transliterated product guesses with aliases.
+ANTIVIRUS_ADDITIONS = {
+    **dict.fromkeys(("(Д", "(д", "Д", "д"), (
+        ("drweb-cyrillic", "translit"), ("drweb-russian-name", "alias"))),
+    **dict.fromkeys(("(До", "До", "Док", "Докт", "Докто", "Доктор", "до", "док"), (
+        ("drweb-russian-name", "alias"),)),
+    **dict.fromkeys(("Дктор", "Докор", "Доктр", "Дотор", "октор"), (
+        ("drweb-russian-name", "typo"),)),
+    "Др": (("drweb-cyrillic", "translit"),),
+    **dict.fromkeys(("Ка", "Кас", "Касп", "Каспе", "Каспер", "Касперс", "Касперск", "ка"), (
+        ("kaspersky-russian-name", "translit"), ("kaspersky-genitive", "alias"))),
+}
+ANTIVIRUS_REPLACEMENTS = {
+    "Др": (("group:4062", "5314"), ("group:4069", "5317"),
+           ("group:4115", "228712"), ("group:4143", "228760"),
+           ("group:193420", "231538"), ("group:196438", "332465"),
+           ("group:4092", "356798"), ("group:286521", "356893")),
+    **dict.fromkeys(("Касперс", "Касперск"), (
+        ("group:3655", "3574"), ("group:3667", "3622"),
+        ("group:3707", "3798"), ("group:3723", "3878"),
+        ("group:3804", "4072"), ("group:420525", "4327"),
+        ("group:3935", "4844"), ("group:3953", "4925"))),
+}
+
+
+def antivirus_expectations(query, queries, products, by_key):
+    rows = {row["id"]: row for row in load_knowledge(ROOT / "knowledge")}
+    additions = []
+    explanations = {"alias": "Алиас", "translit": "Транслитерация", "typo": "Исправлена опечатка"}
+    for row_id, mechanism in ANTIVIRUS_ADDITIONS[query]:
+        row = rows[row_id]
+        additions.append({"query": row["source"], "explanation": explanations[mechanism],
+                          "mechanism": mechanism, "sources": [evidence(row)]})
+    if query in ANTIVIRUS_REPLACEMENTS:
+        queries = []
+        products = []
+        for key, sku in ANTIVIRUS_REPLACEMENTS[query]:
+            product = by_key[key]
+            variant = next(v for v in product.variants if v.sku == sku)
+            assert additions[0]["sources"][0]["to"] == "vendor:" + product.vendor
+            products.append({
+                "product_key": key, "name": product.name, "price": variant.price,
+                "url": variant.url, "picture": variant.picture or product.picture,
+            })
+    if query.startswith(("К", "ка")) and query not in ANTIVIRUS_REPLACEMENTS:
+        # Existing каспер slang remains first and owns the unchanged product cards.
+        return queries + additions, products
+    first = additions[0]
+    products = [{**p, **{key: first[key] for key in ("explanation", "mechanism", "sources")}}
+                for p in products]
+    return additions + queries, products
+
 
 def _later_word_starts(name, prefix):
     words = normalize(name).split()
@@ -278,7 +332,8 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
                 assert B2B_ADDITIONS[query][2] == "typo", query
                 assert "typo" not in _mechanisms(after), query
                 displaced_b2b += 1
-            continue
+            if query not in ANTIVIRUS_ADDITIONS:
+                continue
         expected_queries = list(before["queries"])
         expected_products = without_labels(before["products"])
         allowed = INTENDED_ADDITIONS.get(query)
@@ -326,6 +381,10 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
                 assert card["sources"][0]["to"] == "category:cyber-backup"
                 card["sources"] = [evidence(row)]
             b2b_inputs += 1
+        if query in ANTIVIRUS_ADDITIONS:
+            expected_queries, expected_products = antivirus_expectations(
+                query, expected_queries, expected_products, products_by_key,
+            )
         assert after["queries"] == expected_queries, (query, "queries", before, after)
         # The snapshot predates exact price labels. Preserve every other field,
         # including the numeric price and selected SKU URL, without rewriting it.
@@ -351,6 +410,8 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
     assert displaced_b2b == len(set(B2B_ADDITIONS) & set(ALLOWED_CHANGES))
     assert len(B2B_PRODUCT_ADDITIONS) == 4
     assert sum(map(len, B2B_PROVENANCE_UPDATES.values())) == 12
+    assert len(ANTIVIRUS_ADDITIONS) == 26
+    assert set(ANTIVIRUS_ADDITIONS) <= set(pre_leaf_outputs)
 
 
 def test_priced_categories_and_exact_scope_order_with_own_inputs(tmp_path):

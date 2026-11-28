@@ -18,6 +18,9 @@ ALIAS_IDS = {
     "drweb-brand", "drweb-merged", "drweb-cyrillic", "drweb-russian-name",
     "kaspersky-russian-name", "kaspersky-genitive",
 }
+# Actual origin/main after T-1742 merged. Keep its literal bytes as the baseline
+# even after this task merges and origin/main itself contains the new rows.
+BASELINE_REVISION = "929e544e891d5d6d260e8b2a869405e3c0b38450"
 
 
 @pytest.fixture(scope="module")
@@ -130,7 +133,8 @@ def _baseline_knowledge(tmp_path):
     knowledge = tmp_path / "previous-knowledge"
     shutil.copytree(project_path("knowledge"), knowledge)
     baseline = subprocess.check_output(
-        ["git", "show", "origin/main:knowledge/intents.yaml"], cwd=project_path("."),
+        ["git", "show", f"{BASELINE_REVISION}:knowledge/intents.yaml"],
+        cwd=project_path("."),
     )
     current_rows = yaml.safe_load(project_path("knowledge/intents.yaml").read_bytes())["entries"]
     baseline_rows = yaml.safe_load(baseline)["entries"]

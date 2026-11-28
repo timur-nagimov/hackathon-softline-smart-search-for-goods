@@ -460,7 +460,8 @@ def suggest(
                 continue
             corrected = compact(raw)
             terms = vocab.prefix(corrected)
-            if terms:
+            inner = [] if terms else vocab.inner_entries(corrected)
+            if terms or inner:
                 correction = "layout"
                 scope_length = min(scope_length, len(corrected))
                 scope_text = normalize(raw)

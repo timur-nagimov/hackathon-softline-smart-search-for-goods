@@ -10,10 +10,22 @@ from collections.abc import Sequence
 from functools import lru_cache
 from pathlib import Path
 
+from search.buyer_eligibility import (
+    ELIGIBLE,
+    ORDER,
+    PREFERRED,
+    RESTRICTED,
+    BuyerRequest,
+    assess,
+    buyer_request,
+    edition_name,
+    eligibility,
+    sku_evidence,
+)
 from search.families import hardware_family_identity
 from search.knowledge import evidence, load_knowledge
-from search.models import Product, Variant
-from search.normalize import compact, lemmas, normalize
+from search.models import Product, QueryUnderstanding, Variant
+from search.normalize import compact, correct_layout, lemmas, normalize, transliterate
 from search.router_scope import router_evidence
 from search.understand import is_excluded, positive_query, understand
 
@@ -423,8 +435,9 @@ def _offer_role_matches(requested: frozenset[str], roles: frozenset[str]) -> boo
 
 
 def _select_variants(
-    product: Product, constraints: dict, query: str = ""
+    product: Product, constraints: dict, query: str = "", buyer: BuyerRequest | None = None
 ) -> tuple[list[Variant], dict]:
+    """Order SKUs; with a buyer, licences that buyer may use precede restricted editions."""
     evaluated = [(v, _constraint_status(v, constraints)) for v in product.variants]
     offers = {
         v.sku: _software_offer_evidence(v.name, _values(v, r"тип лиценз|license type|тип поставки"))
@@ -453,8 +466,11 @@ def _select_variants(
             role_order = int(not _offer_role_matches(requested, roles))
         elif prefer_base:
             role_order = 0 if base else 2 if roles else 1
+        # Who may buy the licence outranks seat, term and commerce, never the identity.
+        buyer_order = ORDER[eligibility(sku_evidence(variant, product), buyer)] if buyer else 1
         return (
             identity_conflicts,
+            buyer_order,
             conflicts,
             unknown,
             _offer_role_matches(excluded, roles),
@@ -548,6 +564,109 @@ def _configuration_match(product: Product, sku: str | None, query: str) -> int:
     return mentioned(requested) - mentioned(negated)
 
 
+def _buyer_reading(
+    query: str,
+    products: Sequence[Product],
+    knowledge_dir: str | Path,
+    buyer: BuyerRequest,
+    understanding: QueryUnderstanding,
+) -> tuple[QueryUnderstanding, str]:
+    """Read the identity without the words naming the buyer ('для вуза', 'для ООО').
+
+    Those words say who buys, not which product. The identity read without them is
+    adopted only when the original reading found no product and the re-read finds it.
+    A special buyer also needs its own edition among the products found, so an absent
+    edition stays absent ('МойОфис для вуза'). A commercial buyer needs a SKU it may buy,
+    and its phrase must not be part of a catalogue name: 'для дома и бизнеса' names the
+    Home & Business edition. Ordering by eligibility is unchanged either way.
+    """
+    commercial = buyer.explicit and not buyer.special_edition
+    if not (buyer.special_edition or commercial) or not normalize(buyer.residual) or (
+        understanding.entities and not understanding.constraints.get("unavailable_identity")
+    ):
+        return understanding, query
+    if commercial:
+        phrases = [phrase.casefold().replace("ё", "е") for phrase in buyer.phrases]
+        if any(
+            phrase in product.name.casefold().replace("ё", "е")
+            for product in products for phrase in phrases
+        ):
+            return understanding, query
+    reduced = understand(buyer.residual, products, knowledge_dir)
+    if reduced.constraints.get("unavailable_identity"):
+        # The product is absent with or without the buyer words: keep the original reading.
+        return understanding, query
+    if reduced.entities:
+        keys = _resolved_entities(products, reduced.entities)
+        candidates = [p for p in products if p.product_key in keys]
+    else:
+        tokens = _words(normalize(buyer.residual)) - _STOP
+        candidates = [
+            p for p in products
+            if tokens and max(
+                len(tokens & _words(field)) / len(tokens)
+                for field in (p.name, p.vendor, " ".join(p.category_path), p.description)
+            ) >= 0.6
+        ]
+    wanted = {PREFERRED, ELIGIBLE} if commercial else {PREFERRED}
+    if not any(
+        eligibility(sku_evidence(v, p), buyer) in wanted for p in candidates for v in p.variants
+    ):
+        return understanding, query
+    reduced.normalized = understanding.normalized
+    return reduced, buyer.residual
+
+
+def _name_forms(text: str) -> frozenset[str]:
+    words = _words(normalize(text))
+    return words | {transliterate(word) for word in words}
+
+
+def _named_editions(
+    cards: Sequence[dict], query: str, understanding: QueryUnderstanding, buyer: BuyerRequest
+) -> set[str]:
+    """Restricted products whose own edition the query names, for the assumed buyer only.
+
+    SPEC §0's commercial buyer is an assumption; a product or edition the query names is
+    what the person asked for. A restricted card keeps its place when its name, without
+    buyer phrases and licence terms, carries a query word (as typed, layout-corrected or
+    transliterated) that no eligible relevant card of its identity tier carries. Category,
+    constraint and stop words are not edition evidence. Explicit buyers stay strict.
+    """
+    if buyer.explicit:
+        return set()
+    restricted = [
+        card for card in cards
+        if card["relevant"] and card["buyer_eligibility"]["status"] == RESTRICTED
+    ]
+    if not restricted:
+        return set()
+    generic = set(_STOP)
+    for entity in understanding.entities:
+        generic |= _name_forms(entity.get("matched") or "")
+    for value in understanding.constraints.values():
+        generic |= _name_forms(" ".join(map(str, value)) if isinstance(value, list) else str(value))
+    requested = {
+        word
+        for text in (query, *(correct_layout(query, d) for d in ("ru_to_en", "en_to_ru")))
+        for word in _name_forms(text)
+        if len(word) > 2 and not word.isdigit() and word not in generic
+    }
+    eligible: dict[float, set[str]] = {}
+    for card in cards:
+        if card["relevant"] and card["buyer_eligibility"]["status"] != RESTRICTED:
+            tier = eligible.setdefault(card["score_components"]["identity"], set())
+            tier |= _name_forms(edition_name(card["name"]))
+    return {
+        card["product_key"]
+        for card in restricted
+        if requested & (
+            _name_forms(edition_name(card["name"]))
+            - eligible.get(card["score_components"]["identity"], set())
+        )
+    }
+
+
 def search(
     query: str,
     products: Sequence[Product],
@@ -557,7 +676,11 @@ def search(
 ) -> dict:
     """Return unique real cards; relevance is established before fallback padding."""
     products = list({p.product_key: p for p in products}.values())
-    understanding = understand(query, products, knowledge_dir)
+    # SPEC §0: without buyer words the buyer is a commercial legal entity.
+    buyer = buyer_request(query)
+    understanding, interpreted = _buyer_reading(
+        query, products, knowledge_dir, buyer, understand(query, products, knowledge_dir)
+    )
     # The sourced catalogue vocabulary identifies preferred storefront products.
     # Use those documented group identities within broad vendor/family scopes;
     # proposed vocabulary is not evidence of merchandising preference.
@@ -569,7 +692,7 @@ def search(
         and row["evidence_status"] == "catalog_documented"
     }
     exclusions = understanding.constraints.get("excluded_entities", [])
-    retrieval_query = positive_query(query, exclusions)
+    retrieval_query = positive_query(interpreted, exclusions)
     normalized = normalize(retrieval_query)
     unavailable_identity = understanding.constraints.get("unavailable_identity")
     # Identity metadata gates retrieval; it is not unknown purchased-SKU evidence.
@@ -707,7 +830,7 @@ def search(
             if unavailable_identity:
                 reason += f" Запрошенный продукт «{unavailable_identity}» в каталоге не найден."
         variants, status = (
-            _select_variants(product, constraints, retrieval_query)
+            _select_variants(product, constraints, retrieval_query, buyer)
             if relevant
             else (
                 sorted(
@@ -775,6 +898,18 @@ def search(
                 )
                 if "conflict" in status.values():
                     section = "Требует проверки ограничений"
+            # Order and label editions by who may buy them; never drop a matched product.
+            # Both bounds stay below the gap between identity tiers.
+            buyer_verdict = assess(selected, product, buyer)
+            if buyer_verdict["status"] == PREFERRED:
+                components["buyer_eligibility"] = 500.0
+                reason += " " + buyer_verdict["note"]
+            elif buyer_verdict["status"] == RESTRICTED:
+                # The explanation's ordering clause is settled by _named_editions below.
+                components["buyer_eligibility"] = -1000.0
+                reason += " " + buyer_verdict["note"]
+        else:
+            buyer_verdict = None
         # The fallback policy also favours purchasable, priced catalogue entries.
         # It is deterministic availability curation, never a sales-popularity score.
         components["availability"] = 2.0 if selected and selected.available else 0.0
@@ -806,6 +941,7 @@ def search(
                     "price": selected.price if selected else None,
                     "url": selected.url if selected else None,
                     "picture": (selected.picture if selected else None) or product.picture,
+                    "buyer_eligibility": buyer_verdict,
                     "badges": [],
                     "sources": (
                         understanding.sources + [curated[product.product_key]]
@@ -817,6 +953,21 @@ def search(
                 },
             )
         )
+    named = _named_editions([item[3] for item in scored], retrieval_query, understanding, buyer)
+    for position, (relevant, _, key, card) in enumerate(scored):
+        if not relevant or card["buyer_eligibility"]["status"] != RESTRICTED:
+            continue
+        if key in named:
+            # The restriction stays visible; only the assumed buyer's demotion is lifted.
+            card["score_components"]["buyer_eligibility"] = 0.0
+            card["explanation"] += (
+                " Редакция названа в запросе, поэтому не понижена; "
+                "проверьте, подходит ли покупателю это ограничение."
+            )
+        else:
+            card["explanation"] += " Ранжируется после подходящих покупателю лицензий."
+        card["score"] = sum(card["score_components"].values())
+        scored[position] = (relevant, card["score"], key, card)
     # Prefer the actual functional categories of retrieved products for padding.
     # Raw ancestry informs this fallback only, never semantic server membership.
     anchor_categories = {
@@ -870,6 +1021,14 @@ def search(
     count = max(4, limit) if query else max(0, limit)
     results = [item[3] for item in scored[:count]]
     for card in results:
+        if card["buyer_eligibility"] is None:
+            # Fallback filler is not ranked by buyer, but a restriction is still shown.
+            selected = next(
+                (v for v in card["variants"] if v.sku == card["selected_sku"]), None
+            )
+            card["buyer_eligibility"] = assess(selected, catalog[card["product_key"]], buyer)
+            if card["buyer_eligibility"]["status"] == RESTRICTED:
+                card["explanation"] += " " + card["buyer_eligibility"]["note"]
         card["variants"] = [v.to_dict() for v in card["variants"]]
         if shortage and card["relevant"]:
             card["explanation"] += (
@@ -879,6 +1038,7 @@ def search(
     return {
         "query": query,
         "understanding": understanding.to_dict(),
+        "buyer": buyer.to_dict(),
         "results": results,
         "recommendations": [],
         "relevant_count": sum(item[0] for item in scored),

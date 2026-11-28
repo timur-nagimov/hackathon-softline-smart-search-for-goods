@@ -13,6 +13,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse
+from lxml import etree
 
 from search import project_path
 from search.agent.routes import build_agent_router
@@ -30,6 +31,89 @@ from search.recommend import recommend
 QueryText = Annotated[str, Query(max_length=1000, pattern=r"^[^\x00-\x08\x0b\x0c\x0e-\x1f]*$")]
 
 _RECENT_QUERY_LIMIT = 128
+
+
+def _feed_category_parents(stream):
+    """Read the source taxonomy preceding the offers, without parsing the full catalogue."""
+    parents = {}
+    for _, element in etree.iterparse(
+        stream, events=("end",), tag=("category", "categories"),
+        resolve_entities=False, load_dtd=False, no_network=True,
+    ):
+        if element.tag == "categories":
+            break
+        parents[element.attrib["id"]] = element.get("parentId")
+        element.clear()
+    return parents
+
+
+def _index_category_parents(generation, input_dir):
+    metadata_path = generation / "metadata.json"
+    if not metadata_path.is_file():
+        return {}
+    try:
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(metadata, dict):
+        return {}
+    parents = metadata.get("category_parents")
+    if isinstance(parents, dict):
+        return {key: parent for key, parent in parents.items()
+                if isinstance(parent, str) or parent is None}
+    # Older index generations only pinned their feed's digest. A matching local
+    # feed can supply its taxonomy even when the original build directory has moved.
+    source_hash = metadata.get("source_sha256")
+    if not isinstance(source_hash, str) or len(source_hash) != 64:
+        return {}
+    paths = [input_dir.parent / "feed.xml", project_path("data/feed.xml"),
+             project_path("tests/fixtures/feed_sample.xml")]
+    if isinstance(metadata.get("source"), str):
+        recorded = Path(metadata["source"])
+        if recorded.name.endswith(".xml"):
+            paths.insert(0, input_dir.parent / recorded.name)
+            # The build recorded where its feed lived; the digest below proves it is the same file.
+            if recorded.is_absolute():
+                paths.insert(0, recorded)
+    for path in dict.fromkeys(paths):
+        if path.is_file() and path.stat().st_size == metadata.get("source_bytes"):
+            with path.open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() == source_hash:
+                    stream.seek(0)
+                    return _feed_category_parents(stream)
+    return {}
+
+
+def _category_scopes(products, parents, suggestion_members):
+    """Keep catalogue order and include a product once in each of its categories."""
+    scopes = {}
+    for product in products:
+        seen = set()
+        leaves = product.category_ids
+        group = product.raw_fields.get("group_id")
+        if group in parents:
+            leaves = [*leaves, group]
+        for leaf in leaves:
+            category = leaf
+            while category and category not in seen:
+                seen.add(category)
+                scopes.setdefault(category, []).append(product)
+                category = parents.get(category)
+    # The autocomplete also offers sourced virtual categories, for example complete servers.
+    for category, keys in suggestion_members.items():
+        if category.startswith("category:") and category not in scopes:
+            scopes[category] = [product for product in products if product.product_key in keys]
+    return scopes
+
+
+def _search_products(state, category):
+    if category is None:
+        return state.products
+    if category in state.category_scopes:
+        return state.category_scopes[category]
+    if category in state.category_parents:
+        return []
+    raise HTTPException(422, "Неизвестная категория каталога")
 
 
 def _validate_fts_index(path: Path) -> None:
@@ -141,6 +225,7 @@ def create_app(
     baseline_dir: str | Path | None = None,
     web_root: str | Path = "web",
     context_profiles_path: str | Path = "data/demo_context_profiles.json",
+    category_parents: dict[str, str | None] | None = None,
 ) -> FastAPI:
     """Load once; explicit broken index choices fail instead of silently falling back."""
     knowledge = project_path(knowledge_dir)
@@ -152,10 +237,11 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app):
         from search.rank import search
-        from search.suggest import clear_cache, suggest
+        from search.suggest import _vocabulary, clear_cache, suggest
 
         chosen = index_dir if index_dir is not None else os.environ.get("SEARCH_INDEX_DIR")
         default = project_path("data/index")
+        parents = dict(category_parents or {})
         if products is not None:
             snapshot = deepcopy(products)
             index = None
@@ -167,6 +253,8 @@ def create_app(
             product_file = (path / "products.json" if path.is_dir() else path).resolve(strict=True)
             snapshot = load_products(product_file)
             index = product_file.parent
+            if category_parents is None:
+                parents = _index_category_parents(index, path if path.is_dir() else path.parent)
             # A JSON export is a supported snapshot; FTS is optional for in-memory rank.
             fts_path = index / "search.sqlite3"
             if fts_path.exists() or fts_path.is_symlink():
@@ -175,7 +263,11 @@ def create_app(
                 index = None
             scope, fixture = catalogue_scope(snapshot, product_file=product_file), False
         else:
-            snapshot = parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+            fixture_path = project_path("tests/fixtures/feed_sample.xml")
+            snapshot = parse_feed(fixture_path)
+            if category_parents is None:
+                with fixture_path.open("rb") as stream:
+                    parents = _feed_category_parents(stream)
             index = None
             scope, fixture = catalogue_scope(snapshot, fallback=True), True
         app.state.products = snapshot
@@ -206,6 +298,10 @@ def create_app(
         except (OSError, UnicodeError, ValueError):
             app.state.context_profiles_error = True
         suggest("а", snapshot, knowledge_dir=knowledge)
+        app.state.category_scopes = _category_scopes(
+            snapshot, parents, _vocabulary(snapshot, knowledge).category_members
+        )
+        app.state.category_parents = parents
         try:
             yield
         finally:
@@ -257,6 +353,7 @@ def create_app(
         q: QueryText = "",
         mode: Literal["smart", "site"] = "smart",
         context: QueryText | None = None,
+        category: QueryText | None = None,
     ):
         state = request.app.state
         profile = None
@@ -269,19 +366,25 @@ def create_app(
             if profile is None:
                 raise HTTPException(404, "Неизвестный демонстрационный профиль")
         if mode == "site":
+            if category is not None:
+                raise HTTPException(400, "Фильтр категории доступен только в умном поиске")
             if explicit_baseline:
                 return _site_response(q, baseline)
             return default_site_response(q, state.products)
-        response = state.search(q, state.products, index_dir=state.index, knowledge_dir=knowledge)
+        candidates = _search_products(state, category)
+        response = state.search(q, candidates, index_dir=state.index, knowledge_dir=knowledge)
+        if category is not None:
+            response["category"] = category
         recent = state.query_constraints
+        cache_key = q if category is None else (q, category)
         with state.constraints_lock:
-            recent.pop(q, None)
-            recent[q] = deepcopy(response["understanding"]["constraints"])
+            recent.pop(cache_key, None)
+            recent[cache_key] = deepcopy(response["understanding"]["constraints"])
             if len(recent) > _RECENT_QUERY_LIMIT:
                 del recent[next(iter(recent))]
         matched = [card["product_key"] for card in response["results"] if card.get("relevant")]
         if not response.get("recommendations"):
-            response["recommendations"] = recommend(q, state.products, matched, knowledge)
+            response["recommendations"] = recommend(q, candidates, matched, knowledge)
         for card in response["results"]:
             product = state.by_key.get(card["product_key"])
             variant = (
@@ -294,7 +397,7 @@ def create_app(
         response["catalog"] = state.catalog
         if profile is not None:
             try:
-                response = apply_context(response, state.products, profile)
+                response = apply_context(response, candidates, profile)
             except ValueError as error:
                 raise HTTPException(
                     503, "Демонстрационный профиль недоступен: некорректные синтетические данные"
@@ -309,7 +412,8 @@ def create_app(
 
     @app.get("/variant-badges")
     def variant_badges_endpoint(
-        request: Request, product_key: QueryText, sku: QueryText, q: QueryText | None = None
+        request: Request, product_key: QueryText, sku: QueryText, q: QueryText | None = None,
+        category: QueryText | None = None,
     ):
         state = request.app.state
         product = state.by_key.get(product_key)
@@ -325,11 +429,13 @@ def create_app(
             from search.rank import _constraint_status
             from search.understand import understand
 
+            candidates = _search_products(state, category)
+            cache_key = q if category is None else (q, category)
             with state.constraints_lock:
-                constraints = state.query_constraints.get(q)
+                constraints = state.query_constraints.get(cache_key)
             if constraints is None:
                 # Direct links and evicted queries use the same interpreter as search.
-                constraints = understand(q, state.products, knowledge).constraints
+                constraints = understand(q, candidates, knowledge).constraints
             sku_constraints = {
                 key: value for key, value in constraints.items() if key != "unavailable_identity"
             }

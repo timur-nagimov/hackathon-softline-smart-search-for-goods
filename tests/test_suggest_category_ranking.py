@@ -12,6 +12,7 @@ from search.api import create_app
 from search.feed import parse_feed
 from search.knowledge import evidence, load_knowledge
 from search.models import Product, Variant
+from search.normalize import compact, normalize, transliterate
 from search.price_labels import decimal_price_text
 from search.suggest import suggest
 
@@ -81,6 +82,70 @@ B2B_PROVENANCE_UPDATES = {
     "Ре": ("group:173614", "group:173615", "group:442025", "group:444870"),
     "ре": ("group:173614", "group:173615", "group:442025", "group:444870"),
 }
+
+
+# T-1683: inputs whose output legitimately changes. The first three groups are
+# disjoint from B2B_ADDITIONS and their old output is the frozen snapshot.
+# Each group is checked by a predicate in test_a2_..., not merely excused.
+# Word-prefix matches: every product now matches the typed prefix at the start of a
+# later word of its name («Бэкап» in «Кибер Бэкап»), replacing a typo/layout guess.
+INNER_WORD_MATCHES = (
+    "(Проф", "(сере", "(серы", "(темн", "(темно", "(темно-", "(темно-с", "-LINK", "-Secure",
+    "Acce", "Acro", "Basi", "Conn", "Conne", "Contr", "Corp", "Corp.", "Desk", "Desktop", "Digi",
+    "Flas", "GO-Gl", "Home", "INFE", "INFER", "InCo", "Inco", "Mana", "OfficeJ", "Pack", "Pent",
+    "Race", "RackS", "Secu", "Secur", "Secure", "Slim", "Softw", "SuperS", "Syst", "Tech",
+    "Techn", "WinF", "WinFo", "WinFor", "WinG", "cart", "contr", "cust", "labe", "pack", "redu",
+    "Атл", "Атла", "Атлас", "Бю", "Бюр", "Инте", "Интер", "Лин", "Нако", "Напр", "Облачны",
+    "Обра", "Операционны", "Опти", "Плас", "Прод", "Продл", "Проф", "Реда", "Сертифиц", "Сред",
+    "Стан", "Стар", "Старт", "Техни", "доку", "дост", "инте", "интер", "корпо", "мани", "напр",
+    "облачны", "обра", "пила", "плат", "подд", "подп", "прод", "разб", "разбо", "реда", "руко",
+    "серверо", "сертифиц", "скла", "сред", "стан", "стри", "техни", "угро", "штри",
+)
+
+# Invented layout fixes removed: the old output was only «Исправлена раскладка» for text
+# whose letters land on punctuation keys («Бэк» → «,'r»); the new one has none.
+INVENTED_LAYOUT_REMOVED = (
+    "Ба", "Би", "Бэ", "Бэк", "ИБ", "КБ", "ПВ-Б", "Х", "Хр", "Хра", "ЭЦ", "Эл", "ба", "бе", "без",
+    "би", "биб", "х", "хр", "хра", "эл", "ю", "юр",
+)
+
+# Transliteration meets a later word of a name («Серви» → Service, «дел» → Dell),
+# adding products or categories; the old products stay.
+TRANSLIT_INNER_MATCHES = (
+    "Серви", "дел", "Касперс", "Касперск",
+)
+
+
+ALLOWED_CHANGES = {
+    **dict.fromkeys(INNER_WORD_MATCHES, "inner"),
+    **dict.fromkeys(INVENTED_LAYOUT_REMOVED, "layout"),
+    **dict.fromkeys(TRANSLIT_INNER_MATCHES, "translit"),
+}
+
+
+def _later_word_starts(name, prefix):
+    words = normalize(name).split()
+    return any("".join(words[i:]).startswith(prefix) for i in range(1, len(words)))
+
+
+def _mechanisms(output):
+    return {item["mechanism"] for group in ("queries", "products") for item in output[group]}
+
+
+def assert_justified_change(query, before, after, catalogue):
+    kind = ALLOWED_CHANGES[query]
+    if kind == "inner":
+        assert after["products"], query
+        assert all(_later_word_starts(p["name"], compact(query)) for p in after["products"]), query
+        assert _mechanisms(before) <= {"typo", "layout", "translit", "exact"}, query
+    elif kind == "layout":
+        assert _mechanisms(before) == {"layout"}, query
+        assert "layout" not in _mechanisms(after), query
+        # The typed letters land on punctuation keys, so no word was meant.
+        assert module._layout_word(query, "ru_to_en") is None, query
+    else:
+        prefix = compact(transliterate(query))
+        assert any(_later_word_starts(p.name, prefix) for p in catalogue), query
 
 
 @pytest.fixture(scope="module")
@@ -198,12 +263,22 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
     assert set(pre_leaf_outputs) <= set(queries)
     protected = 0
     b2b_inputs = 0
+    displaced_b2b = 0
     for query in queries:
         if query not in pre_leaf_outputs:
             continue
         before = pre_leaf_outputs[query]
         protected += 1
         after = suggest(query, catalogue)
+        if query in ALLOWED_CHANGES:
+            assert query not in INTENDED_ADDITIONS
+            assert_justified_change(query, before, after, catalogue)
+            if query in B2B_ADDITIONS:
+                # Only a typo guess is displaced, by a real word-prefix match.
+                assert B2B_ADDITIONS[query][2] == "typo", query
+                assert "typo" not in _mechanisms(after), query
+                displaced_b2b += 1
+            continue
         expected_queries = list(before["queries"])
         expected_products = without_labels(before["products"])
         allowed = INTENDED_ADDITIONS.get(query)
@@ -272,7 +347,8 @@ def test_a2_fixture_query_and_product_groups_match_pre_leaf_main(catalogue, pre_
                 expected_label = f"{decimal_price_text(card['price'])} {suffix}"
             assert card["price_label"] == expected_label, (query, card, expected_label)
     assert protected == 2395
-    assert b2b_inputs == len(B2B_ADDITIONS) == 34
+    assert b2b_inputs + displaced_b2b == len(B2B_ADDITIONS) == 34
+    assert displaced_b2b == len(set(B2B_ADDITIONS) & set(ALLOWED_CHANGES))
     assert len(B2B_PRODUCT_ADDITIONS) == 4
     assert sum(map(len, B2B_PROVENANCE_UPDATES.values())) == 12
 

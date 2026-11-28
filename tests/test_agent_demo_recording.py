@@ -494,7 +494,10 @@ class FirstJudgeFails(StubProvider):
 def test_record_stores_the_pass_that_replay_reproduces(
     demo_files, runs, network, monkeypatch, capsys, cut
 ):
-    """A live pass the wall budget cut short is answered again until it runs from the files."""
+    """A live pass a failed call cut short is answered again until it runs from the files.
+
+    The wall budget cuts no pass: record runs the agent in deterministic mode.
+    """
     demo, args, out = demo_files
     seen, before = runs
     judge_min_s = loop.JUDGE_MIN_S
@@ -515,9 +518,10 @@ def test_record_stores_the_pass_that_replay_reproduces(
     assert all(row["usable"] for row in rows)
     first_pass = [row["recording_passes"][0] for row in rows[1:]]
     if cut == "judge-skipped":
-        assert first_pass == [p | {"live_calls": 1, "llm_calls": 1} for p in first_pass]
+        # No judge budget on the first pass skips nothing: parse and judge are live at once.
+        assert first_pass == [p | {"live_calls": 2, "llm_calls": 2} for p in first_pass]
         live = [[p["live_calls"] for p in row["recording_passes"]] for row in rows[1:]]
-        assert live == [[1, 1, 0], [1, 1, 0]]
+        assert live == [[2, 0], [2, 0]]
     else:
         live = [[p["live_calls"] for p in row["recording_passes"]] for row in rows[1:]]
         assert live == [[2, 1, 0], [2, 0]]

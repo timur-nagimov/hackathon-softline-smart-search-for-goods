@@ -447,3 +447,44 @@ def test_agent_docs_have_no_placeholders_switch_or_unqualified_claims():
                       "Экономика эксплуатации"):
         assert criterion in pitch
     assert (ROOT / "knowledge/agent_replay/final_eval").is_dir()
+
+
+def test_agent_markdown_key_figures_equal_json():
+    report = json.loads((ROOT / "reports/agent_metrics.json").read_text())
+    markdown = (ROOT / "reports/agent_metrics.md").read_text()
+    for dataset, systems in agent_systems(report).items():
+        for system, data in systems.items():
+            row = next(line for line in markdown.splitlines()
+                       if line.startswith(f"| {dataset} | {system} |"))
+            cells = [cell.strip() for cell in row.strip("|").split("|")]
+            quality = data["quality"]
+            counts = quality["counts"]
+            assert cells[2] == f"{data['operations']['queries']}/{counts['queries']}"
+            assert cells[3:6] == [f"{quality['hit_at_1']:.6f}", f"{quality['recall_at_4']:.6f}",
+                                  f"{quality['intent_accuracy']:.6f}"]
+            ops = data["operations"]
+            assert cells[8] == f"{ops['cost_per_query_rub']:.6f}"
+            assert cells[9] == f"{ops['fast_path_share'] * 100:.2f}%"
+    spend = report["economics"]["successful_response_spend_rub"]
+    assert f"**{spend:.6f} RUB**" in markdown
+    assert report["economics"]["attempts"] == 199 and report["economics"]["provider_errors"] == 23
+    assert report["economics"]["actual_billed_spend_rub"] is None
+
+
+def test_agent_empty_result_cause_is_stated_from_report():
+    report = json.loads((ROOT / "reports/agent_metrics.json").read_text())
+    agent = report["datasets"]["main"]["splits"]["test"]["systems"]["agent"]
+    empty = [row for row in agent["per_query"].values() if not row["top4"]]
+    nonsense = [row for row in empty if row["predicted_intent"] == "nonsense"]
+    by_llm = [row for row in nonsense if row["trace"]["understood"]["source"] == "llm"]
+    unanswerable = [row for row in nonsense if row["expected_intent"] == "unknown"]
+    assert round(agent["quality"]["empty_rate"], 6) == round(len(empty) / 169, 6)
+    for name in ("README.md", "docs/pitch-agent.md"):
+        text = " ".join((ROOT / name).read_text().split())
+        assert f"{len(empty)} из 169" in text
+        assert f"{agent['quality']['empty_rate']:.6f}" in text
+        assert f"в {len(nonsense)} из них" in text or f"В {len(nonsense)} из них" in text
+        assert f"{len(by_llm)} раз" in text or f"в {len(by_llm)} —" in text
+        assert f"отброшены {len(nonsense) - len(unanswerable)} запросов" in text
+        assert "23 завершились" in text and "не сверен с инвойсом" in text.replace(
+            "сверки с инвойсом нет", "не сверен с инвойсом")

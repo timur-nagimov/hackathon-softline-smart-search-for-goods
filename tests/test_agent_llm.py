@@ -190,8 +190,11 @@ def deadline_call(provider, spec, timeout, inside_async):
 @pytest.mark.parametrize("inside_async", [False, True])
 @pytest.mark.parametrize("spec", [{"cadence": 0.02}, {"cadence": 0.07}, {"header_cadence": 0.04}])
 def test_dripping_body_releases_connection_at_absolute_deadline(
-    deadline_gateway, spec, inside_async
+    warmed_deadline_gateway, spec, inside_async
 ):
+    # Exercise streaming cancellation after first-client imports/setup, as in
+    # the full-budget probe; a cold start can exhaust 300 ms before connecting.
+    deadline_gateway = warmed_deadline_gateway
     provider = live(deadline_gateway)
     baseline = set(threading.enumerate())
     started = time.monotonic()

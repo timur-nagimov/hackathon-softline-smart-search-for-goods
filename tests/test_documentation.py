@@ -320,3 +320,130 @@ def test_published_pitch_matches_real_reports_and_analytics():
     # Dated ledger references must not turn old missing-module observations into current claims.
     assert "T-1140" in readme and "fde8ab3" in readme and "N11–N15" in readme
     assert "26.11.2026 12:03 UTC" in readme
+
+
+AGENT_UNFINISHED = ("T-1696", "T-1658", "T-1676", "T-1682", "T-1685", "T-1688", "T-1699",
+                    "T-1710")
+AGENT_START, AGENT_END = "<!-- agent-metrics:start -->", "<!-- agent-metrics:end -->"
+
+
+def agent_block(markdown):
+    """The two measurement tables copied verbatim from reports/agent_metrics.md."""
+    lines = markdown.splitlines()
+    first = next(i for i, line in enumerate(lines) if line.startswith("| Test set | System"))
+    second = next(i for i, line in enumerate(lines) if line.startswith("| Test set | Attempts"))
+    selected = []
+    for start in (first, second):
+        end = start
+        while end < len(lines) and lines[end].startswith("|"):
+            end += 1
+        selected.extend([*lines[start:end], ""])
+    return "\n".join(selected).rstrip()
+
+
+def refresh_agent_blocks():
+    """Regenerate the agent tables in README and the agent pitch from the report."""
+    block = agent_block((ROOT / "reports/agent_metrics.md").read_text())
+    for name in ("README.md", "docs/pitch-agent.md"):
+        path = ROOT / name
+        head, tail = path.read_text().split(AGENT_START)
+        _, rest = tail.split(AGENT_END)
+        path.write_text(head + AGENT_START + "\n" + block + "\n" + AGENT_END + rest)
+
+
+def agent_systems(report):
+    return {name: {system: report["datasets"][name]["splits"]["test"]["systems"][system]
+                   for system in ("agent", "rules")} for name in ("b2b", "main", "challenge")}
+
+
+def test_agent_tables_equal_final_report():
+    report = json.loads((ROOT / "reports/agent_metrics.json").read_text())
+    block = agent_block((ROOT / "reports/agent_metrics.md").read_text())
+    for name in ("README.md", "docs/pitch-agent.md"):
+        text = (ROOT / name).read_text()
+        assert text.count(AGENT_START + "\n" + block + "\n" + AGENT_END) == 1, name
+    # Every table cell must equal the JSON value, never prose.
+    systems = agent_systems(report)
+    for dataset in systems:
+        for system in ("agent", "rules"):
+            quality = systems[dataset][system]["quality"]
+            row = next(line for line in block.splitlines()
+                       if line.startswith(f"| {dataset} | {system} |"))
+            cells = [cell.strip() for cell in row.strip("|").split("|")]
+            assert cells[3] == f"{quality['hit_at_1']:.6f}"
+            assert cells[4] == f"{quality['recall_at_4']:.6f}"
+            assert cells[5] == f"{quality['intent_accuracy']:.6f}"
+
+
+def test_agent_prose_numbers_come_from_report_and_keep_failures():
+    report = json.loads((ROOT / "reports/agent_metrics.json").read_text())
+    readme = (ROOT / "README.md").read_text()
+    pitch = (ROOT / "docs/pitch-agent.md").read_text()
+    systems = agent_systems(report)
+    main_agent = systems["main"]["agent"]["quality"]["hit_at_1"]
+    main_rules = systems["main"]["rules"]["quality"]["hit_at_1"]
+    assert main_agent < 0.95 and main_agent < main_rules
+    assert report["main_page_gate"]["pass_"] is False
+    challenge_agent = systems["challenge"]["agent"]["quality"]["intent_accuracy"]
+    challenge_rules = systems["challenge"]["rules"]["quality"]["intent_accuracy"]
+    spend = report["economics"]["successful_response_spend_rub"]
+    per_query = {name: systems[name]["agent"]["actual_usage_economics"]["cost_per_query_rub"]
+                 for name in systems}
+    rows = {name: systems[name]["agent"]["quality"]["counts"]["queries"] for name in systems}
+    assert abs(sum(per_query[n] * rows[n] for n in systems) - spend) < 1e-6
+    assert sum(rows.values()) == 274
+    for doc in (readme, pitch):
+        for value in (main_agent, main_rules, challenge_agent, challenge_rules):
+            assert f"{value:.6f}" in doc
+        assert f"{spend:.4f} RUB" in doc
+        for value in per_query.values():
+            assert f"{value:.6f}" in doc
+        assert "хуже правил" in doc and "остаются на правилах" in doc.replace("**", "")
+        assert "indeterminate" in doc
+        assert "не вошёл в заморозку" in doc or "не попал в заморозку" in doc
+        for task in AGENT_UNFINISHED:
+            assert task in doc
+        assert "78f491ec" in doc
+    assert report["git_sha"] in readme and report["git_sha"] != ""
+    assert report["unfinished_not_in_main"] == [t for t in AGENT_UNFINISHED if t != "T-1696"]
+    assert report["router"]["included"] is False
+    b2b = systems["b2b"]
+    assert (f"| {b2b['agent']['b2b']['unsuitable_count']} | "
+            f"{b2b['rules']['b2b']['unsuitable_count']} |") in pitch
+    comparison = report["datasets"]["b2b"]["splits"]["test"]["comparison"]
+    assert comparison["status"] == "indeterminate"
+    assert f"{len(comparison['shared_judged_ids'])} общих судимых" in pitch
+    # Modeled monthly cost: explicit assumption times the measured per-query price.
+    for name in per_query:
+        assert f"{15000 * per_query[name]:.0f}" in pitch
+    for name in rows:
+        row = report["datasets"][name]["provider_reliability"]
+        assert f"{row['errors']} из {row['attempts']}" in readme
+        assert f"{row['errors']} из {row['attempts']}" in pitch
+
+
+def test_agent_docs_have_no_placeholders_switch_or_unqualified_claims():
+    readme = (ROOT / "README.md").read_text()
+    pitch = (ROOT / "docs/pitch-agent.md").read_text()
+    search_pitch = (ROOT / "docs/pitch.md").read_text()
+    for path in (ROOT / "docs/pitch-agent.md", ROOT / "docs/pitch.md", ROOT / "README.md"):
+        text = path.read_text()
+        assert "TBD" not in text, path
+        for target in re.findall(r"\]\(([^)]+)\)", text):
+            if "://" not in target:
+                assert (path.parent / target.split("#")[0]).exists(), target
+    for text in (readme, search_pitch, pitch):
+        assert "Как сейчас на сайте" not in text
+        assert "переключить сайт" not in text
+        assert "<50" not in text and "< 50" not in text
+    assert "aliases.yaml#webinar-history-1" in pitch
+    assert "unavailable_no_events" in pitch
+    assert "155 из 169" in pitch
+    assert "ноль карточек" in pitch.lower().replace("**", "")
+    assert "стоит 0 RUB" in pitch and "не доказывает" in pitch
+    assert "Модель (не измерение)" in pitch
+    for criterion in ("Соответствие задаче", "Техническая корректность",
+                      "Потенциал внедрения", "Готовность", "Агентность",
+                      "Экономика эксплуатации"):
+        assert criterion in pitch
+    assert (ROOT / "knowledge/agent_replay/final_eval").is_dir()

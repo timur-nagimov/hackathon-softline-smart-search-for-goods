@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from copy import deepcopy
@@ -298,7 +299,13 @@ def test_published_actual_report_matches_measured_artifacts():
                       if Path(k).name == "products.json"]
     assert product_hashes and all(value in report for value in product_hashes)
     catalogue = metrics["quality"]["catalogue"]
-    assert f"Продуктов: {catalogue['products']}; вариантов: {catalogue['variants']}" in report
+    counts_text = re.search(
+        r"Продуктов: ([\d\s\u202f]+); вариантов: ([\d\s\u202f]+)", doc.text_content()
+    )
+    assert counts_text is not None
+    assert [int(re.sub(r"\s", "", value)) for value in counts_text.groups()] == [
+        catalogue["products"], catalogue["variants"]
+    ]
     cases = {}
     for dataset in metrics["quality"]["datasets"].values():
         for split in dataset["splits"].values():
@@ -306,6 +313,7 @@ def test_published_actual_report_matches_measured_artifacts():
                 cases[case["query_id"]] = (case, split["systems"])
     articles = doc.xpath("//article[@class='failure']")
     assert len(articles) >= 10
+    intent_only_witnesses = 0
     for article in articles:
         text = article.text_content()
         matches = [(case, systems) for qid, (case, systems) in cases.items()
@@ -315,9 +323,32 @@ def test_published_actual_report_matches_measured_artifacts():
         assert article.xpath("./h4")[0].text_content() == case["query"]
         records = [system["per_query"].get(case["query_id"], {})
                    for system in systems.values()]
-        assert any(r.get("observed") is True and r.get("answerable") is True
-                   and (r.get("hit_at_1") == 0 or r.get("recall_at_4") == 0)
-                   for r in records)
+        relevance_failure = any(
+            r.get("observed") is True and r.get("answerable") is True
+            and (r.get("hit_at_1") == 0 or r.get("recall_at_4") == 0) for r in records
+        )
+        intent_failure = any(
+            r.get("observed") is True and r.get("intent_accuracy") == 0
+            and case["systems"][name].get("predicted_intent")
+            for name, measured in systems.items()
+            if (r := measured["per_query"].get(case["query_id"], {}))
+        )
+        assert relevance_failure or intent_failure
+        intent_rows = [
+            [cell.text_content() for cell in row.xpath("./td")]
+            for row in article.xpath(".//table[thead/tr/th='Ожидаемое намерение']/tbody/tr")
+        ]
+        for name, measured in systems.items():
+            record = measured["per_query"][case["query_id"]]
+            if record["observed"] and record["intent_accuracy"] == 0:
+                expected = record["expected_intent"]
+                predicted = case["systems"][name]["predicted_intent"]
+                assert expected and predicted and expected != predicted
+                assert any(row[1:] == [expected, predicted, "Ошибка намерения"]
+                           for row in intent_rows)
+                if name == "engine" and record["hit_at_1"] == record["recall_at_4"] == 1:
+                    intent_only_witnesses += 1
+    assert intent_only_witnesses >= 1
     test = metrics["quality"]["datasets"]["v1"]["splits"]["test"]
     counts = test["systems"]["website"]["aggregate"]["counts"]
     assert f"Покрытие сайта: наблюдалось {counts['observed']} из {counts['queries']}" in report

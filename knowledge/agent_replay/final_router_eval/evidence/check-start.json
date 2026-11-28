@@ -1,0 +1,10 @@
+{
+  "started": "2026-11-28T06:16:53.218570+00:00",
+  "other_full_checks": 1,
+  "other_check": "T-1157 parent70068",
+  "quality_and_routing_finished": true,
+  "own_expected_full_check_gb": 4.3,
+  "other_expected_full_check_gb": 4.3,
+  "runner_envelope_gb": 16,
+  "admission": "Lead #8302 and standing#8254; only one other fullcheck found immediately before start; completed measurement jobs have exited"
+}

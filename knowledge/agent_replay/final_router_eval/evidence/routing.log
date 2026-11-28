@@ -1,0 +1,4 @@
+{"dataset": "main", "split": "dev", "queries": 466, "simple": 435, "complex": 31, "complex_rate": 0.06652360515021459, "signs": {"leftover": 14, "unknown": 14, "task": 3, "count": 1, "duration": 1}}
+{"dataset": "main", "split": "test", "queries": 169, "simple": 159, "complex": 10, "complex_rate": 0.05917159763313609, "signs": {"unknown": 6, "leftover": 3, "task": 1, "count": 1}}
+{"dataset": "b2b", "split": "dev", "queries": 25, "simple": 1, "complex": 24, "complex_rate": 0.96, "signs": {"task": 13, "unknown": 13, "absent": 7, "count": 5, "comparison": 5, "duration": 4, "exclusion": 2, "leftover": 1}}
+{"dataset": "b2b", "split": "test", "queries": 35, "simple": 1, "complex": 34, "complex_rate": 0.9714285714285714, "signs": {"task": 21, "unknown": 17, "exclusion": 9, "absent": 6, "comparison": 5, "leftover": 2, "budget": 1, "duration": 1, "count": 1}}

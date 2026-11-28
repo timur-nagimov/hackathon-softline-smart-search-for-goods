@@ -16,13 +16,33 @@ def load():
 
 def test_a1_same_rows_same_catalogue_main_sha_and_md():
     r = load()
+    raw = json.loads((p.EVIDENCE / "result.json").read_text())
     old = json.loads(Path("reports/agent_metrics.json").read_text())
     assert (
         subprocess.run(["git", "merge-base", "--is-ancestor", "3028cdea", r["git_sha"]]).returncode
         == 0
     )
-    assert not subprocess.check_output(
+    # Historical measured main remains pinned. Later upstream display-only changes
+    # must not be mistaken for worker edits after the required final main merge.
+    assert subprocess.check_output(
         ["git", "diff", r["git_sha"], "--", "src", "data/eval"], text=True
+    ) == subprocess.check_output(
+        ["git", "diff", r["git_sha"], "origin/main", "--", "src", "data/eval"], text=True
+    )
+    assert not subprocess.check_output(
+        [
+            "git",
+            "diff",
+            r["git_sha"],
+            "--",
+            "src/search/agent",
+            "src/search/rank.py",
+            "src/search/understand.py",
+            "src/search/build.py",
+            "src/search/metrics.py",
+            "data/eval",
+        ],
+        text=True,
     )
     for name, n in (("b2b", 35), ("main", 169), ("challenge", 70)):
         d = r["datasets"][name]
@@ -31,6 +51,9 @@ def test_a1_same_rows_same_catalogue_main_sha_and_md():
             old["datasets"][name]["coverage"]["measured_query_ids"]
         )
         for system, result in d["splits"]["test"]["systems"].items():
+            original = raw["datasets"][name]["splits"]["test"]["systems"][system]
+            assert result["per_query"] == original["per_query"]
+            assert result["quality"] == original["quality"]
             assert len(result["per_query"]) == n
             assert all(
                 k in result["quality"] for k in ("hit_at_1", "recall_at_4", "intent_accuracy")
@@ -45,6 +68,8 @@ def test_a1_same_rows_same_catalogue_main_sha_and_md():
         c = d["routing_and_replay"]
         assert c["simple_rows"] + c["complex_rows"] == n
         assert c["answered_rules_rows"] + c["answered_llm_rows"] == n
+        assert c["old_replay_calls"] + c["missing_old_recording_calls"] == c["requested_calls"]
+        assert c["old_replay_rows"] <= n and c["live_attempt_rows"] <= n
     assert r["catalogue"]["verified_full_catalogue"]
     for name in ("feed.xml", "index/products.json", "index/search.sqlite3"):
         assert r["catalogue"]["data_hashes"][name] == old["catalogue"]["data_hashes"][name]
@@ -64,6 +89,8 @@ def test_a2_replay_live_accounting_and_explicit_gate():
         < 1e-8
     )
     for e in events:
+        dataset, qid = e["row"].split("/", 1)
+        assert qid not in r["datasets"][dataset]["routing_and_replay"]["simple_query_ids"]
         if e["source"] == "live":
             assert not (
                 Path("knowledge/agent_replay/final_eval") / (e["request_sha256"] + ".json")
@@ -75,6 +102,9 @@ def test_a2_replay_live_accounting_and_explicit_gate():
         row["agent"] >= row["rules"] for row in gate["per_metric"].values()
     )
     assert len(r["old_empty_recovery"]["old_empty_query_ids"]) == 34
+    assert set(r["old_empty_recovery"]["recovered_through_simple_rules_query_ids"]) <= set(
+        r["old_empty_recovery"]["recovered_query_ids"]
+    )
     assert r["main_page_decision"] in Path("reports/agent_router_metrics.md").read_text()
 
 

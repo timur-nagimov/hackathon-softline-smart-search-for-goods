@@ -474,7 +474,13 @@ def assert_no_kaspersky(result, catalog):
 
 
 @pytest.mark.parametrize(
-    "query", ["антивирус кроме Kaspersky", "антивирус не Kaspersky", "антивирусы, кроме Kaspersky"]
+    "query",
+    [
+        "антивирус кроме Kaspersky",
+        "антивирус не Kaspersky",
+        "антивирусы, кроме Kaspersky",
+        "антивирус без касперского",
+    ],
 )
 def test_the_floor_never_brings_back_an_excluded_vendor(products, catalog, query):
     unfiltered = search("антивирус", products)["results"]
@@ -491,9 +497,9 @@ def test_the_floor_never_brings_back_an_excluded_vendor(products, catalog, query
 
 
 def test_an_exclusion_no_reading_resolved_keeps_the_floor_away(products, catalog):
-    # Neither the rules nor the LLM resolve 'без касперского': whatever it excludes, the
+    # Neither the rules nor the LLM resolve 'кроме касперыча': whatever it excludes, the
     # rules' cards are not shown in its place.
-    query = "антивирус без касперского"
+    query = "антивирус кроме касперыча"
     record, _ = parse_task(query, products)
     assert record.vendors_exclude == []
     assert not search(query, products)["understanding"]["constraints"].get("excluded_entities")

@@ -98,6 +98,26 @@ The full check and submission remain unadmitted while higher-priority work holds
 the shared capacity. This bounded result does not replace the required final
 unfiltered check. No local check or submission remains running.
 
+Attempt T-1682-e2-a8 merged actual main
+`903283d6f5c6f728ad1bebe02bdfc8c9e6210000` cleanly as
+`12a40162f8107a6b9f4b375461c8bb3d6b4b35de`. The complete nine-path task diff
+was reviewed and `git diff --check` passed. Production rank and transport-test
+bytes remain identical to `cbe9421`, preserving verified-fixture scope, CSP base
+411620 and explicit manual 197894/197905 controls. Start/end input revision was
+`12a40162`; the working tree stayed clean throughout the bounded run.
+Lead #7951/#7952/#7956 admitted only serial fixture integration tests:
+995,459,072 bytes residual + 4.3 GB automatic-check reservation + 1 GB bounded
+test reservation = 6,295,459,072 bytes, below 8 GB.
+The same two-suite command above exited 0: **79 passed, 1 existing Starlette
+warning in 31.40 s**. Its terminal summary is retained here; the attempt-local
+log `.agflow/run/t1682-a8-bounded.log` was read and hashed as SHA-256
+`4811459beee122c7079259383befab30c246898fe48e5b84451d684084e7e0ad`.
+Older attempt logs/full-feed files were not recovered in this checkout; their
+hashes and results above are historical records, not locally verified artifacts.
+The final unfiltered check remains unverified: the lead reserves the next full
+slot for T-1558 and has not admitted this task's full check or submission.
+No local test or submission remains running.
+
 `search.rank.search` keeps its public signature and card fields. Its existing
 `_select_variants` accepts an optional query string, while two-argument callers
 remain valid. SKU-local `_software_offer_evidence(title, license_values)` returns

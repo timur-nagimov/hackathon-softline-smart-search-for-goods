@@ -192,7 +192,7 @@ def test_demo_script_forwards_smoke_from_another_directory(
     assert "http://127.0.0.1:8127/" in result.stdout
     assert "GET /search?q=сервер: 200" in result.stdout
     assert "GET /suggest?q=аст: 200" in result.stdout
-    assert f"Индекс: {demo_snapshot}" in result.stdout
+    assert "Снимок каталога: охват источника не подтверждён" in result.stdout
     payloads = [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
     search, suggestions = payloads
     fixture_keys = {row["product_key"] for row in json.loads(demo_snapshot.read_text())}

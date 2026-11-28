@@ -1,6 +1,8 @@
 """Shared order sizes through a fixture-built FTS index and public HTTP routes."""
 
+import hashlib
 import importlib
+import json
 from pathlib import Path
 
 import pytest
@@ -8,6 +10,8 @@ from fastapi.testclient import TestClient
 
 from search.api import create_app
 from search.build import build_index, load_products
+from search.eval import corpus
+from search.metrics import evaluate
 
 ROOT = Path(__file__).resolve().parents[1]
 OFFICE_FAMILIES = ({"group:344604", "group:414853"}, {"group:222227", "group:222293"})
@@ -137,3 +141,29 @@ def test_a3_explicit_exclusion_survives_shared_count(client):
     assert result["understanding"]["constraints"]["excluded_entities"]
     relevant = [card for card in result["results"] if card["relevant"]]
     assert [card["product_key"] for card in relevant] == ["group:61968"]
+
+
+def test_a4_retained_dev_comparison_uses_unchanged_frozen_labels(catalogue):
+    document = (ROOT / "docs/disjunction-shared-counts.md").read_text()
+    evidence = json.loads(document.split("```json\n", 1)[1].split("\n```", 1)[0])
+    rows, info = corpus(ROOT / "data/eval/queries.csv")
+    rows = [row for row in rows if row["split"] == "dev"]
+    assert info["freeze"] == "verified"
+    assert info["csv_sha256"] == evidence["corpus"]["csv_sha256"]
+    assert info["manifest_sha256"] == evidence["corpus"]["manifest_sha256"]
+    for path, digest in evidence["frozen_files_sha256"].items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
+    assert evidence["scope"] == "fixture only; full-source evaluation belongs to T-1155"
+    assert evidence["products"] == len(catalogue[0]) == 348
+    assert len(rows) == len(evidence["outputs"]) == 466
+    assert set(evidence["outputs"]) == {row["query_id"] for row in rows}
+    assert evidence["before_response_sha256"] == evidence["after_response_sha256"]
+    assert set(evidence["before_response_sha256"]) == set(evidence["outputs"])
+    assert evidence["changed_responses"] == []
+    measured = evaluate(rows, evidence["outputs"], products={
+        p.product_key: p.to_dict() for p in catalogue[0]
+    })["aggregate"]
+    assert measured == evidence["before_metrics"] == evidence["after_metrics"]
+    assert measured["denominators"]["hit_at_1"] == 460
+    assert measured["hit_at_1"] == 163 / 460
+    assert measured["recall_at_4"] == 165 / 460

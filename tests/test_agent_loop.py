@@ -685,7 +685,10 @@ def test_judge_rejections_stand_in_every_later_verification(products, roomy):
     "query, record",
     [
         (ASTRA_QUERY, ASTRA_RECORD),
-        ("антивирус", llm_record("category", ["антивирус"], kind="software", category="антивирус")),
+        (
+            "антивирус для офиса",
+            llm_record("category", ["антивирус"], kind="software", category="антивирус"),
+        ),
         (
             "Norton 360 Deluxe",
             llm_record("product", ["Norton 360 Deluxe"], category="антивирус", family="Norton 360"),

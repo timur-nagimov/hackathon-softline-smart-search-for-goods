@@ -101,6 +101,8 @@ def test_a2_vendor_choices_preserve_users_and_report_real_capacity_conflicts(cli
     ("Для 12 устройств нужны AnyDesk или TeamViewer", {"devices": 12}),
     ("AnyDesk / TeamViewer на 6 компьютеров", {"devices": 6}),
     ("For 9 devices AnyDesk or TeamViewer", {"devices": 9}),
+    ("Для １２ устройств нужны AnyDesk или TeamViewer", {"devices": 12}),
+    ("AnyDesk or TeamViewer для １２ пользователей", {"users": 12}),
     ("AnyDesk or TeamViewer for 2024 users", {"users": 2024}),
     ("На 8 пользователей AnyDesk или TeamViewer для 12 устройств",
      {"users": 8, "devices": 12}),
@@ -146,6 +148,7 @@ def test_a3_explicit_exclusion_survives_shared_count(client):
 @pytest.mark.parametrize("number", [
     "1.5", "1,5", "1. 5", "10–20", "10 – 20", "10-20", "10—20", "10‑20",
     "1/2", "1⁄2", "1 ⁄ 2", "1.5–2.5",
+    "1．5", "1，5", "１．５", "1／2", "10－20", "1﹒5", "10﹣20", "⑫．5",
 ])
 @pytest.mark.parametrize("unit", ["пользователей", "устройств"])
 @pytest.mark.parametrize("prefix", [False, True])

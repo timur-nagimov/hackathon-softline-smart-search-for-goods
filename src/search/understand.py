@@ -1396,7 +1396,9 @@ def _disjunction(
         ):
             # A word boundary also occurs inside 1.5 or 10–20. Do not remove
             # that suffix and turn an unresolved numeric request into a name.
-            if re.search(r"[.,/⁄+\-−‐‑‒–—―~∼〜]\s*$", part[:match.start(1)]):
+            # Slice raw offsets first, then use the parser's numeric NFKC view.
+            numeric_prefix = unicodedata.normalize("NFKC", part[:match.start(1)])
+            if re.search(r"[.,/⁄+\-−‐‑‒–—―~∼〜]\s*$", numeric_prefix):
                 continue
             outside = part[:match.start()] if prefix else part[match.end():]
             # Only request framing may occur beyond a common count. A name or

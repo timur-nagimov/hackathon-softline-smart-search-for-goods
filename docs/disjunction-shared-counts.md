@@ -49,6 +49,13 @@ in 677.87 seconds. That result is historical and does not validate the later rev
 The replacement immutable full-check result is recorded separately against its exact commit
 in the task's progress and resubmission evidence.
 
+The next immutable run at `3b8930eb01797f5fa39c38a3c79575dea44c1062` exited zero with
+10,200 tests passed in 410.08 seconds and Ruff clean. Its retained log SHA-256 is
+`6f7126cec5cb6836242af496f0f5509a441f5f4549f899682ff1541ae16becf4`.
+This is also historical: a fullwidth decimal boundary gap was reproduced during that
+run, and the input tree stayed unchanged until its terminal result. The subsequent
+normalization closure requires its own final-tree check; the earlier result is not reused.
+
 Review T-1739 found that a numeric suffix such as `5` in `1.5 пользователей` or `20`
 in `10–20 пользователей` could be removed as a shared integer count. The narrow repair
 checks raw punctuation before the candidate's digits and leaves those requests to the
@@ -60,6 +67,11 @@ The HTTP regression matrix covers dot/comma decimals, spaced punctuation, ASCII 
 Unicode fractions, and multiple range dashes, before and after the disjunction, with
 both users and devices. Existing valid positive count and asymmetric-condition tests remain.
 This changes no general signed-number/count parsing outside shared extraction.
+Equivalent Unicode punctuation is checked with the existing numeric parser's NFKC view.
+The guard slices the raw prefix using the raw match offset before normalization, so
+length-changing Unicode conversions cannot shift its boundary. HTTP controls include
+fullwidth dot/comma/digits/slash/hyphen, small dot/hyphen forms, and a circled numeral
+that expands under NFKC, alongside valid fullwidth integer counts that preserve both choices.
 The frozen DEV population has 18 separator-bearing queries, all slash-name forms without
 count clauses; this guard-only repair therefore does not enter its new numeric branch
 for that population. The original retained response comparison is preserved below.

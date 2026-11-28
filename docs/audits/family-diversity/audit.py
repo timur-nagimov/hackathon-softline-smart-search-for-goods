@@ -7,6 +7,7 @@ the checkout with uv run --offline --no-sync python <this file> --output <path>.
 import argparse
 import hashlib
 import json
+import re
 import xml.etree.ElementTree as ET
 from itertools import combinations
 from pathlib import Path
@@ -131,7 +132,9 @@ def hard_positive_review(query, cards, rows):
                     "крипто про csp 5.0": "22268"}[query]
         ok = groups[0] == expected
         if query == "крипто про csp 5.0":
-            ok &= "версии 5.0" in field(selected[0], "name")
+            ok &= bool(re.search(
+                r"\b(?:CSP|версии)\s+5\.0(?![\w.])", field(selected[0], "name"), re.I
+            ))
         return {"verdict": "supported" if ok else "source-proven-failure",
                 "reason": "Original first-card software group; CSP source title version 5.0",
                 "exact_family_count": 1,

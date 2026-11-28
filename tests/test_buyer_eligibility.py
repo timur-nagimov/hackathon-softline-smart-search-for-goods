@@ -205,13 +205,20 @@ const walk = n => [n, ...n.children.flatMap(walk)];
 def test_eligible_sku_is_selected_inside_a_mixed_product(catalogue):
     products, _, _, offers = catalogue
     backup = next(p for p in products if p.product_key == "group:173614")
-    # Without a buyer the cheapest available SKU is an academic support certificate.
-    assert _select_variants(backup, {})[0][0].sku == "530623"
+    # Base selection precedes price; buyer selection still precedes the offer role.
+    assert _select_variants(backup, {})[0][0].sku == "530606"
     assert source_values(offers["530623"], "Тип организации") == {"Академическая"}
+    for sku in ("530623", "499972"):
+        assert source_values(offers[sku], "Тип лицензии") == {
+            "Техподдержка", "Перекрестное обновление",
+        }
+    assert source_values(offers["530606"], "Тип организации") == {"Академическая"}
+    assert source_values(offers["530606"], "Тип лицензии") == {"Полная версия"}
     card = search("Кибер Бэкап Стандартная редакция", products)["results"][0]
     assert card["product_key"] == "group:173614"
     assert source_values(offers[card["selected_sku"]], "Тип организации") == {"Коммерческая"}
-    assert card["selected_sku"] == "499972"
+    assert card["selected_sku"] == "421471"
+    assert source_values(offers[card["selected_sku"]], "Тип лицензии") == {"Полная версия"}
     # Explicit academic buyers get the academic SKU of the same product.
     academic = search("Кибер Бэкап Стандартная редакция для вуза", products)["results"][0]
     assert academic["product_key"] == "group:173614"

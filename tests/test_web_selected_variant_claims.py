@@ -40,10 +40,12 @@ def test_genuine_version_change_and_return(genuine, monkeypatch):
         response = client.get("/search", params={"q": CSP})
         assert response.status_code == 200
         card = response.json()["results"][0]
-        assert (card["product_key"], card["selected_sku"]) == (CSP_KEY, "197894")
+        assert (card["product_key"], card["selected_sku"]) == (CSP_KEY, "411620")
         assert MATCH_REASON in card["explanation"]
         assert card["constraint_status"] == {"version": "match"}
-        assert (card["price"], card["url"]) == (variants["197894"].price, variants["197894"].url)
+        assert (card["price"], card["url"]) == (variants["411620"].price, variants["411620"].url)
+        assert any(p["name"] == "Тип лицензии" and p["value"] == "Полная версия"
+                   for p in variants["411620"].params)
         assert "4.0" in variants["197905"].name and "5.0" in variants["197894"].name
         before = deepcopy(product)
 

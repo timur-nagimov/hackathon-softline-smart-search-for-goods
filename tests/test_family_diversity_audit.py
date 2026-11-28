@@ -123,7 +123,28 @@ def test_a2_single_exact_family_keeps_identity_ahead_of_diversity(observations, 
     assert response["hard_positive_review"]["exact_family_count"] == 1
     assert all(e["card"]["section"] != "Точное совпадение" for e in response["top4"][1:])
     if query.endswith("5.0"):
-        assert "версии 5.0" in response["top4"][0]["original"]["fields"]["name"][0]
+        title = response["top4"][0]["original"]["fields"]["name"][0]
+        assert "CSP 5.0" in title or "версии 5.0" in title
+
+
+@pytest.mark.parametrize("title,supported", [
+    ("КриптоПро CSP 5.0: годовая лицензия", True),
+    ("КриптоПро CSP версии 5.0, лицензия", True),
+    ("КриптоПро CSP 4.0, лицензия", False),
+    ("КриптоПро CSP 5.01, лицензия", False),
+    ("КриптоПро CSP 5.0.1, лицензия", False),
+    ("КриптоПро CSP, лицензия", False),
+])
+def test_csp_audit_uses_bounded_selected_source_title(observations, title, supported):
+    response = next(r for r in observations["responses"] if r["query"] == "крипто про csp 5.0")
+    rows = deepcopy(TOOL["original_rows"]())
+    cards = [e["card"] for e in response["top4"]]
+    selected = rows[cards[0]["selected_sku"]]
+    selected["fields"]["name"] = [title]
+    # Other fields must never supply the purchased version.
+    selected["fields"]["description"] = ["КриптоПро CSP версии 5.0"]
+    actual = TOOL["hard_positive_review"]("крипто про csp 5.0", cards, rows)
+    assert actual["verdict"] == ("supported" if supported else "source-proven-failure")
 
 
 def test_a2_vendor_and_task_uncertainty_are_separate_from_diversity(observations):

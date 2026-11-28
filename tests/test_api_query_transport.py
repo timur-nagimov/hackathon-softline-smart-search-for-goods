@@ -122,8 +122,8 @@ def test_a1_decodes_once_and_preserves_complete_semantics(transport, endpoint, e
 
 CONTROLS = [
     (
-        "КриптоПро CSP (5.0)", "group:22268", "197894", 1850.0,
-        "https://store.softline.ru/kripto-pro/-197894/", {"version": "5.0"},
+        "КриптоПро CSP (5.0)", "group:22268", "411620", 1850.0,
+        "https://store.softline.ru/kripto-pro/-411620/", {"version": "5.0"},
     ),
     (
         "Microsoft Office 2024 для дома и бизнеса", "group:391338", "473582", 36584.0,
@@ -149,7 +149,9 @@ def test_a2_constrained_controls_keep_source_sku(
     assert float(offer.findtext("price")) == price
     assert offer.findtext("url") == url
     source_text = ElementTree.tostring(offer, encoding="unicode")
-    assert {"197894": "5.0", "473582": "2024", "402265": "12 мес."}[sku] in source_text
+    assert {"411620": "5.0", "473582": "2024", "402265": "12 мес."}[sku] in source_text
+    if sku == "411620":
+        assert offer.findtext("param[@name='Тип лицензии']") == "Полная версия"
     response = _request(client, "/search", query, encoding)
     assert response.status_code == 200
     actual = response.json()

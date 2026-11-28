@@ -169,7 +169,12 @@ def test_genuine_csp_selects_requested_precision_in_memory_and_built_fts(
     assert response["understanding"]["constraints"] == {"version": requested}
     card = response["results"][0]
     assert card["product_key"] == "group:22268"
-    assert card["selected_sku"] == ("197905" if requested == "4.0" else "197894")
+    expected = "365874" if requested == "4.0" else "411620"
+    assert card["selected_sku"] == expected
+    selected = next(v for p in products for v in p.variants if v.sku == expected)
+    assert any(p["name"] == "Тип лицензии" and p["value"] == "Полная версия"
+               for p in selected.params)
+    assert ("4.0" if requested == "4.0" else "5.0") in selected.name
     assert card["variants"][0]["available"]
     assert card["constraint_status"] == {"version": "match"}
     assert "conflict" not in card["explanation"]

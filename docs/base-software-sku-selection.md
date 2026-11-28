@@ -40,6 +40,27 @@ exited normally and left no server running.
 Dedicated regression coverage lives in `tests/test_base_sku_crossgrade_upgrade.py`;
 the existing 58 T-1515 tests also remain required.
 
+The first unfiltered check on code `054fc62` (with documentation-only HEAD
+`6fea15b`) reported 10122 passed and 11 failed in 586.95 seconds. Lead review
+independently verified the raw XML and extended task ownership (#7461/#7462)
+for narrow source-witness updates, retaining the unrelated guards:
+
+| Automatic selection witness | Previous expectation | Source-backed base expectation |
+| --- | --- | --- |
+| CSP 5 / 5.0 | 197894, Обновление | 411620, Полная версия |
+| CSP 4.0 | 197905, Дистрибутив | 365874, Полная версия |
+| Кибер Бэкап, no buyer | 530623, academic support/cross-update | 530606, academic full licence |
+| Кибер Бэкап, default business buyer | 499972, commercial support/cross-update | 421471, commercial full licence |
+
+Version precision/order, exact transport JSON, original XML price/URL, buyer
+eligibility and manual selection of CSP upgrade 197894 / 4.0 SKU 197905 remain
+checked. The audit's CSP arm accepts source-title `CSP 5.0` and `версии 5.0`;
+new controls reject 4.0, 5.01, 5.0.1 and version evidence borrowed from description.
+No archived audit response bytes or unrelated audit arms changed.
+After these source-witness updates, the seven affected/base-selection suites
+passed all 380 tests in 92.93 seconds (one existing Starlette warning). Latest
+main `e837558` merged cleanly before the replacement full check.
+
 `search.rank.search` keeps its public signature and card fields. Its existing
 `_select_variants` accepts an optional query string, while two-argument callers
 remain valid. SKU-local `_software_offer_evidence(title, license_values)` returns

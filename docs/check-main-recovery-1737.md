@@ -150,10 +150,13 @@ The runner's durable read-only journal command above is the source of the
 terminal result. Its log is a **4,096-byte retained tail**, not the complete
 stdout; its beginning cuts through a line. This tail is reproduced below so
 the terminal evidence survives worker artifact cleanup. Raw observer artifacts
-are retained locally under `.git/t1737/`; their hashes identify the exact
-observation used here, not a separately committed public artifact.
+were originally saved under `.git/t1737/`, but did not survive the subsequent
+worker-attempt handoff and are absent from this checkout. The historical hashes
+below identify the observation used here; they do not establish that the raw
+files remain available. This committed record preserves the tail and reported
+sampling metadata; the runner journal remains the authoritative terminal source.
 
-| Local artifact | SHA-256 |
+| Original artifact (not retained in this checkout) | SHA-256 |
 | --- | --- |
 | `current-main-check-tail.log` | `161111606d4304a6c7a9dc34d0663e5f8c5ea8555b22df5b61d4a291c78d5316` |
 | `current-main-journal.json` | `1d6e267d221f131c44ab511eaf2ffbb96894c325dc8e78f5f04719911755b6bd` |

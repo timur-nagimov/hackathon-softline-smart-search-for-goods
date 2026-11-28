@@ -20,6 +20,10 @@ names, selected SKU URLs and prices are checked against the built source snapsho
 | зкщеус | protec | MaxPatrol Endpoint Protection Platform |
 | ыусгк | secur | Same first eight Security products |
 
+All four wrong-layout inputs returned completely empty groups in the unmodified
+base. These newly reachable results come only from valid corrected prefixes of
+later catalogue-name words.
+
 The last two prefixes are new probes. Limits 1, 3 and 8 retain the corrected
 spelling's ordering and identities. Ordinary `endpoint` remains exact;
 `fynbdbhec` still completes `антивирус` with a layout explanation. `бэк` retains
@@ -60,3 +64,12 @@ are excluded. Warmed resolutions are allowed. This is a repeat-call fixture
 regression gate, not evidence of full-catalogue unseen typing latency or of cold
 startup. Existing full-catalogue measurements are documented separately in
 `docs/suggest-full-latency.md`; they were not rerun for this narrow change.
+
+## Final validation
+
+Implementation commit `931cd47b907c855922cd380301722e9188b552d1`:
+affected suggestion/API suites passed 244 tests (three warnings) in 45.72 s.
+After fetching and merging `origin/main` (already incorporated at `e837558`),
+one full `bash scripts/check.sh` passed Ruff and all **10,131 tests**, three
+warnings, in **667.54 s** on 2026-11-28 UTC. The full output is retained locally
+in ignored `data/suggest-layout/check.log`. No tests were weakened or skipped.

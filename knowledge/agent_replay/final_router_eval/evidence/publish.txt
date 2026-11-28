@@ -32,7 +32,7 @@ def render(r):
         "",
         f"Successful live-response usage: **{r['economics']['successful_live_spend_rub']:.6f} RUB**; cap 40 RUB, guard 39 RUB (owner #8214 supersedes the old A2 25 RUB). Error billing and actual invoiced spend are unknown; errors reserve 1 RUB each in the guard.",
         "",
-        "| Test set | System | n | Hit@1 | Recall@4 | Intent | Unsuitable top4 | All-path p50 / p95 ms | Agent-path p50 / p95 ms | Actual RUB/query | Modeled uncached RUB/query |",
+        "| Test set | System | n | Hit@1 | Recall@4 | Intent | Unsuitable top4 | All-path p50 / p95 ms | Agent-path p50 / p95 ms | Actual RUB/query | Modeled repeat-call RUB/query |",
         "|---|---|---:|---:|---:|---:|---|---|---|---:|---:|",
     ]
     for name, d in r["datasets"].items():

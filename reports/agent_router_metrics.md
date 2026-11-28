@@ -13,7 +13,7 @@ Variant (a): default budgets, exact-request replay first; live calls only for mi
 
 Successful live-response usage: **5.090400 RUB**; cap 40 RUB, guard 39 RUB (owner #8214 supersedes the old A2 25 RUB). Error billing and actual invoiced spend are unknown; errors reserve 1 RUB each in the guard.
 
-| Test set | System | n | Hit@1 | Recall@4 | Intent | Unsuitable top4 | All-path p50 / p95 ms | Agent-path p50 / p95 ms | Actual RUB/query | Modeled uncached RUB/query |
+| Test set | System | n | Hit@1 | Recall@4 | Intent | Unsuitable top4 | All-path p50 / p95 ms | Agent-path p50 / p95 ms | Actual RUB/query | Modeled repeat-call RUB/query |
 |---|---|---:|---:|---:|---:|---|---|---|---:|---:|
 | b2b | agent | 35 | 0.275862 | 0.344828 | 0.800000 | 50 | 3760.85 / 14412.93 | 3760.85 / 14412.93 | 0.036394 | 0.323203 |
 | b2b | rules | 35 | 0.275862 | 0.310345 | 0.228571 | 106 | 471.57 / 3817.45 | unavailable / unavailable | 0.000000 | 0.000000 |

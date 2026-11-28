@@ -1,0 +1,83 @@
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+from search.agent.contracts import LLMError, LLMResult
+
+spec = importlib.util.spec_from_file_location("harness", Path(__file__).with_name("run.py"))
+h = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(h)
+
+
+class Fake:
+    name = model = "synthetic"
+    def __init__(self):
+        self.calls = 0
+    def complete_json(self, **kwargs):
+        self.calls += 1
+        return LLMResult({}, "synthetic", 1000, 100, 1, False, 800)
+
+
+def setup(monkeypatch, tmp_path):
+    old, out = tmp_path / "old", tmp_path / "new"
+    old.mkdir()
+    out.mkdir()
+    monkeypatch.setattr(h, "OLD", old)
+    monkeypatch.setattr(h, "OUT", out)
+    monkeypatch.setattr(h, "EVIDENCE", out)
+    return old, out
+
+
+KWARGS = dict(system="Synthetic test", user="another authored input", schema={"type": "object"}, timeout_s=1)
+
+
+def test_guard_and_cached_tariff(monkeypatch, tmp_path):
+    setup(monkeypatch, tmp_path)
+    fake = Fake()
+    p = h.Hybrid(fake)
+    p.complete_json(**KWARGS)
+    assert fake.calls == 1
+    assert p.spent == pytest.approx(.11)
+    p.complete_json(**KWARGS)
+    assert fake.calls == 1 and p.spent == pytest.approx(.11)
+    p.spent = 39
+    with pytest.raises(LLMError, match="budget"):
+        p.complete_json(**{**KWARGS, "user": "a different synthetic input"})
+    assert fake.calls == 1
+
+
+def test_old_exact_hash_is_always_preferred(monkeypatch, tmp_path):
+    old, out = setup(monkeypatch, tmp_path)
+    fake = Fake()
+    h.ReplayProvider(old, inner=fake, record=True).complete_json(**KWARGS)
+    p = h.Hybrid(fake)
+    p.complete_json(**KWARGS)
+    assert fake.calls == 1 and p.spent == 0
+    assert p.events[0]["source"] == "t1711_replay"
+    assert not list(out.glob("?" * 64 + ".json"))
+
+
+def test_missing_offline_preserves_absence(monkeypatch, tmp_path):
+    setup(monkeypatch, tmp_path)
+    p = h.Hybrid()
+    with pytest.raises(LLMError, match="No T-1711"):
+        p.complete_json(**KWARGS)
+    assert json.loads((h.EVIDENCE / "provider-ledger.json").read_text())[0]["source"] == "missing_offline"
+
+
+def test_unknown_failure_reserve(monkeypatch, tmp_path):
+    setup(monkeypatch, tmp_path)
+    class Broken(Fake):
+        def complete_json(self, **kwargs):
+            self.calls += 1
+            raise LLMError("synthetic timeout")
+    fake = Broken()
+    p = h.Hybrid(fake)
+    p.reserved_errors = 38
+    with pytest.raises(LLMError):
+        p.complete_json(**KWARGS)
+    assert fake.calls == 1 and p.reserved_errors == 39
+    with pytest.raises(LLMError, match="budget"):
+        p.complete_json(**KWARGS)
+    assert fake.calls == 1

@@ -1,0 +1,218 @@
+{
+  "request": {
+    "system": "Ты разбираешь поисковые запросы интернет-магазина Softline (store.softline.ru): лицензии ПО, подписки, оборудование и услуги для организаций. Верни только JSON-объект по заданной схеме, без пояснений.\n\nПоля:\n- intent — что нужно покупателю. Проверяй по порядку и бери первое подходящее:\n  1. nonsense — запроса нет: случайные символы, бессмыслица, тема не про покупку ПО, оборудования или услуг.\n  2. comparison — покупатель выбирает между двумя или более названными продуктами, семействами или производителями: «X или Y», «X vs Y», «сравнить X и Y», «что лучше: X или Y».\n  3. product — назван конкретный продукт, семейство или производитель, которого покупатель хочет купить, продлить или заменить, — с опечаткой, редакцией, версией (даже несуществующей), сроком или количеством. «X чем заменить», «аналог X», «альтернатива X», «вместо X» — тоже product, а не comparison: назван один X, выбирать не из чего.\n  4. category — в запросе прямо назван вид товара, но не конкретный продукт: «антивирус», «ноутбук», «сервер», «удалённый доступ», «офисный пакет». Исключения («кроме X», «не X»), количество, ОС, бюджет и назначение («для бухгалтера») не меняют intent: это category. Исключённый производитель не делает запрос product.\n  5. task — описана задача, цель или потребность, а вид товара не назван: «наладить электронный документооборот», «рабочее место бухгалтера». Если вид товара приходится додумывать по цели («защитить», «хранить», «наладить», «перейти», «оснастить»), это task, даже когда подходящая категория очевидна.\n- kind — software (ПО, лицензии, подписки), hardware (оборудование), service (услуги) или null.\n- category — категория каталога по-русски в единственном числе: «антивирус», «ноутбук», «офисный пакет»; null, если не ясно.\n- vendors_include — производители, которых покупатель хочет или сравнивает; иначе [].\n- vendors_exclude — только производители, от которых покупатель отказывается: «кроме X», «не X», «без X», «только не X», «X не предлагать». Такой X никогда не попадает в vendors_include. Продукт, которому ищут замену («X чем заменить», «аналог X», «вместо X», «нужна альтернатива»), и система, с которой переходят («с X на Y»), — не исключения: для них vendors_exclude = []. Без слов отказа («кроме», «не», «без», «исключая») vendors_exclude = [].\n- family — семейство продукта («Kaspersky Endpoint Security»), edition — редакция («Standard», «Pro»), version — версия или год («2021»); иначе null.\n- constraints — только то, что прямо сказано в запросе, остальное null. Числа пиши целыми числами, не строками:\n  users — число пользователей, сотрудников или человек; devices — число компьютеров, ПК, компов, рабочих станций, ноутбуков, устройств или узлов. Без числа в запросе ставь null: «на рабочее место», «на сервер», «для компании» — не количество;\n  duration_months — срок лицензии в месяцах («на год» = 12, «на 2 года» = 24);\n  os — система, на которой будет работать покупаемый продукт («под астру», «для Linux», «на линуксе»). Пиши полностью: «Astra Linux», «Windows», «РЕД ОС», «Linux», «macOS». Если покупают саму ОС, os = null; система, с которой переходят на другую, — не os;\n  license_type — new, только если сказано «новая лицензия»; renewal — «продление», «продлить»; иначе null. Срок («на год») не задаёт тип лицензии;\n  budget_rub — верхняя граница бюджета в рублях («до 50 тыс. руб.» = 50000).\n- segment — gov (госсектор, бюджетное учреждение, импортозамещение), smb (малый бизнес), enterprise (крупная компания) или null, если запрос этого не говорит.\n- search_queries — от 1 до 3 коротких поисковых запросов к каталогу, каждый понятен без исходной фразы. Первый — широкий: вид товара и главное условие («антивирус для Astra Linux»); если ищут замену продукту — вид товара, к которому он относится. Остальные — по одному на подходящего кандидата из каталога («Dr.Web Desktop Security Suite»). Не упоминай в них исключённых производителей и не пиши «кроме», «не», «без».\n\nПримеры (показаны не все поля):\n- «ноутбук не Lenovo для 15 сотрудников с Windows 11» → intent category, category «ноутбук», vendors_exclude [\"Lenovo\"], users 15, os «Windows 11».\n- «Secret Net Studio 8 продление на 3 года на 5 рабочих станций» → intent product, family «Secret Net Studio», version «8», license_type renewal, duration_months 36, devices 5.\n- «ViPNet Client 2050 найдите замену» → intent product, family «ViPNet Client», version «2050», vendors_exclude [].\n- «1С:Бухгалтерия или Контур.Бухгалтерия для ИП» → intent comparison.\n- «подключить сотрудников к Wi-Fi в новом офисе» → intent task: точки доступа не названы.\n- «как приготовить борщ» → intent nonsense.\n\nНе выдумывай продукты и условия, которых нет в запросе. Если не уверен в поле, ставь null или []. Называй категории, производителей и семейства так, как они названы в каталоге ниже, когда они подходят; каталог дан выборкой, и отсутствие названия в ней не значит, что товара нет.\n\nКаталог магазина:\nCatalogue vocabulary sample (not exhaustive); counts are not demand.\ncategories software top: \"Управление бизнесом, CRM/ERP\"; \"Сеть и интернет\"; \"Программы для программирования\"; \"Антивирусы и безопасность\"; \"Программы САПР и ГИС\"; \"Программы для образования и науки\"; \"Программное обеспечение для графики и дизайна\"; \"Мультимедиа\"; \"Программное обеспечение для работы с файлами и дисками\"; \"Системные программы\"; \"Офисные программы\"; \"Операционные системы\"\ncategories software leaf: \"Системы автоматизации\"; \"Обучающие программы\"; \"Программы для разработки ПО\"; \"Программы для защиты информации\"; \"Сетевые утилиты\"; \"Серверное ПО\"; \"Программное обеспечение для работы с документами\"; \"Программы для работы с базами данных\"; \"Программное обеспечение для управления бизнесом\"\ncategories hardware top: \"Компьютерная периферия\"; \"Комплектующие\"; \"Офисная техника\"; \"Сетевое оборудование\"; \"Смартфоны и гаджеты\"; \"Телефония\"; \"Торговое оборудование\"; \"Бытовая техника\"; \"Мебель, товары для офиса\"; \"Аксессуары к компьютерной технике\"; \"Фото-, видео-, аудиотехника\"\ncategories hardware leaf: \"Расходные материалы\"; \"Клавиатуры, мыши, комплекты\"; \"ИБП (Источники бесперебойного питания)\"; \"Коммутаторы\"; \"Принтеры и МФУ\"; \"Сменные батареи для ИБП\"; \"Мониторы\"\nvendors: \"МойОфис\"; \"ООО «Корпоративные системы Плюс\"; \"МТС Линк\"; \"Microsoft Corporation\"; \"RuDesktop\"; \"KWizCom Corporation\"; \"Kaspersky\"; \"Zoho Corporation Pvt. Ltd.\"; \"Astra\"; \"EMS\"; \"Киберпротект\"; \"Aspose Pty Ltd.\"; \"AnyDesk\"; \"Autodesk\"; \"CSoft Development\"; \"NAVITEL\"; \"e-iceblue\"; \"ООО «Экзамен-Медиа\"; \"Red Gate Software\"; \"Ipswitch, Inc.\"; \"iZotope\"; \"Adobe Systems\"; \"Dart Communications\"; \"Eltima Software\"; \"SolarWinds\"; \"Linux Center\"; \"DataNumen Inc.\"; \"VMware\"; \"MapiLab\"; \"Нанософт Разработка\"; \"Панорама КБ\"; \"AGG Software\"; \"Кредо-Диалог\"; \"O&amp;O Software GmbH\"; \"АйТиПроект\"; \"Яндекс\"; \"F-Secure\"; \"IMSI/Design, LLC\"; \"Stimulsoft\"; \"Илья Образцов\"; \"ОС3\"; \"Idera\"; \"4D\"; \"Altova\"; \"Chaos Group\"; \"ORPALIS\"; \"SCAD Soft\"; \"Быстрые отчеты\"; \"/n software inc.\"; \"Developer Express\"; \"Wondershare\"; \"Comodo\"; \"FabulaTech LLP\"; \"KDMsoft\"; \"Navicat\"; \"SLSoft\"; \"АСКОН\"; \"4Team Corporation\"; \"EgoSecure\"; \"Tripwire, Inc.\"; \"Технологии управления и организационного развития\"; \"APPIUS\"; \"Dassault Systèmes SOLIDWORKS Corp.\"; \"Paragon Software Group\"; \"Код безопасности\"; \"10-Strike Software\"; \"CyberLink Corporation\"; \"PDF Tools AG\"; \"Palo Alto Networks, Inc.\"; \"Qoppa Software\"; \"Rockwell Automation\"; \"Telerik\"; \"Актив\"; \"КриптоПро\"; \"AutoSoft\"; \"Comala Technology Solutions, Inc.\"; \"MAXON Computer GmbH\"; \"Norman\"; \"RE:Vision Effects, Inc.\"; \"ИндорСофт\"; \"НТП Трубопровод\"; \"Точка Опоры\"; \"AMS Software\"; \"BrowserStack\"; \"FarStone Technology\"; \"IKARUS Security Software GmbH\"; \"MobiSystems\"; \"Monokot\"; \"Piston Software\"; \"Postgres Professional\"; \"АРОС\"; \"Доктор Веб\"; \"Интеграл\"\nvendors (hardware/service): \"Cactus\"; \"A4tech\"; \"ASUS\"; \"Powercom\"; \"HP Inc.\"; \"TP-LINK\"; \"Бюрократ\"; \"Canon\"; \"Netac\"; \"Logitech\"; \"Dahua\"; \"Ippon\"; \"DIGMA\"; \"Buro\"; \"Kyocera\"; \"Oklick\"; \"CyberPower\"; \"UBIQUITI\"; \"Gigabyte\"; \"Defender\"; \"Delta\"; \"D-LINK\"; \"MikroTik\"; \"Razer\"; \"MSI\"; \"Intel\"; \"Mertech\"; \"PANTUM\"; \"GP\"\nfamilies: \"Доктор Веб: Dr.Web Desktop Security Suite\"; \"PRO32: PRO32 Endpoint Security Advanced\"; \"Zoho Corporation Pvt. Ltd.: Zoho Manageengine Servicedesk Plus\"; \"Astra: Astra Linux Special Edition\"; \"АРОС: Каталог текущих цен в строительстве (КТЦ)\"; \"Tripwire, Inc.: Tripwire Enterprise\"; \"Гранд: ПК Гранд-СМЕТА\"; \"RSA The Security Division of EMC: RSA SecurID Appliance\"; \"F-Secure: F-Secure Elements Endpoint Protection\"; \"Kaspersky: Kaspersky Security для виртуальных и облачных сред\"; \"DIRECTUM: Directum RX\"; \"Аладдин Р.Д.: JaCarta\"; \"IPKozhemyakin: Mailganer\"; \"С-Терра СиЭсПи: С-Терра Шлюз\"; \"Telerik: Telerik DevCraft\"; \"Arcserve: Arcserve Backup 18.0\"; \"IronPort: IronPort Email Security\"; \"EgoSecure: EgoSecure Matrix42\"; \"НТП Трубопровод: Трубопровод «СТАРТ»\"; \"НПО «Эшелон: Эшелон «СКАНЕР-ВС»\"; \"IT Test: TMS DoQA\"",
+    "user": "Запрос покупателя: poen it licenseoptimizer",
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "TaskRecord",
+      "type": "object",
+      "properties": {
+        "intent": {
+          "type": "string",
+          "enum": [
+            "product",
+            "category",
+            "task",
+            "comparison",
+            "nonsense"
+          ],
+          "description": "product: a named product; category: a kind of product; task: a need to solve; comparison: products to compare; nonsense: no request"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What is bought",
+          "enum": [
+            "software",
+            "hardware",
+            "service",
+            null
+          ]
+        },
+        "category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Catalogue category, e.g. 'антивирус'",
+          "minLength": 1
+        },
+        "vendors_include": {
+          "type": "array",
+          "description": "Vendors the user asks for",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "vendors_exclude": {
+          "type": "array",
+          "description": "Vendors the user rules out, e.g. 'кроме Kaspersky'",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Product family, e.g. 'Kaspersky Endpoint Security'",
+          "minLength": 1
+        },
+        "edition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Edition, e.g. 'Standard', 'Pro'",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Version or year, e.g. '2021'",
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "users": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Number of users or seats",
+              "minimum": 1
+            },
+            "devices": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Number of computers or devices",
+              "minimum": 1
+            },
+            "duration_months": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Licence or service term in months",
+              "minimum": 1
+            },
+            "os": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Operating system, e.g. 'Astra Linux', 'Windows'",
+              "minLength": 1
+            },
+            "license_type": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "new licence or renewal",
+              "enum": [
+                "new",
+                "renewal",
+                null
+              ]
+            },
+            "budget_rub": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Upper budget in roubles",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "users",
+            "devices",
+            "duration_months",
+            "os",
+            "license_type",
+            "budget_rub"
+          ],
+          "additionalProperties": false
+        },
+        "segment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Buyer: gov (state), smb or enterprise",
+          "enum": [
+            "gov",
+            "smb",
+            "enterprise",
+            null
+          ]
+        },
+        "search_queries": {
+          "type": "array",
+          "description": "1-3 short catalogue search queries",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "intent",
+        "kind",
+        "category",
+        "vendors_include",
+        "vendors_exclude",
+        "family",
+        "edition",
+        "version",
+        "constraints",
+        "segment",
+        "search_queries"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "response": {
+    "data": {
+      "intent": "nonsense",
+      "kind": null,
+      "category": null,
+      "vendors_include": [],
+      "vendors_exclude": [],
+      "family": null,
+      "edition": null,
+      "version": null,
+      "constraints": {
+        "users": null,
+        "devices": null,
+        "duration_months": null,
+        "os": null,
+        "license_type": null,
+        "budget_rub": null
+      },
+      "segment": null,
+      "search_queries": [
+        "poen it licenseoptimizer"
+      ]
+    },
+    "model": "gpt://b1gior9ks9q2nh5h1vgg/qwen3.6-35b-a3b/latest",
+    "prompt_tokens": 3340,
+    "completion_tokens": 96,
+    "latency_ms": 1235.4233340010978,
+    "cached": false,
+    "cached_tokens": 3264
+  }
+}

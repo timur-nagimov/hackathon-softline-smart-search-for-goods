@@ -1,0 +1,39 @@
+b2b b2b-002 1 spend 0.0
+b2b b2b-003 2 spend 0.0
+b2b b2b-004 3 spend 0.0
+b2b b2b-005 4 spend 0.0
+b2b b2b-006 5 spend 0.0
+b2b b2b-007 6 spend 0.0
+b2b b2b-009 7 spend 0.0
+Traceback (most recent call last):
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/data/t1749/run.py", line 146, in <module>
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/data/t1749/run.py", line 135, in main
+    for row in selected:
+               ^^^^^^^^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/agent/evaluate.py", line 643, in evaluate_population
+    result = agent_search(
+        query, products, index_dir=index, knowledge_dir=knowledge, provider=provider
+    )
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/agent/loop.py", line 1132, in agent_search
+    record, meta = parse_task(query, products, knowledge_dir, timeout_s=timeout_s)
+                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/agent/parse.py", line 873, in parse_task
+    understanding = understand(text, products, knowledge_dir)
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/understand.py", line 1385, in understand
+    positive, exclusions, sources = _scoped_negations(query, products, knowledge_dir)
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/understand.py", line 1651, in _scoped_negations
+    for entity in _resolve(row, products, definitions):
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/understand.py", line 1128, in _resolve
+    members = _category_members(name, scope, products)
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/understand.py", line 1074, in _category_members
+    if not _semantic_member(slug, product):
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/understand.py", line 967, in _semantic_member
+    return router_evidence(product)["complete"]
+           ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/nagimov-timur/.agflow/work/hackathon-softline-smart-49043f6c86/T-1749-e2-a1/src/search/router_scope.py", line 140, in router_evidence
+    if _ACCESSORY.search(identity) or _MODULE_IDENTITY.search(title):
+       ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyboardInterrupt

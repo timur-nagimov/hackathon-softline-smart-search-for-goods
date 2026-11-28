@@ -1,0 +1,360 @@
+"""All Markdown numbers and statements are rendered from the published JSON."""
+
+import json
+from collections import Counter
+from datetime import UTC, datetime
+from pathlib import Path
+
+from search.agent import evaluate as ev
+
+ROOT = Path.cwd()
+OUT = ROOT / "knowledge/agent_replay/final_router_eval"
+EVIDENCE = OUT / "evidence"
+
+
+def render(r):
+    def ms(value):
+        return "unavailable" if value is None else f"{value:.2f}"
+
+    lines = [
+        "# Router + agent versus rules, default budgets",
+        "",
+        r["main_page_decision"],
+        "",
+        r["challenge_summary"],
+        "",
+        f"Measured main `{r['git_sha']}` on {r['generated_at']}; configured model Qwen3.6 35B, Yandex AI Studio, reasoning off.",
+        f"Provider evidence: {r['provider']['live_attempts']} live attempts, {r['provider']['live_successes']} successful new live responses, {r['provider']['old_replay_calls']} T-1711 replay calls.",
+        r["host_load"]["description"],
+        " ".join(r["host_load_timeline"]["notes"]),
+        r["integration_note"],
+        "Variant (a): default budgets, exact-request replay first; live calls only for missing recordings. Variant (b) was not measured: T-1751 budget knobs were cancelled and did not enter main.",
+        "",
+        f"Successful live-response usage: **{r['economics']['successful_live_spend_rub']:.6f} RUB**; cap 40 RUB, guard 39 RUB (owner #8214 supersedes the old A2 25 RUB). Error billing and actual invoiced spend are unknown; errors reserve 1 RUB each in the guard.",
+        "",
+        "| Test set | System | n | Hit@1 | Recall@4 | Intent | Unsuitable top4 | All-path p50 / p95 ms | Agent-path p50 / p95 ms | Actual RUB/query | Modeled repeat-call RUB/query |",
+        "|---|---|---:|---:|---:|---:|---|---|---|---:|---:|",
+    ]
+    for name, d in r["datasets"].items():
+        for system, s in d["splits"]["test"]["systems"].items():
+            q, o = s["quality"], s["operations"]
+            a, b = o["all_paths"], o["agent_path"]
+            lines.append(
+                f"| {name} | {system} | {d['coverage']['measured']} | {q['hit_at_1']:.6f} | {q['recall_at_4']:.6f} | {q['intent_accuracy']:.6f} | {s.get('b2b', {}).get('unsuitable_count', 'unavailable')} | {ms(a['p50_ms'])} / {ms(a['p95_ms'])} | {ms(b['p50_ms'])} / {ms(b['p95_ms'])} | {s['actual_live_rub_per_query']:.6f} | {o['recorded_usage_cost_per_query_rub']:.6f} |"
+            )
+    lines += [
+        "",
+        "Timings are measured offline/hybrid runtime timings, not a full live-service latency claim. Replay returns immediately, which can permit judge calls that the original live run skipped. Modeled cost applies recorded token usage and cached-token discounts as if responses were requested anew; actual replay calls cost zero. Missing/failed calls have no known token usage.",
+        "Agent-path latency uses trace.fast_path=false, matching T-1711's metric definition. Route counts use the route decision; actual provider calls and answer source can differ because of parser fast paths and wall-budget fallbacks.",
+        "",
+        "| Test set | Routed rules | Routed agent | LLM actually called | Answer source rules | Answer source LLM | Old replay rows | Live-attempt rows | Replay-only rows | Old replay calls / requested calls | Old timeout rows |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|",
+    ]
+    for name, d in r["datasets"].items():
+        c = d["routing_and_replay"]
+        lines.append(
+            f"| {name} | {c['simple_rows']} ({c['rules_route_share']:.2%}) | {c['complex_rows']} ({c['agent_route_share']:.2%}) | {c['provider_called_rows']} | {c['answered_rules_rows']} ({c['answered_rules_share']:.2%}) | {c['answered_llm_rows']} ({c['answered_llm_share']:.2%}) | {c['old_replay_rows']} | {c['live_attempt_rows']} | {c['replay_only_rows']} | {c['old_replay_calls']} / {c['requested_calls']} | {c['old_timeout_rows']} |"
+        )
+    lines += [
+        "",
+        "| Test set | Recorded/provider-returned call p50 / p95 ms | LLM route with no provider call |",
+        "|---|---|---:|",
+    ]
+    for name, d in r["datasets"].items():
+        metadata = d["splits"]["test"]["systems"]["agent"]["operations"][
+            "observed_provider_latency_metadata"
+        ]
+        c = d["routing_and_replay"]
+        lines.append(
+            f"| {name} | {ms(metadata['p50_ms'])} / {ms(metadata['p95_ms'])} | {c['complex_rows'] - c['provider_called_rows']} |"
+        )
+    lines += [
+        "",
+        r["routing_comparison"],
+        "",
+        "| Deterministic routing set | Split | n | Rules | Agent |",
+        "|---|---|---:|---:|---:|",
+        *[
+            f"| {c['dataset']} | {c['split']} | {c['queries']} | {c['simple']} | {c['complex']} |"
+            for c in r["routing_measurement"]["counts"]
+        ],
+        "",
+        r["old_empty_recovery"]["description"],
+        "",
+        "Main/challenge unsuitable-in-top4 is unavailable because frozen suitability labels exist only for B2B; it is never treated as zero. B2B unsuitable includes conflicting and unverifiable required SKU attributes; unknown relevance gets no retrieval credit. Quality denominators and every row are retained in JSON.",
+        "",
+        "| Target | Status | Measured | Bound |",
+        "|---|---|---|---|",
+    ]
+    for name, t in r["target_status"].items():
+        lines.append(
+            f"| {name} | {t['status']} | {t.get('value', t.get('metric', 'unavailable'))} | {t.get('target', 'see paired comparison in JSON')} |"
+        )
+    lines += [
+        "",
+        "Targets without a specified numerical threshold remain unavailable. Replay p95 is tested against AC-17 only as an offline measurement; network p95 remains unavailable.",
+        "",
+        r["provenance_note"],
+        "",
+        "Knowledge provenance differs from T-1711: the vocabulary catalogue source pin was repaired and pitch/final recording artifacts were added. Exact request hashes were never altered to force replay. Old and current hashes are in JSON.",
+        "",
+        "Evidence, request hashes, usage ledger, harness and tests are under `knowledge/agent_replay/final_router_eval/evidence/`. New successful responses are directly readable by ReplayProvider from the parent directory. Task-authored changes are limited to reports and recordings; upstream display changes are disclosed above.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main():
+    r = json.loads((EVIDENCE / "result.json").read_text())
+    prior = json.loads(Path("reports/agent_metrics.json").read_text())
+    r["economics"].update(
+        known_prior_project_successful_spend_rub=prior["economics"][
+            "known_project_successful_spend_rub"
+        ],
+        known_project_successful_spend_rub=prior["economics"]["known_project_successful_spend_rub"]
+        + r["economics"]["successful_live_spend_rub"],
+        project_cap_rub=300,
+        billing_note="Successful returned usage only; provider-error and older unknown billing need invoice reconciliation",
+        average_live_rub_per_query=r["economics"]["successful_live_spend_rub"] / 274,
+    )
+    ledger = json.loads((EVIDENCE / "provider-ledger.json").read_text())
+    r["measurement_started_at"] = r["generated_at"]
+    r["host_load_timeline"] = json.loads((EVIDENCE / "host-load-timeline.json").read_text())
+    r["generated_at"] = datetime.now(UTC).isoformat()
+    r["provider"].update(
+        prices_rub_per_1k=dict(IN=0.2, OUT=0.3, CACHED=0.05),
+        live_attempts=sum(e["source"] == "live" for e in ledger),
+        live_successes=sum(e["source"] == "live" and e.get("outcome") == "success" for e in ledger),
+        old_replay_calls=sum(e["source"] == "t1711_replay" for e in ledger),
+        live_model_evidence=any(
+            e["source"] == "live" and e.get("outcome") == "success" for e in ledger
+        ),
+    )
+    import subprocess
+
+    r["integration_revision"] = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True
+    ).strip()
+    r["integration_note"] = (
+        "Measured search revision stays pinned to post-router main 3028cdea. Before the required final check, upstream T-1753 was merged: catalogue display label and web toggle changes only; agent, rank, interpretation, index builder, metrics and frozen datasets are unchanged."
+    )
+    old_ledger = [
+        json.loads(s)
+        for s in Path("knowledge/agent_replay/final_eval/evidence/provider-ledger.jsonl")
+        .read_text()
+        .splitlines()
+    ]
+    for name, d in r["datasets"].items():
+        events = [e for e in ledger if e["row"].startswith(name + "/")]
+        records = d["splits"]["test"]["systems"]["agent"]["per_query"]
+
+        def rows_with(source):
+            return sorted({e["row"].split("/", 1)[1] for e in events if e["source"] == source})
+
+        old_rows, live_rows = rows_with("t1711_replay"), rows_with("live")
+        simple = [
+            qid
+            for qid, row in records.items()
+            if any(n.startswith("Маршрут: простой") for n in row["trace"]["notes"])
+        ]
+        sources = Counter(row["trace"]["understood"]["source"] for row in records.values())
+        cost = sum(e.get("cost_rub", 0) for e in events if e["source"] == "live")
+        d["routing_and_replay"] = dict(
+            simple_rows=len(simple),
+            complex_rows=len(records) - len(simple),
+            rules_route_share=len(simple) / len(records),
+            agent_route_share=1 - len(simple) / len(records),
+            simple_query_ids=simple,
+            provider_called_rows=len({e["row"] for e in events}),
+            routed_without_provider_query_ids=[
+                qid
+                for qid in records
+                if qid not in simple and name + "/" + qid not in {e["row"] for e in events}
+            ],
+            answered_rules_rows=sum(v for k, v in sources.items() if k != "llm"),
+            answered_llm_rows=sources["llm"],
+            answered_rules_share=sum(v for k, v in sources.items() if k != "llm") / len(records),
+            answered_llm_share=sources["llm"] / len(records),
+            answer_sources=dict(sources),
+            old_replay_rows=len(old_rows),
+            old_replay_query_ids=old_rows,
+            live_attempt_rows=len(live_rows),
+            live_attempt_query_ids=live_rows,
+            replay_only_rows=len(set(old_rows) - set(live_rows)),
+            mixed_replay_live_rows=len(set(old_rows) & set(live_rows)),
+            old_replay_calls=sum(e["source"] == "t1711_replay" for e in events),
+            requested_calls=len(events),
+            exact_replay_hit_rate=sum(e["source"] == "t1711_replay" for e in events) / len(events)
+            if events
+            else None,
+            missing_old_recording_calls=sum(e["source"] != "t1711_replay" for e in events),
+            phases={
+                phase: dict(Counter(e["source"] for e in events if e["phase"] == phase))
+                for phase in ("parse", "judge")
+            },
+            old_timeout_rows=len(
+                {
+                    e["row"]
+                    for e in old_ledger
+                    if e["row"].startswith(name + "/") and e["outcome"] == "provider_error"
+                }
+            ),
+        )
+        for system, s in d["splits"]["test"]["systems"].items():
+            s["operations"]["all_paths"] = ev._latencies(
+                [row["trace"]["latency_ms"] for row in s["per_query"].values()]
+            )
+            s["actual_live_rub_per_query"] = cost / len(records) if system == "agent" else 0
+    systems = r["datasets"]["main"]["splits"]["test"]["systems"]
+    agent, rules = [systems[s]["quality"]["hit_at_1"] for s in ("agent", "rules")]
+    main_comparison = {
+        metric: dict(
+            agent=systems["agent"]["quality"][metric],
+            rules=systems["rules"]["quality"][metric],
+            at_least_as_good=systems["agent"]["quality"][metric]
+            >= systems["rules"]["quality"][metric],
+        )
+        for metric in ("hit_at_1", "recall_at_4", "intent_accuracy")
+    }
+    good = all(row["at_least_as_good"] for row in main_comparison.values())
+    r["main_page_gate"] = dict(
+        at_least_as_good_as_rules=good,
+        hit_target=agent >= 0.95,
+        agent_hit_at_1=agent,
+        rules_hit_at_1=rules,
+        per_metric=main_comparison,
+    )
+    r["main_page_decision"] = (
+        f"Keep the main page on rules. Router+agent main-test Hit@1 {agent:.6f}, rules {rules:.6f}; router+agent {'is at least as good as rules in Hit@1, Recall@4 and intent' if good else 'does not match rules across Hit@1, Recall@4 and intent'} on these identical rows; >=0.95 Hit@1 target {'passes' if agent >= 0.95 else 'fails'}."
+    )
+    challenge = r["datasets"]["challenge"]["splits"]["test"]["systems"]
+    b2b_unsuitable = r["datasets"]["b2b"]["splits"]["test"]["systems"]["agent"]["b2b"][
+        "unsuitable_count"
+    ]
+    r["challenge_summary"] = (
+        f"Challenge remains worse: router+agent Hit@1 {challenge['agent']['quality']['hit_at_1']:.6f} versus rules {challenge['rules']['quality']['hit_at_1']:.6f}; intent {challenge['agent']['quality']['intent_accuracy']:.6f} versus {challenge['rules']['quality']['intent_accuracy']:.6f}. "
+        f"B2B has {b2b_unsuitable} unsuitable/unverifiable cards against a zero target. The successful main-test comparison does not establish an overall rollout pass."
+    )
+    old_empty = [
+        qid
+        for qid, row in prior["datasets"]["main"]["splits"]["test"]["systems"]["agent"][
+            "per_query"
+        ].items()
+        if not row["top4"]
+    ]
+    recovered = [qid for qid in old_empty if systems["agent"]["per_query"][qid]["top4"]]
+    simple_ids = r["datasets"]["main"]["routing_and_replay"]["simple_query_ids"]
+    simple_recovered = [qid for qid in recovered if qid in simple_ids]
+    r["old_empty_recovery"] = dict(
+        old_empty_query_ids=old_empty,
+        recovered_query_ids=recovered,
+        recovered_through_simple_rules_query_ids=simple_recovered,
+        description=f"Of T-1711's {len(old_empty)} empty main-test answers, {len(recovered)} now contain cards; {len(simple_recovered)} are answered through the simple rules route.",
+    )
+    r["routing_comparison"] = (
+        "Historical c2afe7be route counts: main test 159 rules / 10 agent; B2B test 1 rules / 34 agent. Current measured counts are in the table above; challenge had no historical count."
+    )
+    r["routing_measurement"] = json.loads((EVIDENCE / "routing.json").read_text())
+    r["target_status"] = ev.target_status(r["datasets"])
+    for system in ("agent", "rules"):
+        value = r["datasets"]["main"]["splits"]["test"]["systems"][system]["quality"][
+            "intent_accuracy"
+        ]
+        r["target_status"][f"main_test_{system}_intent_accuracy"] = dict(
+            value=value, target=0.9, relation="ge", status="pass" if value >= 0.9 else "fail"
+        )
+    for name, value, bound, relation in (
+        (
+            "main_llm_route_share",
+            r["datasets"]["main"]["routing_and_replay"]["agent_route_share"],
+            0.1,
+            "le",
+        ),
+        (
+            "b2b_agent_route_share",
+            r["datasets"]["b2b"]["routing_and_replay"]["agent_route_share"],
+            0.9,
+            "ge",
+        ),
+        ("successful_live_usage_spend_rub", r["economics"]["successful_live_spend_rub"], 40, "le"),
+        (
+            "usage_plus_error_reserve_rub",
+            r["economics"]["successful_live_spend_rub"] + r["economics"]["error_reserve_rub"],
+            40,
+            "le",
+        ),
+    ):
+        r["target_status"][name] = dict(
+            value=value,
+            target=bound,
+            relation=relation,
+            status="pass" if (value <= bound if relation == "le" else value >= bound) else "fail",
+        )
+    r["target_status"]["actual_invoiced_live_spend_rub"] = dict(
+        value=None,
+        target=40,
+        status="unavailable",
+        reason="Provider error billing needs invoice reconciliation",
+    )
+    for name in r["datasets"]:
+        for metric in (
+            "hit_at_1",
+            "recall_at_4",
+            "intent_accuracy",
+            "unsuitable_top4",
+            "p50_latency",
+            "rub_per_query",
+        ):
+            if (
+                (name in ("main", "challenge") and metric == "unsuitable_top4")
+                or metric in ("p50_latency", "rub_per_query")
+                or (name == "b2b" and metric in ("hit_at_1", "recall_at_4", "intent_accuracy"))
+                or (name == "challenge" and metric in ("hit_at_1", "recall_at_4"))
+            ):
+                r["target_status"][f"{name}_{metric}_numerical_target"] = dict(
+                    status="unavailable",
+                    reason="No specified numerical target or no frozen suitability labels",
+                )
+    r["recording"] = dict(files={p.name: ev.digest(p) for p in OUT.glob("?" * 64 + ".json")})
+    r["catalogue"]["independent_handoff_comparison"] = json.loads(
+        (EVIDENCE / "index-verification.json").read_text()
+    )
+    r["input_end_verification"] = {
+        name: ev.digest(ROOT / "data/t1749" / name)
+        for name in (
+            "feed.xml",
+            "index/products.json",
+            "index/search.sqlite3",
+            "index/metadata.json",
+        )
+    }
+    assert r["input_end_verification"] == r["catalogue"]["data_hashes"]
+    assert ev.digest(ROOT / "data/t1749/run.py") == ev.digest(EVIDENCE / "harness.txt")
+    r["knowledge_difference"] = {
+        name: dict(
+            previous=r["previous_knowledge_hashes"].get(name),
+            current=r["knowledge_hashes"].get(name),
+        )
+        for name in sorted(set(r["previous_knowledge_hashes"]) | set(r["knowledge_hashes"]))
+        if r["previous_knowledge_hashes"].get(name) != r["knowledge_hashes"].get(name)
+    }
+    r["provenance_note"] = (
+        "Consumer-owned retained full feed verified against independently supplied SHA-256 27eaec9e77942c61d58b3c04dcaa8991c707dc0fcb64a6442a7408d9908cb148. T-1711 workspace had been cleaned; rebuilt on post-router main per lead #8206. Products and SQLite hashes exactly match T-1711; metadata differs only in build provenance/path/timing. Both systems used this same index (12,538 products, 136,040 SKUs)."
+    )
+    r["harness"] = dict(
+        path="knowledge/agent_replay/final_router_eval/evidence/harness.txt",
+        sha256=ev.digest(EVIDENCE / "harness.txt"),
+        command="Source owner environment without printing credentials; uv run --offline --no-sync python data/t1749/run.py --live",
+    )
+    Path("reports/agent_router_metrics.json").write_text(
+        json.dumps(r, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    )
+    # Render from disk JSON exclusively.
+    Path("reports/agent_router_metrics.md").write_text(
+        render(json.loads(Path("reports/agent_router_metrics.json").read_text()))
+    )
+    print(r["main_page_decision"])
+
+
+if __name__ == "__main__":
+    main()

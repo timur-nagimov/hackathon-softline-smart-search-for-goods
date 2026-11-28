@@ -1,0 +1,4 @@
+{
+  "reason": "Lead #8307: stopped contended setup before any provider calls; seven offline preflight rows retained separately and excluded from final quality metrics",
+  "live_calls": 0
+}

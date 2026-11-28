@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-11-28T06:02:20.007338+00:00",
+  "other_full_checks": 1,
+  "other_full_check": "T-1157 PID41878",
+  "routing_count_active": true,
+  "host_contended": true,
+  "description": "Quality run admitted at 06:02 UTC after full-check count dropped to one (T-1157). Our deterministic route-count command was also active. The host was contended; wall timings and default-budget skips reflect this load. Earlier contended preflight/setup was stopped before any live call and excluded from final quality metrics."
+}

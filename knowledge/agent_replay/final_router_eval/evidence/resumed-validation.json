@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-28T06:26:32.414216+00:00",
+  "prior_attempt_check": "Reported one failure in handoff; final result and ignored log unavailable after workspace replacement; prior own check no longer running",
+  "current_main": "5dd0184a6767ce25bd8190d4f3b7deefa28552fd",
+  "check_command": "bash scripts/check.sh",
+  "other_checks_at_admission": 1,
+  "other_check": "T-1157 PID89600",
+  "live_calls_this_attempt": 0,
+  "scope": {
+    "files": 60,
+    "json_files_parsed": 43,
+    "all_owned": true
+  },
+  "acceptance": "7 passed",
+  "credential_scan": "22 recordings plus reports/evidence; actual key and auth-header scan passed",
+  "check_log_created_at": "2026-11-28T06:25:07.637381+00:00",
+  "full_check": {
+    "exit_code": 0,
+    "passed": 10437,
+    "warnings": 3,
+    "duration_seconds": 522.79,
+    "log": "resumed-check.log"
+  },
+  "final_upstream_merge": {
+    "sha": "20fea65a315718330ab6002f53e21b08102d254d",
+    "scope": "README, SPEC note, pitch documents and documentation tests only; no application or frozen evaluation changes",
+    "validation": "ruff and documentation plus task acceptance tests"
+  },
+  "finished_at": "2026-11-28T06:34:14.369342+00:00",
+  "post_merge_focused": {
+    "passed": 28,
+    "warnings": 1,
+    "duration_seconds": 8.72,
+    "log": "post-merge-focused.log",
+    "ruff": "passed"
+  }
+}

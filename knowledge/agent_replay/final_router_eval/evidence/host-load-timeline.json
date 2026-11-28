@@ -1,0 +1,10 @@
+{
+  "notes": [
+    "At 06:02 UTC admission, one external full check (T-1157) and our deterministic routing count were active.",
+    "The initial three/four-check preflight was interrupted before any live call; its rows are excluded from final quality.",
+    "At 06:12 UTC, routing had completed but two newer external checks were active: main-check (parent 66935) and T-1157 (parent 70068).",
+    "No extra full check was started by T-1749 during the quality run. Timings and wall-budget skips are measured under this shared-host load, not controlled isolated-host latency."
+  ],
+  "quality_started_with_other_full_checks": 1,
+  "late_quality_other_full_checks": 2
+}

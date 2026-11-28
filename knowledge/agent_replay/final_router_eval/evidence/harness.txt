@@ -1,0 +1,223 @@
+"""Measurement only: unchanged main evaluator, default runtime budgets."""
+
+import hashlib
+import importlib.util
+import json
+import os
+import platform
+import subprocess
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+from threading import Lock
+
+from search.agent import evaluate as ev
+from search.agent.contracts import LLMError
+from search.agent.llm import ReplayProvider, cost_rub, get_provider
+
+ROOT = Path.cwd()
+OUT = ROOT / "knowledge/agent_replay/final_router_eval"
+EVIDENCE = OUT / "evidence"
+OLD = ROOT / "knowledge/agent_replay/final_eval"
+
+
+def key_for(kwargs):
+    request = {k: kwargs[k] for k in ("system", "user", "schema")}
+    return hashlib.sha256(
+        json.dumps(request, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+class Hybrid:
+    name = "replay"
+    model = "router-evaluation"
+    cache_identity = None
+
+    def __init__(self, live=None):
+        self.old = ReplayProvider(OLD)
+        self.new = ReplayProvider(OUT, inner=live, record=live is not None)
+        self.live = live
+        self.lock = Lock()
+        self.spent = 0.0
+        self.reserved_errors = 0.0
+        self.events = []
+        self.row = None
+
+    def complete_json(self, **kwargs):
+        with self.lock:
+            key = key_for(kwargs)
+            row = self.row
+            event = dict(
+                row=row,
+                request_sha256=key,
+                phase="parse" if "intent" in kwargs["schema"].get("properties", {}) else "judge",
+            )
+            if (OLD / (key + ".json")).exists():
+                result = self.old.complete_json(**kwargs)
+                event.update(source="t1711_replay", cost_rub=0)
+            elif (OUT / (key + ".json")).exists():
+                result = self.new.complete_json(**kwargs)
+                event.update(source="t1749_replay", cost_rub=0)
+            elif self.live is None:
+                event.update(source="missing_offline", cost_rub=0)
+                self.events.append(event)
+                self.save()
+                raise LLMError("No T-1711 recording for exact request")
+            else:
+                if (
+                    self.spent + self.reserved_errors >= 39
+                    or self.spent + self.reserved_errors + 1 > 40
+                ):
+                    event.update(source="budget_blocked", cost_rub=0)
+                    self.events.append(event)
+                    raise LLMError("Evaluation budget guard")
+                event.update(source="live", spend_before=self.spent)
+                try:
+                    result = self.new.complete_json(**kwargs)
+                except Exception:
+                    self.reserved_errors += 1
+                    event.update(outcome="error", billing="unknown; reserve 1 RUB; no response")
+                    self.events.append(event)
+                    self.save()
+                    raise
+                cost = cost_rub(result, 0.2, 0.3, 0.05)
+                self.spent += cost
+                event.update(outcome="success", cost_rub=cost, spend_after=self.spent)
+            event["usage"] = {k: v for k, v in asdict(result).items() if k not in ("data", "model")}
+            self.events.append(event)
+            self.save()
+            return result
+
+    def save(self):
+        (EVIDENCE / "provider-ledger.json").write_text(json.dumps(self.events, indent=2) + "\n")
+
+
+def load_combine():
+    path = ROOT / "data/t1749/prior.py"
+    path.write_text((OLD / "evidence/harness.txt").read_text())
+    spec = importlib.util.spec_from_file_location("prior", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.combine
+
+
+def main():
+    live = "--live" in __import__("sys").argv
+    assert not any(k.startswith("SEARCH_AGENT_") for k in os.environ)
+    if live:
+        assert not (EVIDENCE / "live-start.json").exists(), "Never repeat live run"
+        assert os.environ["SEARCH_LLM_REASONING_EFFORT"] == "none"
+        assert "qwen3.6-35b-a3b/latest" in os.environ["SEARCH_LLM_MODEL"]
+        os.environ.pop("SEARCH_LLM_REPLAY_DIR", None)
+        os.environ.pop("SEARCH_LLM_RECORD", None)
+        os.environ["SEARCH_LLM_PROVIDER"] = "openai"
+    for name, value in (("IN", ".2"), ("OUT", ".3"), ("CACHED", ".05")):
+        os.environ[f"SEARCH_LLM_PRICE_{name}_RUB_PER_1K"] = value
+    meter = Hybrid(get_provider() if live else None)
+    observed = ev.ObservedProvider(meter)
+    combine = load_combine()
+    previous = json.loads((ROOT / "reports/agent_metrics.json").read_text())
+    index = ROOT / "data/t1749/index"
+    products = ev.load_products(index)
+    provenance = ev.catalogue_provenance(index, products, ROOT / "data/t1749/feed.xml")
+    assert provenance["verified_full_catalogue"]
+    b2b, bi, rules = ev.load_b2b(ROOT / "data/eval/agent_b2b")
+    main_rows, mi = ev.corpus(ROOT / "data/eval/queries.csv")
+    challenge, ci = ev.corpus(ROOT / "data/eval/challenge.csv")
+    ev.prepare_catalogue(products)
+    ev.search("astra linux", products, index_dir=index, knowledge_dir=ROOT / "knowledge")
+    ev.clear_response_cache()
+    ev.settle_long_lived()
+    sha = subprocess.check_output(["git", "rev-parse", "origin/main"], text=True).strip()
+    assert not subprocess.check_output(["git", "diff", sha, "--", "src", "data/eval"], text=True)
+    report = dict(
+        git_sha=sha,
+        generated_at=datetime.now(UTC).isoformat(),
+        variant="a_default_budgets",
+        machine=dict(platform=platform.platform(), python=platform.python_version()),
+        host_load=json.loads((ROOT / "data/t1749/evidence/quality-admission.json").read_text()),
+        variant_b=dict(measured=False, reason="T-1751 budget knobs cancelled and absent from main"),
+        catalogue=provenance,
+        datasets={},
+        provider=dict(
+            model="Qwen3.6 35B, Yandex AI Studio",
+            reasoning="none",
+            mode="hybrid_replay_live" if live else "offline_preflight",
+        ),
+        default_budgets=dict(wall_s=4, parse_s=3, judge_requested_s=3,
+                             provider_timeout_s=getattr(meter.live, "timeout_s", None)),
+        previous_git_sha=previous["git_sha"],
+        previous_knowledge_hashes=previous["knowledge_hashes"],
+        knowledge_hashes={
+            str(p.relative_to(ROOT / "knowledge")): ev.digest(p)
+            for p in sorted((ROOT / "knowledge").rglob("*"))
+            if p.is_file() and "final_eval" not in p.parts and "final_router_eval" not in p.parts
+        },
+        limitations=[
+            *ev.LIMITATIONS,
+            "Replay returns immediately: offline wall timings do not establish live network latency; recorded provider metadata is reported separately.",
+            "Main/challenge suitability labels are unavailable, never reported as zero.",
+            "Current knowledge differs from T-1711 due to pitch recordings and vocabulary source.products_sha256 repair; no knowledge changed to force request matches.",
+            "Provider error billing is unknown. Successful-response usage spend is measured; actual invoice unavailable.",
+        ],
+    )
+    (EVIDENCE / ("live-start.json" if live else "preflight-start.json")).write_text(
+        json.dumps(
+            dict(
+                git_sha=sha,
+                started=report["generated_at"],
+                harness_sha256=ev.digest(Path(__file__)),
+            ),
+            indent=2,
+        )
+    )
+    for name, rows, info, evidence in (
+        ("b2b", b2b, bi, rules),
+        ("main", main_rows, mi, None),
+        ("challenge", challenge, ci, None),
+    ):
+        expected = previous["datasets"][name]["coverage"]["measured_query_ids"]
+        selected = [r for r in rows if r["query_id"] in expected]
+        assert len(selected) == len(expected)
+        parts = []
+        for row in selected:
+            meter.row = name + "/" + row["query_id"]
+            part = ev.evaluate_population(
+                [row],
+                products,
+                index=index,
+                knowledge=ROOT / "knowledge",
+                provider=observed,
+                evidence=evidence,
+            )
+            parts.append(part)
+            (EVIDENCE / (name + "-" + row["query_id"] + ".json")).write_text(
+                json.dumps(part, ensure_ascii=False, indent=2) + "\n"
+            )
+            print(name, row["query_id"], len(parts), "spend", round(meter.spent, 6), flush=True)
+        report["datasets"][name] = dict(
+            provenance=info,
+            coverage=dict(
+                measured=len(parts),
+                population=len(expected),
+                measured_query_ids=[r["query_id"] for r in selected],
+                not_measured=[],
+            ),
+            splits={"test": combine(parts, evidence)},
+        )
+        report["economics"] = dict(
+            successful_live_spend_rub=meter.spent,
+            actual_billed_spend_rub=None,
+            error_reserve_rub=meter.reserved_errors,
+            cap_rub=40,
+            guard_rub=39,
+        )
+        (EVIDENCE / ("result.json" if live else "preflight.json")).write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+        )
+    ev.release_long_lived()
+    meter.save()
+
+
+if __name__ == "__main__":
+    main()

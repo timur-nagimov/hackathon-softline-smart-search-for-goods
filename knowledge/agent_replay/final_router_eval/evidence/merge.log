@@ -1,0 +1,14 @@
+Merge made by the 'ort' strategy.
+ docs/catalogue-source-scope.md       | 30 ++++++++++--
+ src/search/catalogue_scope.py        | 32 +++++++++++++
+ tests/test_agent_navigation.py       |  2 +-
+ tests/test_catalogue_source_scope.py | 79 +++++++++++++++++++++++++++++++
+ tests/test_web.py                    |  7 +--
+ tests/test_web_link_boundaries.py    | 13 ++----
+ tests/test_web_response_ordering.py  | 31 +++++--------
+ tests/test_web_site_observations.py  | 90 ++++++++++++++----------------------
+ tests/test_web_ui.py                 | 79 ++++++++++++++++++++++---------
+ web/app.js                           | 45 +++---------------
+ web/index.html                       |  1 -
+ web/style.css                        |  2 +-
+ 12 files changed, 255 insertions(+), 156 deletions(-)

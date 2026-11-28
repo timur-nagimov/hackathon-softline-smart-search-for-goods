@@ -1,0 +1,698 @@
+{
+  "population": 1,
+  "systems": {
+    "agent": {
+      "quality": {
+        "hit_at_1": 0.0,
+        "recall_at_4": 1.0,
+        "ndcg_at_10": 0.38685280723454163,
+        "mrr": 0.5,
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "intent_accuracy": 1.0,
+        "counts": {
+          "queries": 1,
+          "observed": 1,
+          "unavailable": 0,
+          "answerable": 1,
+          "no_answer": 0,
+          "answerable_observed": 1
+        },
+        "denominators": {
+          "hit_at_1": 1,
+          "recall_at_4": 1,
+          "ndcg_at_10": 1,
+          "mrr": 1,
+          "empty_rate": 1,
+          "four_card_rate": 1,
+          "intent_accuracy": 1
+        },
+        "coverage": 1.0,
+        "metric_coverage": {
+          "hit_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0
+        }
+      },
+      "per_phenomenon": {
+        "negation": {
+          "hit_at_1": 0.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 0.38685280723454163,
+          "mrr": 0.5,
+          "empty_rate": 0.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0,
+          "counts": {
+            "queries": 1,
+            "observed": 1,
+            "unavailable": 0,
+            "answerable": 1,
+            "no_answer": 0,
+            "answerable_observed": 1
+          },
+          "denominators": {
+            "hit_at_1": 1,
+            "recall_at_4": 1,
+            "ndcg_at_10": 1,
+            "mrr": 1,
+            "empty_rate": 1,
+            "four_card_rate": 1,
+            "intent_accuracy": 1
+          },
+          "coverage": 1.0,
+          "metric_coverage": {
+            "hit_at_1": 1.0,
+            "recall_at_4": 1.0,
+            "ndcg_at_10": 1.0,
+            "mrr": 1.0,
+            "empty_rate": 1.0,
+            "four_card_rate": 1.0,
+            "intent_accuracy": 1.0
+          }
+        }
+      },
+      "operations": {
+        "queries": 1,
+        "fast_path_share": 0.0,
+        "fast_path": {
+          "samples": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "max_ms": null
+        },
+        "agent_path": {
+          "samples": 1,
+          "p50_ms": 19133.275957996375,
+          "p95_ms": 19133.275957996375,
+          "max_ms": 19133.275957996375
+        },
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_rub": 0.0,
+        "cache_hits": 0,
+        "cost_per_query_rub": 0.0,
+        "observed_provider_latency_metadata": {
+          "samples": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "max_ms": null
+        },
+        "provider_errors": 0,
+        "successful_provider_responses": 0,
+        "uncached_provider_responses": 0,
+        "recorded_usage_cost_rub": 0,
+        "recorded_usage_cost_per_query_rub": 0.0,
+        "token_prices_configured": true
+      },
+      "per_query": {
+        "b2b-009": {
+          "query_id": "b2b-009",
+          "query": "офис без подписки Microsoft 365",
+          "split": "test",
+          "expected_intent": "software_category",
+          "predicted_intent": "category",
+          "predicted_label_intent": "software_category",
+          "measurement_order": [
+            "agent",
+            "rules"
+          ],
+          "top4": [
+            {
+              "product_key": "group:165034",
+              "selected_sku": "195981",
+              "role": "exact",
+              "section": null,
+              "relevant": null
+            },
+            {
+              "product_key": "group:391338",
+              "selected_sku": "473582",
+              "role": "exact",
+              "section": null,
+              "relevant": null
+            },
+            {
+              "product_key": "group:283494",
+              "selected_sku": "195982",
+              "role": "analog",
+              "section": null,
+              "relevant": null
+            },
+            {
+              "product_key": "group:169704",
+              "selected_sku": "335766",
+              "role": "analog",
+              "section": null,
+              "relevant": null
+            }
+          ],
+          "trace": {
+            "understood": {
+              "query": "офис без подписки Microsoft 365",
+              "intent": "category",
+              "kind": "software",
+              "category": "офисный пакет",
+              "vendors_include": [],
+              "vendors_exclude": [],
+              "family": null,
+              "edition": null,
+              "version": null,
+              "constraints": {
+                "users": null,
+                "devices": null,
+                "duration_months": null,
+                "os": null,
+                "license_type": null,
+                "budget_rub": null
+              },
+              "segment": null,
+              "search_queries": [
+                "офис без подписки Microsoft 365"
+              ],
+              "source": "rules_fallback",
+              "confidence": 0.5
+            },
+            "fast_path": false,
+            "rounds": 1,
+            "rejected": [],
+            "llm_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "cost_rub": 0.0,
+            "cache_hits": 0,
+            "latency_ms": 19133.275957996375,
+            "notes": [
+              "Маршрут: сложный запрос — исключение («кроме», «не», «без»): «без»; правила узнали категория «office-suites» (сленг); запрос разбирает агент.",
+              "ответ LLM не использован: запрос разобран правилами",
+              "Разбор LLM не использован: LLMError: no wall budget left for an LLM call",
+              "LLM-судья пропущен: в бюджете 4 с осталось 0.0 с; действуют программные проверки."
+            ],
+            "cached_tokens": 0,
+            "provider_results": [],
+            "provider_errors": 0
+          },
+          "audit": [
+            {
+              "position": 1,
+              "product_key": "group:165034",
+              "selected_sku": "195981",
+              "family": "group:165034",
+              "checks": {
+                "product_type": "match",
+                "excluded_vendor": "match",
+                "excluded_product_key": "conflict",
+                "selected_sku": "match",
+                "distinct_family": "match",
+                "license_type": "unknown",
+                "base_licence": "match"
+              },
+              "violations": [
+                "excluded_product_key",
+                "license_type"
+              ],
+              "conflicts": [
+                "excluded_product_key"
+              ],
+              "unknown_requirements": [
+                "license_type"
+              ],
+              "unsuitable": true,
+              "label": "unlabelled"
+            },
+            {
+              "position": 2,
+              "product_key": "group:391338",
+              "selected_sku": "473582",
+              "family": "group:391338",
+              "checks": {
+                "product_type": "match",
+                "excluded_vendor": "match",
+                "excluded_product_key": "match",
+                "selected_sku": "match",
+                "distinct_family": "match",
+                "license_type": "match",
+                "base_licence": "match"
+              },
+              "violations": [],
+              "conflicts": [],
+              "unknown_requirements": [],
+              "unsuitable": false,
+              "label": "exact"
+            },
+            {
+              "position": 3,
+              "product_key": "group:283494",
+              "selected_sku": "195982",
+              "family": "group:283494",
+              "checks": {
+                "product_type": "match",
+                "excluded_vendor": "match",
+                "excluded_product_key": "conflict",
+                "selected_sku": "match",
+                "distinct_family": "match",
+                "license_type": "unknown",
+                "base_licence": "match"
+              },
+              "violations": [
+                "excluded_product_key",
+                "license_type"
+              ],
+              "conflicts": [
+                "excluded_product_key"
+              ],
+              "unknown_requirements": [
+                "license_type"
+              ],
+              "unsuitable": true,
+              "label": "unlabelled"
+            },
+            {
+              "position": 4,
+              "product_key": "group:169704",
+              "selected_sku": "335766",
+              "family": "group:169704",
+              "checks": {
+                "product_type": "match",
+                "excluded_vendor": "match",
+                "excluded_product_key": "conflict",
+                "selected_sku": "match",
+                "distinct_family": "match",
+                "license_type": "unknown",
+                "base_licence": "match"
+              },
+              "violations": [
+                "excluded_product_key",
+                "license_type"
+              ],
+              "conflicts": [
+                "excluded_product_key"
+              ],
+              "unknown_requirements": [
+                "license_type"
+              ],
+              "unsuitable": true,
+              "label": "unlabelled"
+            }
+          ],
+          "comparison_pair": null,
+          "hit_lower": 0,
+          "hit_upper": 0,
+          "success_lower": 1,
+          "success_upper": 1,
+          "analog_success": false,
+          "distinct_verified_families": 1,
+          "metrics": {
+            "query_id": "b2b-009",
+            "answerable": true,
+            "observed": true,
+            "expected_intent": "software_category",
+            "phenomena": [
+              "negation"
+            ],
+            "relevance_status": "available",
+            "target": "product_keys",
+            "relevant_set_size": 2,
+            "result_count": 4,
+            "raw_result_count": 4,
+            "duplicate_count": 0,
+            "hit_at_1": 0.0,
+            "recall_at_4": 1.0,
+            "ndcg_at_10": 0.38685280723454163,
+            "mrr": 0.5,
+            "empty_rate": 0.0,
+            "four_card_rate": 1.0,
+            "intent_accuracy": 1.0
+          }
+        }
+      },
+      "b2b": {
+        "queries": 1,
+        "displayed_top4_cards": 4,
+        "unsuitable_count": 3,
+        "conflicting_cards": 3,
+        "unknown_requirement_cards": 3,
+        "violations_by_rule": {
+          "excluded_product_key": 3,
+          "license_type": 3
+        },
+        "unlabelled_top4": 3,
+        "unjudged_top1": 0,
+        "judgment_coverage_top4": 0.25,
+        "judgment_coverage_top1": 1.0,
+        "displayed_hit_at_1_lower": 0.0,
+        "displayed_hit_at_1_upper": 0.0,
+        "suitable_success_at_4_lower": 1.0,
+        "suitable_success_at_4_upper": 1.0,
+        "analog_success_at_4": 0.0,
+        "shortage_queries": 1,
+        "four_distinct_verified_rate": 0.0,
+        "comparison_pairs": {
+          "queries": 0,
+          "judged_pairs": 0,
+          "unknown_pairs": 0,
+          "both_named_families_shown": 0,
+          "both_named_families_sku_verified": 0
+        }
+      }
+    },
+    "rules": {
+      "quality": {
+        "hit_at_1": 0.0,
+        "recall_at_4": 1.0,
+        "ndcg_at_10": 0.38685280723454163,
+        "mrr": 0.5,
+        "empty_rate": 0.0,
+        "four_card_rate": 1.0,
+        "intent_accuracy": 1.0,
+        "counts": {
+          "queries": 1,
+          "observed": 1,
+          "unavailable": 0,
+          "answerable": 1,
+          "no_answer": 0,
+          "answerable_observed": 1
+        },
+        "denominators": {
+          "hit_at_1": 1,
+          "recall_at_4": 1,
+          "ndcg_at_10": 1,
+          "mrr": 1,
+          "empty_rate": 1,
+          "four_card_rate": 1,
+          "intent_accuracy": 1
+        },
+        "coverage": 1.0,
+        "metric_coverage": {
+          "hit_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_rate": 1.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0
+        }
+      },
+      "per_phenomenon": {
+        "negation": {
+          "hit_at_1": 0.0,
+          "recall_at_4": 1.0,
+          "ndcg_at_10": 0.38685280723454163,
+          "mrr": 0.5,
+          "empty_rate": 0.0,
+          "four_card_rate": 1.0,
+          "intent_accuracy": 1.0,
+          "counts": {
+            "queries": 1,
+            "observed": 1,
+            "unavailable": 0,
+            "answerable": 1,
+            "no_answer": 0,
+            "answerable_observed": 1
+          },
+          "denominators": {
+            "hit_at_1": 1,
+            "recall_at_4": 1,
+            "ndcg_at_10": 1,
+            "mrr": 1,
+            "empty_rate": 1,
+            "four_card_rate": 1,
+            "intent_accuracy": 1
+          },
+          "coverage": 1.0,
+          "metric_coverage": {
+            "hit_at_1": 1.0,
+            "recall_at_4": 1.0,
+            "ndcg_at_10": 1.0,
+            "mrr": 1.0,
+            "empty_rate": 1.0,
+            "four_card_rate": 1.0,
+            "intent_accuracy": 1.0
+          }
+        }
+      },
+      "operations": {
+        "queries": 1,
+        "fast_path_share": 1.0,
+        "fast_path": {
+          "samples": 1,
+          "p50_ms": 4828.206499994849,
+          "p95_ms": 4828.206499994849,
+          "max_ms": 4828.206499994849
+        },
+        "agent_path": {
+          "samples": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "max_ms": null
+        },
+        "llm_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cost_rub": 0,
+        "cache_hits": 0,
+        "cost_per_query_rub": 0.0,
+        "observed_provider_latency_metadata": {
+          "samples": 0,
+          "p50_ms": null,
+          "p95_ms": null,
+          "max_ms": null
+        },
+        "provider_errors": 0,
+        "successful_provider_responses": 0,
+        "uncached_provider_responses": 0,
+        "recorded_usage_cost_rub": 0,
+        "recorded_usage_cost_per_query_rub": 0.0,
+        "token_prices_configured": true
+      },
+      "per_query": {
+        "b2b-009": {
+          "query_id": "b2b-009",
+          "query": "офис без подписки Microsoft 365",
+          "split": "test",
+          "expected_intent": "software_category",
+          "predicted_intent": "software_category",
+          "predicted_label_intent": "software_category",
+          "measurement_order": [
+            "agent",
+            "rules"
+          ],
+          "top4": [
+            {
+              "product_key": "group:165034",
+              "selected_sku": "195981",
+              "role": null,
+              "section": "По намерению",
+              "relevant": true
+            },
+            {
+              "product_key": "group:391338",
+              "selected_sku": "473582",
+              "role": null,
+              "section": "По намерению",
+              "relevant": true
+            },
+            {
+              "product_key": "group:283494",
+              "selected_sku": "195982",
+              "role": null,
+              "section": "По намерению",
+              "relevant": true
+            },
+            {
+              "product_key": "group:169704",
+              "selected_sku": "335766",
+              "role": null,
+              "section": "По намерению",
+              "relevant": true
+            }
+          ],
+          "trace": {
+            "latency_ms": 4828.206499994849,
+            "fast_path": true
+          },
+          "audit": [
+            {
+              "position": 1,
+              "product_key": "group:165034",
+              "selected_sku": "195981",
+              "family": "group:165034",
+              "checks": {
+                "product_type": "match",
+                "excluded_vendor": "match",
+                "excluded_product_key": "conflict",
+                "selected_sku": "match",
+                "distinct_family": "match",
+                "license_type": "unknown",
+                "base_licence": "match"
+              },
+              "violations": [
+                "excluded_product_key",
+                "license_type"
+              ],
+              "conflicts": [
+                "excluded_product_key"
+              ],
+              "unknown_requirements": [
+                "license_type"
+              ],
+              "unsuitable": true,
+              "label": "unlabelled"
+            },
+            {
+              "position": 2,
+              "product_key": "group:391338",
+              "selected_sku": "473582",
+              "family": "group:391338",
+              "checks": {
+                "product_type": "match",
+                "excluded_vendor": "match",
+                "excluded_product_key": "match",
+                "selected_sku": "match",
+                "distinct_family": "match",
+                "license_type": "match",
+                "base_licence": "match"
+              },
+              "violations": [],
+              "conflicts": [],
+              "unknown_requirements": [],
+              "unsuitable": false,
+              "label": "exact"
+            },
+            {
+              "position": 3,
+              "product_key": "group:283494",
+              "selected_sku": "195982",
+              "family": "group:283494",
+              "checks": {
+                "product_type": "match",
+                "excluded_vendor": "match",
+                "excluded_product_key": "conflict",
+                "selected_sku": "match",
+                "distinct_family": "match",
+                "license_type": "unknown",
+                "base_licence": "match"
+              },
+              "violations": [
+                "excluded_product_key",
+                "license_type"
+              ],
+              "conflicts": [
+                "excluded_product_key"
+              ],
+              "unknown_requirements": [
+                "license_type"
+              ],
+              "unsuitable": true,
+              "label": "unlabelled"
+            },
+            {
+              "position": 4,
+              "product_key": "group:169704",
+              "selected_sku": "335766",
+              "family": "group:169704",
+              "checks": {
+                "product_type": "match",
+                "excluded_vendor": "match",
+                "excluded_product_key": "conflict",
+                "selected_sku": "match",
+                "distinct_family": "match",
+                "license_type": "unknown",
+                "base_licence": "match"
+              },
+              "violations": [
+                "excluded_product_key",
+                "license_type"
+              ],
+              "conflicts": [
+                "excluded_product_key"
+              ],
+              "unknown_requirements": [
+                "license_type"
+              ],
+              "unsuitable": true,
+              "label": "unlabelled"
+            }
+          ],
+          "comparison_pair": null,
+          "hit_lower": 0,
+          "hit_upper": 0,
+          "success_lower": 1,
+          "success_upper": 1,
+          "analog_success": false,
+          "distinct_verified_families": 1,
+          "metrics": {
+            "query_id": "b2b-009",
+            "answerable": true,
+            "observed": true,
+            "expected_intent": "software_category",
+            "phenomena": [
+              "negation"
+            ],
+            "relevance_status": "available",
+            "target": "product_keys",
+            "relevant_set_size": 2,
+            "result_count": 10,
+            "raw_result_count": 10,
+            "duplicate_count": 0,
+            "hit_at_1": 0.0,
+            "recall_at_4": 1.0,
+            "ndcg_at_10": 0.38685280723454163,
+            "mrr": 0.5,
+            "empty_rate": 0.0,
+            "four_card_rate": 1.0,
+            "intent_accuracy": 1.0
+          }
+        }
+      },
+      "b2b": {
+        "queries": 1,
+        "displayed_top4_cards": 4,
+        "unsuitable_count": 3,
+        "conflicting_cards": 3,
+        "unknown_requirement_cards": 3,
+        "violations_by_rule": {
+          "excluded_product_key": 3,
+          "license_type": 3
+        },
+        "unlabelled_top4": 3,
+        "unjudged_top1": 0,
+        "judgment_coverage_top4": 0.25,
+        "judgment_coverage_top1": 1.0,
+        "displayed_hit_at_1_lower": 0.0,
+        "displayed_hit_at_1_upper": 0.0,
+        "suitable_success_at_4_lower": 1.0,
+        "suitable_success_at_4_upper": 1.0,
+        "analog_success_at_4": 0.0,
+        "shortage_queries": 1,
+        "four_distinct_verified_rate": 0.0,
+        "comparison_pairs": {
+          "queries": 0,
+          "judged_pairs": 0,
+          "unknown_pairs": 0,
+          "both_named_families_shown": 0,
+          "both_named_families_sku_verified": 0
+        }
+      }
+    }
+  },
+  "comparison": {
+    "metric": "suitable exact-or-analog success@4 on displayed cards",
+    "population": 1,
+    "shared_judged_population": 1,
+    "shared_judged_ids": [
+      "b2b-009"
+    ],
+    "shared_judged_coverage": 1.0,
+    "agent_shared_accuracy": 1.0,
+    "rules_shared_accuracy": 1.0,
+    "agent_minus_rules_lower": 0.0,
+    "agent_minus_rules_upper": 0.0,
+    "status": "fail"
+  }
+}

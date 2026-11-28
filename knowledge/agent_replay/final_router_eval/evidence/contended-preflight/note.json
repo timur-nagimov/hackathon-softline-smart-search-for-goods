@@ -1,0 +1,4 @@
+{
+  "reason": "Lead #8307: stop contended setup; quality not measured; zero provider calls; retained six completed offline preflight rows only",
+  "live_calls": 0
+}

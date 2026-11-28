@@ -1,0 +1,93 @@
+"""Acceptance checks on real product measurements; no product code changes."""
+
+import importlib.util
+import json
+import subprocess
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("publish", Path(__file__).with_name("publish.py"))
+p = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(p)
+
+
+def load():
+    return json.loads(Path("reports/agent_router_metrics.json").read_text())
+
+
+def test_a1_same_rows_same_catalogue_main_sha_and_md():
+    r = load()
+    old = json.loads(Path("reports/agent_metrics.json").read_text())
+    assert (
+        subprocess.run(["git", "merge-base", "--is-ancestor", "3028cdea", r["git_sha"]]).returncode
+        == 0
+    )
+    assert not subprocess.check_output(
+        ["git", "diff", r["git_sha"], "--", "src", "data/eval"], text=True
+    )
+    for name, n in (("b2b", 35), ("main", 169), ("challenge", 70)):
+        d = r["datasets"][name]
+        assert d["coverage"]["measured"] == d["coverage"]["population"] == n
+        assert set(d["coverage"]["measured_query_ids"]) == set(
+            old["datasets"][name]["coverage"]["measured_query_ids"]
+        )
+        for system, result in d["splits"]["test"]["systems"].items():
+            assert len(result["per_query"]) == n
+            assert all(
+                k in result["quality"] for k in ("hit_at_1", "recall_at_4", "intent_accuracy")
+            )
+            assert "p50_ms" in result["operations"]["all_paths"]
+            assert "p95_ms" in result["operations"]["agent_path"]
+            assert "actual_live_rub_per_query" in result
+            if name == "b2b":
+                assert "unsuitable_count" in result["b2b"]
+            else:
+                assert "b2b" not in result
+        c = d["routing_and_replay"]
+        assert c["simple_rows"] + c["complex_rows"] == n
+        assert c["answered_rules_rows"] + c["answered_llm_rows"] == n
+    assert r["catalogue"]["verified_full_catalogue"]
+    for name in ("feed.xml", "index/products.json", "index/search.sqlite3"):
+        assert r["catalogue"]["data_hashes"][name] == old["catalogue"]["data_hashes"][name]
+    assert Path("reports/agent_router_metrics.md").read_text() == p.render(r)
+    assert r["variant_b"]["measured"] is False
+
+
+def test_a2_replay_live_accounting_and_explicit_gate():
+    r = load()
+    events = json.loads((p.EVIDENCE / "provider-ledger.json").read_text())
+    assert r["economics"]["successful_live_spend_rub"] <= 40
+    assert (
+        abs(
+            sum(e.get("cost_rub", 0) for e in events if e["source"] == "live")
+            - r["economics"]["successful_live_spend_rub"]
+        )
+        < 1e-8
+    )
+    for e in events:
+        if e["source"] == "live":
+            assert not (
+                Path("knowledge/agent_replay/final_eval") / (e["request_sha256"] + ".json")
+            ).exists()
+            assert e["spend_before"] < 39
+    assert "Keep the main page on rules" in r["main_page_decision"]
+    gate = r["main_page_gate"]
+    assert gate["at_least_as_good_as_rules"] == (gate["agent_hit_at_1"] >= gate["rules_hit_at_1"])
+    assert len(r["old_empty_recovery"]["old_empty_query_ids"]) == 34
+    assert r["main_page_decision"] in Path("reports/agent_router_metrics.md").read_text()
+
+
+def test_recordings_have_exact_keys_and_no_credentials():
+    import re
+
+    from search.agent.llm import ReplayProvider
+
+    for path in p.OUT.glob("?" * 64 + ".json"):
+        stored = json.loads(path.read_text())
+        assert set(stored) == {"request", "response"}
+        result = ReplayProvider(p.OUT).complete_json(**stored["request"])
+        assert result.cached
+        assert not re.search(
+            r"(?:Bearer\s+[A-Za-z0-9_.-]{12,}|AQVN[A-Za-z0-9_-]{20,}|y0__[A-Za-z0-9_-]{20,})",
+            path.read_text(),
+        )
+        assert path.name in load()["recording"]["files"]

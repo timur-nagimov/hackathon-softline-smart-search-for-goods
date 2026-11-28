@@ -1,4 +1,5 @@
 """Measurement only: unchanged main evaluator, default runtime budgets."""
+
 import hashlib
 import importlib.util
 import json
@@ -21,7 +22,9 @@ OLD = ROOT / "knowledge/agent_replay/final_eval"
 
 def key_for(kwargs):
     request = {k: kwargs[k] for k in ("system", "user", "schema")}
-    return hashlib.sha256(json.dumps(request, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(request, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
 
 
 class Hybrid:
@@ -56,7 +59,10 @@ class Hybrid:
                 self.save()
                 raise LLMError("No T-1711 recording for exact request")
             else:
-                if self.spent + self.reserved_errors >= 39 or self.spent + self.reserved_errors + 1 > 40:
+                if (
+                    self.spent + self.reserved_errors >= 39
+                    or self.spent + self.reserved_errors + 1 > 40
+                ):
                     event.update(source="budget_blocked", cost_rub=0)
                     self.events.append(event)
                     raise LLMError("Evaluation budget guard")
@@ -69,7 +75,7 @@ class Hybrid:
                     self.events.append(event)
                     self.save()
                     raise
-                cost = cost_rub(result, .2, .3, .05)
+                cost = cost_rub(result, 0.2, 0.3, 0.05)
                 self.spent += cost
                 event.update(outcome="success", cost_rub=cost, spend_after=self.spent)
             event["usage"] = {k: v for k, v in asdict(result).items() if k not in ("data", "model")}
@@ -117,29 +123,90 @@ def main():
     ev.search("astra linux", products, index_dir=index, knowledge_dir=ROOT / "knowledge")
     ev.clear_response_cache()
     ev.settle_long_lived()
-    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    report = dict(git_sha=sha, generated_at=datetime.now(UTC).isoformat(), variant="a_default_budgets",
-                  variant_b=dict(measured=False, reason="T-1751 budget knobs cancelled and absent from main"),
-                  catalogue=provenance, datasets={}, provider=dict(model="Qwen3.6 35B, Yandex AI Studio", reasoning="none", mode="hybrid_replay_live" if live else "offline_preflight"),
-                  default_budgets=dict(wall_s=4, parse_s=3, judge_requested_s=3),
-                  previous_git_sha=previous["git_sha"], previous_knowledge_hashes=previous["knowledge_hashes"],
-                  knowledge_hashes={str(p.relative_to(ROOT / "knowledge")): ev.digest(p) for p in sorted((ROOT / "knowledge").rglob("*")) if p.is_file() and "agent_replay" not in p.parts},
-                  limitations=[*ev.LIMITATIONS, "Replay returns immediately: offline wall timings do not establish live network latency; recorded provider metadata is reported separately.", "Main/challenge suitability labels are unavailable, never reported as zero.", "Current knowledge differs from T-1711 due to pitch recordings and vocabulary source.products_sha256 repair; no knowledge changed to force request matches.", "Provider error billing is unknown. Successful-response usage spend is measured; actual invoice unavailable."])
-    (EVIDENCE / ("live-start.json" if live else "preflight-start.json")).write_text(json.dumps(dict(git_sha=sha, started=report["generated_at"], harness_sha256=ev.digest(Path(__file__))), indent=2))
-    for name, rows, info, evidence in (("b2b", b2b, bi, rules), ("main", main_rows, mi, None), ("challenge", challenge, ci, None)):
+    sha = subprocess.check_output(["git", "rev-parse", "origin/main"], text=True).strip()
+    assert not subprocess.check_output(["git", "diff", sha, "--", "src", "data/eval"], text=True)
+    report = dict(
+        git_sha=sha,
+        generated_at=datetime.now(UTC).isoformat(),
+        variant="a_default_budgets",
+        variant_b=dict(measured=False, reason="T-1751 budget knobs cancelled and absent from main"),
+        catalogue=provenance,
+        datasets={},
+        provider=dict(
+            model="Qwen3.6 35B, Yandex AI Studio",
+            reasoning="none",
+            mode="hybrid_replay_live" if live else "offline_preflight",
+        ),
+        default_budgets=dict(wall_s=4, parse_s=3, judge_requested_s=3),
+        previous_git_sha=previous["git_sha"],
+        previous_knowledge_hashes=previous["knowledge_hashes"],
+        knowledge_hashes={
+            str(p.relative_to(ROOT / "knowledge")): ev.digest(p)
+            for p in sorted((ROOT / "knowledge").rglob("*"))
+            if p.is_file() and "agent_replay" not in p.parts
+        },
+        limitations=[
+            *ev.LIMITATIONS,
+            "Replay returns immediately: offline wall timings do not establish live network latency; recorded provider metadata is reported separately.",
+            "Main/challenge suitability labels are unavailable, never reported as zero.",
+            "Current knowledge differs from T-1711 due to pitch recordings and vocabulary source.products_sha256 repair; no knowledge changed to force request matches.",
+            "Provider error billing is unknown. Successful-response usage spend is measured; actual invoice unavailable.",
+        ],
+    )
+    (EVIDENCE / ("live-start.json" if live else "preflight-start.json")).write_text(
+        json.dumps(
+            dict(
+                git_sha=sha,
+                started=report["generated_at"],
+                harness_sha256=ev.digest(Path(__file__)),
+            ),
+            indent=2,
+        )
+    )
+    for name, rows, info, evidence in (
+        ("b2b", b2b, bi, rules),
+        ("main", main_rows, mi, None),
+        ("challenge", challenge, ci, None),
+    ):
         expected = previous["datasets"][name]["coverage"]["measured_query_ids"]
         selected = [r for r in rows if r["query_id"] in expected]
         assert len(selected) == len(expected)
         parts = []
         for row in selected:
             meter.row = name + "/" + row["query_id"]
-            part = ev.evaluate_population([row], products, index=index, knowledge=ROOT / "knowledge", provider=observed, evidence=evidence)
+            part = ev.evaluate_population(
+                [row],
+                products,
+                index=index,
+                knowledge=ROOT / "knowledge",
+                provider=observed,
+                evidence=evidence,
+            )
             parts.append(part)
-            (EVIDENCE / (name + "-" + row["query_id"] + ".json")).write_text(json.dumps(part, ensure_ascii=False, indent=2) + "\n")
+            (EVIDENCE / (name + "-" + row["query_id"] + ".json")).write_text(
+                json.dumps(part, ensure_ascii=False, indent=2) + "\n"
+            )
             print(name, row["query_id"], len(parts), "spend", round(meter.spent, 6), flush=True)
-        report["datasets"][name] = dict(provenance=info, coverage=dict(measured=len(parts), population=len(expected), measured_query_ids=[r["query_id"] for r in selected], not_measured=[]), splits={"test": combine(parts, evidence)})
-        report["economics"] = dict(successful_live_spend_rub=meter.spent, actual_billed_spend_rub=None, error_reserve_rub=meter.reserved_errors, cap_rub=40, guard_rub=39)
-        (EVIDENCE / ("result.json" if live else "preflight.json")).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+        report["datasets"][name] = dict(
+            provenance=info,
+            coverage=dict(
+                measured=len(parts),
+                population=len(expected),
+                measured_query_ids=[r["query_id"] for r in selected],
+                not_measured=[],
+            ),
+            splits={"test": combine(parts, evidence)},
+        )
+        report["economics"] = dict(
+            successful_live_spend_rub=meter.spent,
+            actual_billed_spend_rub=None,
+            error_reserve_rub=meter.reserved_errors,
+            cap_rub=40,
+            guard_rub=39,
+        )
+        (EVIDENCE / ("result.json" if live else "preflight.json")).write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+        )
     ev.release_long_lived()
     meter.save()
 

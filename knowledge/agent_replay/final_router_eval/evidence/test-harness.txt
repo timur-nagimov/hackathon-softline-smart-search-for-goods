@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from search.agent.contracts import LLMError, LLMResult
 
 spec = importlib.util.spec_from_file_location("harness", Path(__file__).with_name("run.py"))
@@ -12,8 +13,10 @@ spec.loader.exec_module(h)
 
 class Fake:
     name = model = "synthetic"
+
     def __init__(self):
         self.calls = 0
+
     def complete_json(self, **kwargs):
         self.calls += 1
         return LLMResult({}, "synthetic", 1000, 100, 1, False, 800)
@@ -29,7 +32,9 @@ def setup(monkeypatch, tmp_path):
     return old, out
 
 
-KWARGS = dict(system="Synthetic test", user="another authored input", schema={"type": "object"}, timeout_s=1)
+KWARGS = dict(
+    system="Synthetic test", user="another authored input", schema={"type": "object"}, timeout_s=1
+)
 
 
 def test_guard_and_cached_tariff(monkeypatch, tmp_path):
@@ -38,9 +43,9 @@ def test_guard_and_cached_tariff(monkeypatch, tmp_path):
     p = h.Hybrid(fake)
     p.complete_json(**KWARGS)
     assert fake.calls == 1
-    assert p.spent == pytest.approx(.11)
+    assert p.spent == pytest.approx(0.11)
     p.complete_json(**KWARGS)
-    assert fake.calls == 1 and p.spent == pytest.approx(.11)
+    assert fake.calls == 1 and p.spent == pytest.approx(0.11)
     p.spent = 39
     with pytest.raises(LLMError, match="budget"):
         p.complete_json(**{**KWARGS, "user": "a different synthetic input"})
@@ -63,15 +68,20 @@ def test_missing_offline_preserves_absence(monkeypatch, tmp_path):
     p = h.Hybrid()
     with pytest.raises(LLMError, match="No T-1711"):
         p.complete_json(**KWARGS)
-    assert json.loads((h.EVIDENCE / "provider-ledger.json").read_text())[0]["source"] == "missing_offline"
+    assert (
+        json.loads((h.EVIDENCE / "provider-ledger.json").read_text())[0]["source"]
+        == "missing_offline"
+    )
 
 
 def test_unknown_failure_reserve(monkeypatch, tmp_path):
     setup(monkeypatch, tmp_path)
+
     class Broken(Fake):
         def complete_json(self, **kwargs):
             self.calls += 1
             raise LLMError("synthetic timeout")
+
     fake = Broken()
     p = h.Hybrid(fake)
     p.reserved_errors = 38

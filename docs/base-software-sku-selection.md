@@ -82,6 +82,22 @@ canonical check for T-1735 and explicitly withheld T-1682 admission; that
 reservation must be included before admitting another job. No new check or
 submission started. The final unfiltered check remains unverified and required.
 
+Attempt T-1682-e2-a4 merged actual main `51888b3` cleanly as
+`5dedbf10a0842b269a5ca08a89ebc9f2fa72925e`. The inherited `9b16dc9` differs from
+`0d06851` only by eight documentation lines; production and transport-test bytes
+remain unchanged, including both verified-fixture scope and CSP 411620 guards.
+Lead #7809/#7819 admitted bounded serial base-selection tests with a complete
+reserved memory envelope of 6,993,181,184 bytes (residual runner RSS plus automatic
+main check, parser work and these tests), below the shared 8 GB limit.
+`uv run --offline --no-sync pytest -n 0 -q tests/test_base_sku_crossgrade_upgrade.py
+tests/test_base_software_sku_selection.py` exited 0: **79 passed, 1 existing
+Starlette warning in 32.14 s** on that exact merged revision. The retained log
+`.agflow/run/t1682-a4-bounded.log` has SHA-256
+`90bc91a56b91d355bab8fc877cb9a7db245be5863ef0f5cb8b267cb0ea2833fa`.
+The full check and submission remain unadmitted while higher-priority work holds
+the shared capacity. This bounded result does not replace the required final
+unfiltered check. No local check or submission remains running.
+
 `search.rank.search` keeps its public signature and card fields. Its existing
 `_select_variants` accepts an optional query string, while two-argument callers
 remain valid. SKU-local `_software_offer_evidence(title, license_values)` returns

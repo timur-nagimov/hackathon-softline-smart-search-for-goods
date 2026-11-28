@@ -801,6 +801,61 @@ def _identity_brand_repair(
     return None
 
 
+def _vendor_product_query(
+    candidate: tuple, query: str, products: Sequence[Product], rows: list[dict],
+) -> tuple[str, list[Product]] | None:
+    """Compose a sourced vendor spelling with a complete catalogue-name prefix.
+
+    A brand must occur at the start of that vendor's own product name, backed by
+    its vendor forms, another sourced vendor alias, or its catalogue vendor URL.
+    Every remaining identity token must match in order; this is not fuzzy repair.
+    The caller reinterprets the complete query through the ordinary guards.
+    """
+    row = candidate[4]
+    if not row or row["type"] not in {"alias", "slang"} or not all(
+        entity["kind"] == "vendor" for entity in candidate[3]
+    ):
+        return None
+    source = normalize(row["source"])
+    words = _family_words(_entity_text(query))
+    prefix = source.split()
+    if words[:len(prefix)] != prefix or not _contains(query, source):
+        return None
+    tail = " ".join(words[len(prefix):])
+    if not _family_label(tail):
+        return None
+    vendors = {_vendor_key(entity["vendor"]) for entity in candidate[3]}
+    aliases = {
+        normalize(other["source"]) for other in rows
+        if other["type"] in {"alias", "slang"} and other["target"].startswith("vendor:")
+        and _vendor_key(other["target"].split(":", 1)[1]) in vendors
+    }
+    proposals: dict[str, dict[str, Product]] = {}
+    for product in products:
+        if _vendor_key(product.vendor) not in vendors:
+            continue
+        name = normalize(product.name)
+        brands = _vendor_forms(product) | aliases
+        if product.vendor_url:
+            url = urlsplit(product.vendor_url)
+            slug = normalize(unquote(url.path.rstrip("/").rsplit("/", 1)[-1]))
+            if url.scheme in {"http", "https"} and url.netloc and slug:
+                brands.add(slug)  # Still requires the literal name prefix below.
+        for brand in sorted(brands):
+            if brand == source or not name.startswith(brand + " "):
+                continue
+            requested = compact(transliterate(_family_label(f"{brand} {tail}")))
+            observed = transliterate(_family_label(name)).split()
+            if any(requested == "".join(observed[:end])
+                   for end in range(1, len(observed) + 1)):
+                composed = f" {query} ".replace(f" {source} ", f" {brand} ", 1).strip()
+                proposals.setdefault(composed, {})[product.product_key] = product
+    if not proposals:
+        return None
+    composed = next(iter(proposals))
+    return composed, list(proposals[composed].values())
+
+
 def _layout_query(
     query: str,
     products: Sequence[Product],
@@ -1383,6 +1438,38 @@ def _disjunction(
     parts = [query[:separator.start()].strip(), query[separator.end():].strip()]
     if not all(parts):
         return None
+    # An order size before both names or after both names scopes over the
+    # complete choice. Keep counts between names local, just like terms/OS.
+    # Work on raw spans so literal separators and fractional terms keep their
+    # guards above, and reuse exactly the count syntax accepted by constraints.
+    shared_counts = {}
+    for side, prefix in ((0, True), (1, False)):
+        part = parts[side]
+        spans = []
+        for match in re.finditer(
+            rf"\b(?:(?:для|на|for|on|under)\s+)?{_COUNT}\b", part, re.IGNORECASE
+        ):
+            # A word boundary also occurs inside 1.5 or 10–20. Do not remove
+            # that suffix and turn an unresolved numeric request into a name.
+            # Slice raw offsets first, then use the parser's numeric NFKC view.
+            numeric_prefix = unicodedata.normalize("NFKC", part[:match.start(1)])
+            if re.search(r"[.,/⁄+\-−‐‑‒–—―~∼〜]\s*$", numeric_prefix):
+                continue
+            outside = part[:match.start()] if prefix else part[match.end():]
+            # Only request framing may occur beyond a common count. A name or
+            # another condition there makes it a condition of this choice.
+            if set(normalize(outside).split()) - _STOP:
+                continue
+            count = {key: value for key, value in _constraints(normalize(match[0])).items()
+                     if key in {"users", "devices"}}
+            if any(key in shared_counts and shared_counts[key] != value
+                   for key, value in count.items()):
+                return None
+            shared_counts.update(count)
+            spans.append(match.span())
+        for start, end in reversed(spans):
+            part = part[:start] + " " + part[end:]
+        parts[side] = part.strip()
     understood = [_understand(part, products, knowledge_dir) for part in parts]
     # A shared category ("Dr.Web или Kaspersky антивирус") keeps its full
     # membership and brand priorities in the ordinary category parser.
@@ -1403,6 +1490,10 @@ def _disjunction(
          and (k != "os" or re.search(_PLATFORM_CLAUSE, normalize(part)))}
         for part, side in zip(parts, understood, strict=True)
     ]
+    if any(key in conditions and conditions[key] != value
+           for conditions in constraints for key, value in shared_counts.items()):
+        return None
+    constraints = [{**shared_counts, **conditions} for conditions in constraints]
     if any(constraints[0][key] != constraints[1][key]
            for key in constraints[0].keys() & constraints[1].keys()):
         return None
@@ -1875,6 +1966,50 @@ def _understand(
             for entity in composed.entities:
                 if entity.get("mechanism") not in {"typo", "layout"}:
                     entity["mechanism"] = label
+            return composed
+    if allow_composition and not qualified_family and candidates and not any(
+        entity["kind"] == "product" for entity in candidates[0][3]
+    ):
+        for candidate in candidates:
+            if not (proposal := _vendor_product_query(candidate, interpreted, products, rows)):
+                continue
+            composed_query, members = proposal
+            composed = _understand(
+                composed_query, products, knowledge_dir, allow_layout=allow_layout,
+                allow_brand=False, allow_composition=False,
+                term_query=query if term_query is None else term_query,
+                preserved_constraints=result.constraints,
+            )
+            vendors = {_vendor_key(entity["vendor"]) for entity in candidate[3]}
+            keys = {product.product_key for product in products
+                    if _vendor_key(product.vendor) in vendors}
+            if composed.intent in {"vendor", "unknown"} and not composed.constraints.get(
+                "unavailable_identity"
+            ):
+                # A complete requested prefix can omit trailing catalogue labels
+                # (e.g. a display translation). Preserve every admitted member;
+                # never choose an arbitrary edition from the vendor's products.
+                composed.intent = "product"
+                composed.entities = [{
+                    "kind": "product", "product_key": product.product_key, "name": product.name,
+                } for product in members]
+            if composed.intent != "product" or not all(
+                entity.get("product_key") in keys for entity in composed.entities
+            ):
+                continue
+            row = candidate[4]
+            label = mechanism(row)
+            composed.normalized = normalized
+            composed.sources = [evidence(row), *(
+                source for source in composed.sources if source != evidence(row)
+            )]
+            composed.mechanisms = list(dict.fromkeys([*result.mechanisms, label,
+                                                      *composed.mechanisms]))
+            for entity in composed.entities:
+                entity["matched"] = entity_text
+                entity["mechanism"] = label
+                entity["evidence_status"] = row["evidence_status"]
+                entity["scope"] = row["scope"]
             return composed
     if allow_layout and (not candidates or candidates[0][2] == "layout"):
         if corrected_query := _layout_query(

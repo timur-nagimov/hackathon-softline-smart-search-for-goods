@@ -98,7 +98,6 @@
       const input = node("input");
       input.id = id;
       input.name = question.id;
-      input.required = true;
       const numeric = ["users", "devices", "budget", "budget_rub"].includes(question.id);
       input.type = numeric ? "number" : "text";
       if (numeric) { input.min = "1"; input.step = "1"; }
@@ -172,7 +171,11 @@
   }));
   $("answers-form").addEventListener("submit", event => {
     event.preventDefault();
-    const answers = Object.fromEntries(new FormData($("answers-form")));
+    const answers = {};
+    for (const [field, value] of new FormData($("answers-form"))) {
+      const answer = value.trim();
+      if (answer) answers[field] = answer;
+    }
     search(answers);
   });
   $("skip").addEventListener("click", () => search({}));

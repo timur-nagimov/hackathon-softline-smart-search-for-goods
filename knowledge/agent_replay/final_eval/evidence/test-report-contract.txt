@@ -1,0 +1,66 @@
+"""Acceptance tests against the published real-entry-point measurements."""
+
+import json
+import subprocess
+from pathlib import Path
+
+
+def test_a1_md_figures_equal_json():
+    report = json.loads(Path("reports/agent_metrics.json").read_text())
+    markdown = Path("reports/agent_metrics.md").read_text()
+    assert report["git_sha"] == "72b7405f7eff5951898af90056fa97d8db57a5cf"
+    for name, dataset in report["datasets"].items():
+        coverage = dataset["coverage"]
+        assert coverage["measured"] + len(coverage["not_measured"]) == coverage["population"]
+        for system, result in dataset.get("splits", {}).get("test", {}).get("systems", {}).items():
+            matches = [
+                line for line in markdown.splitlines() if line.startswith(f"| {name} | {system} |")
+            ]
+            assert len(matches) == 1
+            columns = [c.strip() for c in matches[0].split("|")[1:-1]]
+            assert columns[2] == f"{coverage['measured']}/{coverage['population']}"
+            for index, metric in ((3, "hit_at_1"), (4, "recall_at_4"), (5, "intent_accuracy")):
+                assert columns[index] == f"{result['quality'][metric]:.6f}"
+            assert columns[6] == str(result.get("b2b", {}).get("unsuitable_count", "not scored"))
+            latency = result["operations"]["all_paths"]
+            assert columns[7] == f"{latency['p50_ms']:.2f} / {latency['p95_ms']:.2f}"
+            assert columns[8] == f"{result['actual_usage_economics']['cost_per_query_rub']:.6f}"
+            assert columns[9] == f"{result['operations']['fast_path_share']:.2%}"
+    for target, value in report["target_status"].items():
+        assert (
+            f"| {target} | {value['status']} | {value.get('value', value.get('metric', 'not measured'))} |"
+            in markdown
+        )
+    assert f"{report['economics']['successful_response_spend_rub']:.6f} RUB" in markdown
+    assert report["economics"]["successful_response_spend_rub"] <= 115
+    assert (
+        report["harness"]["initial_sha256"]
+        == json.loads(Path("data/t1711/evidence/live-start.json").read_text())["harness_sha256"]
+    )
+    assert (
+        report["harness"]["extension_sha256"]
+        == json.loads(Path("data/t1711/evidence/extension-start.json").read_text())[
+            "harness_sha256"
+        ]
+    )
+    ledger = [
+        json.loads(s)
+        for s in Path("data/t1711/evidence/provider-ledger.jsonl").read_text().splitlines()
+    ]
+    assert all(r["spend_before"] < 114 for r in ledger)
+
+
+def test_a2_frozen_behavior_and_honesty():
+    report = json.loads(Path("reports/agent_metrics.json").read_text())
+    markdown = Path("reports/agent_metrics.md").read_text()
+    assert not subprocess.check_output(
+        ["git", "diff", report["git_sha"], "--", "src", "data/eval"], text=True
+    )
+    assert report["router"]["included"] is False
+    assert "not included" in markdown
+    for task in ("T-1658", "T-1676", "T-1682", "T-1685", "T-1688", "T-1699", "T-1710"):
+        assert task in markdown
+    gate = report["main_page_gate"]
+    if not gate["pass_"]:
+        assert "Keep the main page on rules" in report["main_page_decision"]
+        assert report["main_page_decision"] in markdown

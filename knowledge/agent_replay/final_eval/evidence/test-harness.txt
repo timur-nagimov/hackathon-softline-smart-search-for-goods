@@ -1,0 +1,78 @@
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+from search.agent.contracts import LLMError, LLMResult
+
+spec = importlib.util.spec_from_file_location(
+    "harness", Path(__file__).with_name("run_evaluation.py")
+)
+h = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(h)
+
+
+class Fake:
+    name = model = "fake"
+
+    def __init__(self):
+        self.calls = 0
+
+    def complete_json(self, **kwargs):
+        self.calls += 1
+        return LLMResult({}, "fake", 1000, 100, 1, False, 800)
+
+
+def test_budget_guard_and_cached_tariff(tmp_path, monkeypatch):
+    monkeypatch.setattr(h, "EVIDENCE", tmp_path)
+    fake = Fake()
+    provider = h.BudgetProvider(fake)
+    provider.complete_json()
+    assert provider.spent == pytest.approx(0.11)
+    assert fake.calls == 1
+    provider.spent = 24
+    with pytest.raises(LLMError, match="budget"):
+        provider.complete_json()
+    assert fake.calls == 1
+    provider.spent = 24.9
+    with pytest.raises(LLMError):
+        provider.complete_json()
+    assert fake.calls == 1
+
+
+def test_wilson_and_fixed_plan():
+    assert h.wilson(0, 0) is None
+    assert h.wilson(22, 22)[0] < 0.95
+    plan = h.json.loads((h.EVIDENCE / "plan.json").read_text())
+    sets = plan["measurement_plan"]["sets"]
+    assert len(sets["b2b"]["planned_query_ids"]) == 35
+    assert len(sets["main"]["planned_query_ids"]) == 22
+    assert len(sets["main"]["not_selected_query_ids"]) == 147
+    for population in sets.values():
+        assert (
+            len(population["planned_query_ids"]) + len(population["not_selected_query_ids"])
+            == population["population"]
+        )
+    assert plan["router"]["included"] is False
+
+
+def test_full_guard_and_replay_never_repeats(tmp_path, monkeypatch):
+    monkeypatch.setattr(h, "EVIDENCE", tmp_path)
+    fake = Fake()
+    replay = h.ReplayProvider(tmp_path / "replay", inner=fake, record=True)
+    provider = h.BudgetProvider(replay, guard=114, cap=115)
+    kwargs = dict(
+        system="Synthetic guard check",
+        user="a new synthetic query",
+        schema={"type": "object"},
+        timeout_s=1,
+    )
+    provider.complete_json(**kwargs)
+    assert provider.spent == pytest.approx(0.11)
+    provider.complete_json(**kwargs)
+    assert provider.spent == pytest.approx(0.11)
+    assert fake.calls == 1
+    provider.spent = 114
+    with pytest.raises(LLMError):
+        provider.complete_json(**kwargs)
+    assert fake.calls == 1

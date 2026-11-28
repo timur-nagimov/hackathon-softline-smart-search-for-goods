@@ -1,0 +1,20 @@
+{
+  "index/products.json": {
+    "sha256": "e586e9ed239698225a0d730032a5afd7b0d995e1406eccd6bf5ccd9514d202b8",
+    "expected_historical": "f59dc02ce25f843b2b735a3ab2ff0526926881ad0d3c98549cce9da64d21f4ab",
+    "matches_historical": false,
+    "bytes": 417015518
+  },
+  "index/search.sqlite3": {
+    "sha256": "7b1ba7d9b205f2eeb2eca3c8065a0a1a2aeb2ceb66bb7c05dfc4a7de2dcb2e74",
+    "expected_historical": "68f6deaae6e917a30c1e9ddffeb55a0606e08544b29d4f10b3d57925c89b04c6",
+    "matches_historical": false,
+    "bytes": 7483392
+  },
+  "index/metadata.json": {
+    "sha256": "805fdc1eaed5d05a30bfbec95cd376d5589cf024ce6336cd35e25034832de62d",
+    "expected_historical": "9802bf329bbd46a135651d55b30c69b2efd4e511e309c9312bc480614e61c7ef",
+    "matches_historical": false,
+    "bytes": 805
+  }
+}

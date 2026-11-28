@@ -88,6 +88,20 @@ def test_a2_longer_product_names_keep_priority(client, query, expected):
     assert first["relevant"] and first["name"] == expected
 
 
+@pytest.mark.parametrize("query,key,name", [
+    ("касперский endpoint security cloud", "group:4052", "Kaspersky Endpoint Security Cloud"),
+    ("Касперского Endpoint Security Cloud", "group:4052", "Kaspersky Endpoint Security Cloud"),
+    ("касперского total security", "group:3971", "Kaspersky Total Security для бизнеса"),
+])
+def test_review_mixed_script_product_names_keep_priority(client, query, key, name):
+    response = client.get("/search", params={"q": query})
+    assert response.status_code == 200
+    first = response.json()["results"][0]
+    assert first["relevant"]
+    assert first["product_key"] == key
+    assert first["name"] == name
+
+
 def _other_frozen_queries():
     for name in ("queries.csv", "challenge.csv"):
         with project_path(f"data/eval/{name}").open() as stream:

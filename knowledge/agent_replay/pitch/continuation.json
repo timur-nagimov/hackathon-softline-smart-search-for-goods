@@ -1,0 +1,126 @@
+{
+  "authorization": "owner #7193; lead #7194/#7200/#7201",
+  "status": "stopped_latency_over_3s",
+  "git_revision": "78f491ecf9add87be3159707081087d02f32abcc",
+  "previous_manifest_sha256": "783305b54c544990c4189fa2c1420e88aa34242f90f9e404a40c62b96eb107d6",
+  "preserved_completed_rows_sha256": [
+    "fef8ef1afd7d688c46754a526f6ab47d49561182ed011ee61b7aecc140b744e3",
+    "9432ab5364287d3e0a4dad2444de3036545145bd4d305d492a4c702ef87e21f9",
+    "1645ce01afd41d65e74b840bdf55da7540edd103f3673d44e37672ea73c155c8",
+    "d5649275952265a8a0e834b6b072c54d287ff7b87af0e204f49423b9f0eb8019",
+    "14d9587361e262b9d89a5f21143288ede0af328650220fce889bb7d0de0c2fcf",
+    "751731ae91f6840ecf853ff8e8a6f7ede73db93e65e950a312469387c229f61d",
+    "d98e2ffa6d2b6de44e3551f5ba55c02b91496d640d5ee6068aa691db54d0b2f0",
+    "5b509ee6536ac6a90c7f27ba89f77afafbd903bda04ef0491302e3af39515be5",
+    "54ca2406181d36c45cd5d19b06d52abd26750970e4da0295448124285c6e282f",
+    "e041652e16979d38ae1ebccfa92eaf28c07c43c287f5b6116d23b54d16d94867"
+  ],
+  "preserved_response_sha256": {
+    "39bbe3b7c929911e16fddbd5f29dd78df182cdb3b9f7e25f92a397e452e8cda0": "fe96712bf60619ffae8e032f3b3e9db4d187b66d5f7309a3f1765ae0b58eb54a",
+    "824d421526ec51b337627a509eb4a3122d27c0b6c85f588d832df27ba1ee03cc": "c4fe8866979388251cd9191f0f9434ce043f480145b987a653c8a51ed92a1f19",
+    "10449b9eae6493cf9b39cac5d3eb135d3aa262997e9d6e8541339c942c0f33ef": "27fa20f688195999f25d09363578da3bfaee68d46f584429a5ce70e3423f27eb",
+    "6dc14e6916b10c56e4f8722701ca8170e6218e7f4aa1bc3a84d06f773ad83c98": "0baf2e465fb0cc70726cb2f774ffd29ccfafbc56c4350df21a3a330c5c66218a",
+    "936694d5b73d47887e54d32f78d2b4426380ce726e6396390aa8f72da9737c42": "87130bb77b6ef4995c31d6fa9cb355010909a84ad16b1b9c33137bed7685a6cb",
+    "9b121c810674b15bddc2db2becdebb04858fc5b06e910aba807e1db5d4160721": "869c0991defc0e1dfb7ea631ad96dae54960fee92582f676ff64d4fe42e053a8"
+  },
+  "events": [
+    {
+      "at": "2026-11-27T22:50:10.594257+00:00",
+      "query": "нужно защитить 10 ПК на Astra Linux",
+      "key": "83b2fcdd82416267a1797f593a7ba5ebf6d4d353d9f23dc12ad7ded201b6dfea",
+      "kind": "parse",
+      "usage": {
+        "prompt_tokens": 3344,
+        "total_tokens": 3475,
+        "completion_tokens": 131,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reasoning_tokens": 0,
+      "http_latency_ms": 2117.188250005711
+    },
+    {
+      "key": "83b2fcdd82416267a1797f593a7ba5ebf6d4d353d9f23dc12ad7ded201b6dfea",
+      "latency_ms": 2213.1974170042668,
+      "saved": true
+    },
+    {
+      "at": "2026-11-27T22:50:21.867060+00:00",
+      "query": "нужно защитить 10 ПК на Astra Linux",
+      "key": "34871b6d945fa44d08902ec5cb32bb53e0da4b9fdb0d94a6e0f6ebca0ae5816a",
+      "kind": "judge",
+      "usage": {
+        "prompt_tokens": 983,
+        "total_tokens": 1347,
+        "completion_tokens": 364,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reasoning_tokens": 0,
+      "http_latency_ms": 2033.4080000029644
+    },
+    {
+      "key": "34871b6d945fa44d08902ec5cb32bb53e0da4b9fdb0d94a6e0f6ebca0ae5816a",
+      "latency_ms": 2038.6246249981923,
+      "saved": true
+    },
+    {
+      "at": "2026-11-27T22:50:34.893691+00:00",
+      "query": "Notion Enterprise для корпоративной базы знаний",
+      "key": "2bd6f64ea1eb0eb855cc0a1eb29520c24e69054c5098db2cc27ce9ebc793988c",
+      "kind": "parse",
+      "usage": {
+        "prompt_tokens": 3346,
+        "total_tokens": 3453,
+        "completion_tokens": 107,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reasoning_tokens": 0,
+      "http_latency_ms": 1955.5059999984223
+    },
+    {
+      "key": "2bd6f64ea1eb0eb855cc0a1eb29520c24e69054c5098db2cc27ce9ebc793988c",
+      "latency_ms": 1966.06479199545,
+      "saved": true
+    },
+    {
+      "at": "2026-11-27T22:50:40.654215+00:00",
+      "query": "Notion Enterprise для корпоративной базы знаний",
+      "key": "3d7bd5a18413f18079eaa1c8b13a881204af5faac36f241ea384e9fe866d3231",
+      "kind": "judge",
+      "usage": {
+        "prompt_tokens": 1140,
+        "total_tokens": 1692,
+        "completion_tokens": 552,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reasoning_tokens": 0,
+      "http_latency_ms": 3330.8891659980873
+    },
+    {
+      "key": "3d7bd5a18413f18079eaa1c8b13a881204af5faac36f241ea384e9fe866d3231",
+      "latency_ms": 3338.347375000012,
+      "saved": true
+    }
+  ],
+  "stop": {
+    "key": "3d7bd5a18413f18079eaa1c8b13a881204af5faac36f241ea384e9fe866d3231",
+    "latency_ms": 3338.347375000012,
+    "limit_ms": 3000,
+    "exit_code": 86
+  },
+  "note": "Raw provider usage had no reasoning-token field. Derived zero means no positive field was reported, not proof of no hidden reasoning. No credential headers retained. No live calls after stop.",
+  "offline_settlement": {
+    "completed_rows": 13,
+    "live_calls": 0,
+    "exit_code": 87,
+    "stopped_before_missing_row": 14,
+    "network": "socket and DNS blocked; no SEARCH_LLM_* variables"
+  }
+}

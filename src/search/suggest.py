@@ -199,6 +199,16 @@ class _Vocabulary:
                 # to fuzzy EPP candidates and be misrepresented as a spelling error.
                 self.entries.setdefault(compact(row["source"]), [])
         self.terms = sorted(self.entries)
+        # Prefixes of every word after the first: «Бэкап» finds «Кибер Бэкап».
+        inner: dict[str, list[str]] = {}
+        for p in products:
+            words = normalize(p.name).split()
+            for start in range(1, len(words)):
+                keys = inner.setdefault("".join(words[start:]), [])
+                if not keys or keys[-1] != p.product_key:
+                    keys.append(p.product_key)
+        self.inner = inner
+        self.inner_terms = sorted(inner)
         # Keep category completion independent: adding a category must not change
         # product/query matching, fuzzy precedence or semantic category scoping.
         self.leaves: dict[str, list[dict]] = {}
@@ -249,6 +259,18 @@ class _Vocabulary:
         terms = self.terms if terms is None else terms
         return terms[
             bisect_left(terms, text) : bisect_left(terms, text + chr(0x10FFFF))
+        ]
+
+    def inner_entries(self, text):
+        keys = []
+        if len(text) < 3:  # One or two letters are too ambiguous to match mid-name.
+            return []
+        for term in self.prefix(text, self.inner_terms):
+            keys.extend(k for k in self.inner[term] if k not in keys)
+        return [
+            {"query": self.by_key[key].name, "keys": [key], "mechanism": "exact",
+             "priority": 4, "sources": [], "category": None}
+            for key in keys
         ]
 
     def fuzzy(self, text, terms=None):
@@ -336,13 +358,29 @@ def _resolved_entries(query, resolved, vocab):
     return entries
 
 
+def _layout_word(query, direction):
+    """Keyboard-layout conversion, or None when it does not read as a word.
+
+    «бэк» becomes «,'r», because the letters б and э land on punctuation keys.
+    Typed punctuation may stay.
+    """
+    raw = correct_layout(query, direction)
+    plausible = all(
+        after.isalpha()
+        for before, after in zip(query.casefold(), raw, strict=True)
+        if before.isalpha()
+    )
+    return raw if plausible and compact(raw) else None
+
+
 def _leaf_categories(query, vocab, *, allow_typo=True, with_mechanism=False):
     text = compact(query)
     terms = vocab.prefix(text, vocab.leaf_terms)
     mechanism = "exact"
     if not terms:
         for direction in ("ru_to_en", "en_to_ru"):
-            terms = vocab.prefix(compact(correct_layout(query, direction)), vocab.leaf_terms)
+            raw = _layout_word(query, direction)
+            terms = vocab.prefix(compact(raw), vocab.leaf_terms) if raw else []
             if terms:
                 mechanism = "layout"
                 break
@@ -406,23 +444,40 @@ def suggest(
     # A longer transliteration never makes a short input scope.
     scope_length = len(text)
     scope_text = normalize(query)
-    if not terms:
+    inner = [] if terms else vocab.inner_entries(text)
+    if not terms and not inner:
+        # The е/э spelling variants stay in the own script, so they come first.
+        for variant in (compact(text.replace("э", "е")), compact(text.replace("е", "э"))):
+            if variant != text:
+                terms, inner = vocab.prefix(variant), vocab.inner_entries(variant)
+                if terms or inner:
+                    correction = "normalization"
+                    break
+    if not terms and not inner:
         for direction in ("ru_to_en", "en_to_ru"):
-            corrected = compact(correct_layout(query, direction))
+            raw = _layout_word(query, direction)
+            if raw is None:
+                continue
+            corrected = compact(raw)
             terms = vocab.prefix(corrected)
             if terms:
                 correction = "layout"
                 scope_length = min(scope_length, len(corrected))
-                scope_text = normalize(correct_layout(query, direction))
+                scope_text = normalize(raw)
                 break
-    if not terms:
-        transformed = compact(transliterate(query))
-        terms = vocab.prefix(transformed) if transformed != text else []
-        correction = "translit" if terms else None
-        if terms:
-            scope_length = min(scope_length, len(transformed))
-            scope_text = normalize(transliterate(query))
-    entries = [entry for term in terms for entry in vocab.entries[term]]
+    if not terms and not inner:
+        # «линукс» → linux; «кс» is the usual spelling of the Latin x.
+        for variant in (
+            compact(transliterate(text)), compact(transliterate(text.replace("кс", "x")))
+        ):
+            if variant != text:
+                terms, inner = vocab.prefix(variant), vocab.inner_entries(variant)
+                if terms or inner:
+                    correction = "translit"
+                    scope_length = min(scope_length, len(variant))
+                    scope_text = normalize(transliterate(query))
+                    break
+    entries = [entry for term in terms for entry in vocab.entries[term]] + inner
     leaves = _leaf_categories(query, vocab, allow_typo=not entries, with_mechanism=True)
     direct_leaves = [category for category in leaves if category["mechanism"] != "typo"]
     constraints = _constraints(normalize(query))

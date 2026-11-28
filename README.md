@@ -167,6 +167,24 @@ main 0.088741, challenge 0.206426 RUB. Из 199 вызовов провайде�
 Повторить итоговый прогон вживую не нужно: ответы сохранены в
 [knowledge/agent_replay/final_eval](knowledge/agent_replay/final_eval/).
 
+## Необязательно: синтетический контекст и отчёт для бизнеса
+
+Профили клиентов (госсектор, малый бизнес, крупная компания) — **синтетические**
+([контракт](docs/context-contract.md), [демо](docs/demo-context.md)); это не история
+реальных клиентов. Отчёт для бизнеса из демонстрационных событий строится одной
+офлайн-командой; шаги и ограничения — в [журнале демо](docs/business-demo-log.md):
+
+```bash
+uv run --offline --no-sync python -m search.analytics --index data/business-demo/index --metrics data/business-demo/metrics.json --events tests/fixtures/business_demo/events.jsonl --knowledge knowledge --source-population stratified_fixture --output data/business-demo/analytics.html
+```
+
+(индекс и `metrics.json` создаются двумя предыдущими командами журнала). Обычный `/search`
+не заполняет журнал событий (`SEARCH_EVENT_LOG`, `SEARCH_BUSINESS_EVENTS`): бизнес-отчёт
+использует только поставленные вручную события, пустой журнал честно даёт
+`unavailable_no_events`; автоматическая запись поведения (T-1221) не реализована,
+реального спроса мы не показываем. Выборку имён для replay описывает
+[руководство](docs/replay-name-sample.md): текущий запуск и исторические измерения там разделены.
+
 ## Доказательства и ограничения
 
 [Архитектура](docs/architecture.md) фиксирует поля продукта, типизированные связи

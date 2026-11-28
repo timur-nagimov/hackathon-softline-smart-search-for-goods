@@ -74,6 +74,14 @@ Its initial admission measurement found aggregate runner process-tree RSS
 7,777,763,328 bytes; another expected 4.3 GB check would exceed the shared
 8,000,000,000-byte budget, so no replacement was started at that measurement.
 
+Attempt T-1682-e2-a3 verified clean inherited HEAD `0d06851`, fetched unchanged
+main `88a4c55`, and reviewed all nine task paths with `git diff --check` clean.
+Its fresh runner-tree measurement was 2,254,487,552 bytes; adding the expected
+4.3 GB check gave 6,554,487,552 bytes. Lead #7774 nevertheless reserved the next
+canonical check for T-1735 and explicitly withheld T-1682 admission; that
+reservation must be included before admitting another job. No new check or
+submission started. The final unfiltered check remains unverified and required.
+
 `search.rank.search` keeps its public signature and card fields. Its existing
 `_select_variants` accepts an optional query string, while two-argument callers
 remain valid. SKU-local `_software_offer_evidence(title, license_values)` returns

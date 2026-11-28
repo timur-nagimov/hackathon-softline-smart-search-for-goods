@@ -56,3 +56,7 @@ Replay: `knowledge/agent_replay/final_eval/`. The manifest records every success
 Unfinished: T-1658, T-1676, T-1682, T-1685, T-1688, T-1699, T-1710. Router T-1696 was absent from this measurement and is handled separately by T-1748/T-1749.
 
 Harness command and SHA-256 are in JSON. Use replay for reproduction; never repeat this live run.
+
+Latency was measured on shared R-1001 alongside other admitted project checks.
+
+Validation: `bash scripts/check.sh` exited 0; ================ 10358 passed, 3 warnings in 483.06s (0:08:03) =================. Focused report/guard tests passed; replay and credential validation passed. Terminal logs are retained in the replay evidence directory.

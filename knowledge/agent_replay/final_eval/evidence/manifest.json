@@ -1,5 +1,5 @@
 {
-  "report_sha256": "f9bcd833f372107a2eeb7b092f4ff738439f54973c3597b2ea33a0a25cb92976",
+  "report_sha256": "357a83e9c4ca21fd37b95be96d1578aefcb174134738d8ea31ff5d66b229b05e",
   "recordings": {
     "path": "knowledge/agent_replay/final_eval",
     "responses": 176,
@@ -189,5 +189,14 @@
     "initial_sha256": "836a160feebd9b83ad8e1f622b33a3a7b6f7b036b59e28fbe0418e844125437b",
     "extension_sha256": "ecfe7669a0ea527748deb916a3c66dddecfebf0078a4650f2d5baf96ae9374e8",
     "command": "uv run --offline --no-sync python data/t1711/run_evaluation.py; then owner-authorized extension: uv run --offline --no-sync python data/t1711/run_evaluation.py --extend-unmeasured (both commands source owner environment without printing credentials)"
+  },
+  "check": {
+    "started_at": "2026-11-28T05:13:12.295083+00:00",
+    "command": "bash scripts/check.sh",
+    "revision": "4fbf07082fd629cc3b4db70248f8752fd6be08f5",
+    "finished_at": "2026-11-28T05:21:16.376189+00:00",
+    "returncode": 0,
+    "terminal_summary": "================ 10358 passed, 3 warnings in 483.06s (0:08:03) =================",
+    "log_sha256": "741f02ba38678b20a35285e02d66616805b9de8bb98a1cc3c03f094141a53157"
   }
 }

@@ -1,0 +1,57 @@
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+root = Path("data/t1711/evidence")
+target = Path("knowledge/agent_replay/final_eval/evidence")
+result = json.loads((root / "check-result.json").read_text())
+assert result["returncode"] == 0
+log = (root / "check.log").read_text()
+summary = next(line for line in reversed(log.splitlines()) if " passed" in line)
+result["terminal_summary"] = summary
+result["log_sha256"] = hashlib.file_digest((root / "check.log").open("rb"), "sha256").hexdigest()
+report_path = Path("reports/agent_metrics.json")
+report = json.loads(report_path.read_text())
+plan = report["measurement_plan"]
+plan["pre_call_spend_rub"] = plan.pop("actual_spend_rub", 0)
+for population in plan["sets"].values():
+    population["measured_before_run"] = population.pop("measured", 0)
+report["limitations"].append(
+    "Measurements ran on shared R-1001 alongside admitted project checks under the 16 GB envelope; latency is observed concurrent-run latency, not an isolated service benchmark."
+)
+report["verification"] = dict(
+    full_check=result,
+    focused_tests=(root / "focused-tests.log").read_text().strip(),
+    replay_validation=json.loads((root / "replay-validation.log").read_text()),
+)
+report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+md = Path("reports/agent_metrics.md")
+md.write_text(
+    md.read_text()
+    + "\nLatency was measured on shared R-1001 alongside other admitted project checks.\n"
+    + "\nValidation: `bash scripts/check.sh` exited 0; "
+    + summary
+    + ". Focused report/guard tests passed; replay and credential validation passed. Terminal logs are retained in the replay evidence directory.\n"
+)
+for name in (
+    "check.log",
+    "check-start.json",
+    "check-result.json",
+    "merge.log",
+    "focused-tests.log",
+    "replay-validation.log",
+    "diff-review.json",
+):
+    shutil.copyfile(root / name, target / name)
+for source, dest in [
+    ("data/t1711/run_check_once.py", "run-check-once.txt"),
+    ("data/t1711/retain_check.py", "retain-check.txt"),
+]:
+    shutil.copyfile(source, target / dest)
+manifest_path = target / "manifest.json"
+manifest = json.loads(manifest_path.read_text())
+manifest["report_sha256"] = hashlib.file_digest(report_path.open("rb"), "sha256").hexdigest()
+manifest["check"] = result
+manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+print(json.dumps(result))

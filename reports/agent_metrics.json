@@ -67791,7 +67791,7 @@
           "b2b-060"
         ],
         "not_selected_query_ids": [],
-        "measured": 0
+        "measured_before_run": 0
       },
       "main": {
         "source": "data/eval/queries.csv",
@@ -67970,7 +67970,7 @@
           "q-fda9ace6f82149c9"
         ],
         "not_selected_query_ids": [],
-        "measured": 0
+        "measured_before_run": 0
       },
       "challenge": {
         "source": "data/eval/challenge.csv",
@@ -68050,15 +68050,15 @@
           "ch-fcf4011f07d25c75"
         ],
         "not_selected_query_ids": [],
-        "measured": 0
+        "measured_before_run": 0
       }
     },
     "projected_per_call_rub": 0.4,
     "projected_calls_upper_midcase": 274,
     "task_cap_rub": 115,
     "new_call_stop_rub": 114,
-    "actual_spend_rub": 0,
-    "guard": "No new provider call at cumulative114 RUB;115RUB cap; preserve recorded rows without repeat"
+    "guard": "No new provider call at cumulative114 RUB;115RUB cap; preserve recorded rows without repeat",
+    "pre_call_spend_rub": 0
   },
   "router": {
     "included": false,
@@ -68092,7 +68092,8 @@
     "Project known prior successful spend 22.132 RUB; older billing unknown, so total project compliance cannot be independently established.",
     "No main/challenge SKU suitability labels: their unsuitable counts are unavailable, never zero.",
     "Full scope amendment occurred during the initial sample; retained per-row measurements preserve the actual order and timestamps.",
-    "Timeout errors return no usage or replay response; these cannot be replayed as successful model answers. No failed request was retried for this task."
+    "Timeout errors return no usage or replay response; these cannot be replayed as successful model answers. No failed request was retried for this task.",
+    "Measurements ran on shared R-1001 alongside admitted project checks under the 16 GB envelope; latency is observed concurrent-run latency, not an isolated service benchmark."
   ],
   "economics": {
     "successful_response_spend_rub": 40.47510000000001,
@@ -68316,5 +68317,25 @@
       "index/metadata.json": "805fdc1eaed5d05a30bfbec95cd376d5589cf024ce6336cd35e25034832de62d"
     },
     "unchanged_since_start": true
+  },
+  "verification": {
+    "full_check": {
+      "started_at": "2026-11-28T05:13:12.295083+00:00",
+      "command": "bash scripts/check.sh",
+      "revision": "4fbf07082fd629cc3b4db70248f8752fd6be08f5",
+      "finished_at": "2026-11-28T05:21:16.376189+00:00",
+      "returncode": 0,
+      "terminal_summary": "================ 10358 passed, 3 warnings in 483.06s (0:08:03) =================",
+      "log_sha256": "741f02ba38678b20a35285e02d66616805b9de8bb98a1cc3c03f094141a53157"
+    },
+    "focused_tests": ".....                                                                    [100%]\n5 passed in 0.17s",
+    "replay_validation": {
+      "credential_scan": "passed; no key/auth header",
+      "kind_counts": {
+        "judge": 24,
+        "parse": 152
+      },
+      "verified_replay_files": 176
+    }
   }
 }

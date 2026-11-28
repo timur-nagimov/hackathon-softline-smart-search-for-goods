@@ -7,6 +7,49 @@ rows and ten existing response files byte-for-byte. Notion row 13 still returns
 zero cards. This records the actual product behavior, including the disagreements
 below; it is not evidence that every search-quality or latency target passes.
 
+## Offline revalidation on final main, 2026-11-28
+
+Attempt A-2056 recovered and read the exact historical timeout-report commit
+`0f52f3cb`, then merged final main `72b7405f` at `f508f6ef`. No live call,
+credential access, historical row or provider response change occurred.
+The old ignored catalogue and terminal logs were absent in this checkout;
+their earlier results below are retained reports, not recovered local artifacts.
+
+A regular-file feed was copied from retained T-1193 after independently checking
+the feed hash above. Rebuilding with original `78f491ec` code and knowledge took
+30.30 seconds, peak RSS 1,613,283,328 bytes. Products and SQLite hashes match the
+original independent pins above; SQLite integrity is `ok`, FTS has 12,538 rows.
+New metadata hash is
+`8677482967c1db064b0a27623b5c5ec2e6b2b9ffa92df91f38a1ccb5b3c3fca3`:
+paths/timing describe this build, so the previous producer's metadata hash is
+not claimed for this rebuilt file.
+
+Fresh actual `record_agent_demo.py --mode replay` at pinned `78f491ec` exits 0,
+prints all 15 outcomes, and has empty stderr. All `SEARCH_LLM_*` settings were
+removed; socket connect/connect_ex/create_connection and DNS were blocked.
+The same actual CLI on merged final main exits 1 before any query (zero outcomes):
+
+```text
+Поле catalogue отличается от исходной записи. Проверьте входные данные или выберите другой --out-dir.
+```
+
+The exact provenance drift is `catalogue.knowledge_sha256.intents.yaml`:
+`3258d5f54a00311df62911a4e4409af8ca539a38695663b86748a8274055df9e`
+became `5e7a60f4054fc12c4d7ec2beed50461d4754c752a82a450da15b9df4e52df452`.
+The aliases and agent-vendor-aliases hashes, feed, products, counts and catalogue
+date remain identical. Main added six proposed vendor spelling aliases for
+Dr.Web/Kaspersky. The guard was not bypassed. Thus the older row-level drift
+below applies only to `bb4ea4de`; final-main buyer outcomes/request keys were
+not reached and are not asserted equal. T-1699 freshness remains unfinished
+under owner #8135; this artifact must not be presented as a final-main replay.
+
+Merged-head affected validation: 42 tests passed in 23.10 seconds
+(`test_agent_pitch_replay`, `test_agent_demo_recording`,
+`test_agent_deterministic_replay`); ruff and diff whitespace checks pass.
+The single authorized failfast verbose full check is pending admission after
+the automatic main check. Fresh logs are retained under consumer-owned ignored
+`data/`; no historical timeout log is claimed locally available.
+
 UTC recording date: 2026-11-27T22:39:17.430163+00:00; final continuation
 2026-11-27T23:04:00–23:04:16 UTC. Runner R-1001, Codex. Original recording revision
 `78f491ecf9add87be3159707081087d02f32abcc` remains pinned in the manifest.

@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import platform
 import subprocess
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -46,7 +47,11 @@ class Hybrid:
         with self.lock:
             key = key_for(kwargs)
             row = self.row
-            event = dict(row=row, request_sha256=key)
+            event = dict(
+                row=row,
+                request_sha256=key,
+                phase="parse" if "intent" in kwargs["schema"].get("properties", {}) else "judge",
+            )
             if (OLD / (key + ".json")).exists():
                 result = self.old.complete_json(**kwargs)
                 event.update(source="t1711_replay", cost_rub=0)
@@ -129,6 +134,8 @@ def main():
         git_sha=sha,
         generated_at=datetime.now(UTC).isoformat(),
         variant="a_default_budgets",
+        machine=dict(platform=platform.platform(), python=platform.python_version()),
+        host_load=json.loads((ROOT / "data/t1749/evidence/quality-admission.json").read_text()),
         variant_b=dict(measured=False, reason="T-1751 budget knobs cancelled and absent from main"),
         catalogue=provenance,
         datasets={},
@@ -137,13 +144,14 @@ def main():
             reasoning="none",
             mode="hybrid_replay_live" if live else "offline_preflight",
         ),
-        default_budgets=dict(wall_s=4, parse_s=3, judge_requested_s=3),
+        default_budgets=dict(wall_s=4, parse_s=3, judge_requested_s=3,
+                             provider_timeout_s=getattr(meter.live, "timeout_s", None)),
         previous_git_sha=previous["git_sha"],
         previous_knowledge_hashes=previous["knowledge_hashes"],
         knowledge_hashes={
             str(p.relative_to(ROOT / "knowledge")): ev.digest(p)
             for p in sorted((ROOT / "knowledge").rglob("*"))
-            if p.is_file() and "agent_replay" not in p.parts
+            if p.is_file() and "final_eval" not in p.parts and "final_router_eval" not in p.parts
         },
         limitations=[
             *ev.LIMITATIONS,

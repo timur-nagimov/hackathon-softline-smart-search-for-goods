@@ -71,7 +71,9 @@ def test_a2_replay_live_accounting_and_explicit_gate():
             assert e["spend_before"] < 39
     assert "Keep the main page on rules" in r["main_page_decision"]
     gate = r["main_page_gate"]
-    assert gate["at_least_as_good_as_rules"] == (gate["agent_hit_at_1"] >= gate["rules_hit_at_1"])
+    assert gate["at_least_as_good_as_rules"] == all(
+        row["agent"] >= row["rules"] for row in gate["per_metric"].values()
+    )
     assert len(r["old_empty_recovery"]["old_empty_query_ids"]) == 34
     assert r["main_page_decision"] in Path("reports/agent_router_metrics.md").read_text()
 

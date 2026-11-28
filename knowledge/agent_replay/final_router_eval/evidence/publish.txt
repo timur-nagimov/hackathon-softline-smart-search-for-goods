@@ -2,6 +2,7 @@
 
 import json
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 
 from search.agent import evaluate as ev
@@ -17,7 +18,9 @@ def render(r):
         "",
         r["main_page_decision"],
         "",
-        f"Measured main `{r['git_sha']}` on {r['generated_at']}; Qwen3.6 35B, Yandex AI Studio, reasoning off.",
+        f"Measured main `{r['git_sha']}` on {r['generated_at']}; configured model Qwen3.6 35B, Yandex AI Studio, reasoning off.",
+        f"Provider evidence: {r['provider']['live_attempts']} live attempts, {r['provider']['live_successes']} successful new live responses, {r['provider']['old_replay_calls']} T-1711 replay calls.",
+        r["host_load"]["description"],
         "Variant (a): default budgets, exact-request replay first; live calls only for missing recordings. Variant (b) was not measured: T-1751 budget knobs were cancelled and did not enter main.",
         "",
         f"Successful live-response usage: **{r['economics']['successful_live_spend_rub']:.6f} RUB**; cap 40 RUB, guard 39 RUB (owner #8214 supersedes the old A2 25 RUB). Error billing and actual invoiced spend are unknown; errors reserve 1 RUB each in the guard.",
@@ -44,6 +47,14 @@ def render(r):
         lines.append(
             f"| {name} | {c['simple_rows']} ({c['rules_route_share']:.2%}) | {c['complex_rows']} ({c['agent_route_share']:.2%}) | {c['provider_called_rows']} | {c['answered_rules_rows']} | {c['answered_llm_rows']} | {c['old_replay_rows']} | {c['live_attempt_rows']} | {c['replay_only_rows']} | {c['old_replay_calls']} / {c['requested_calls']} | {c['old_timeout_rows']} |"
         )
+    lines += [
+        "", "| Test set | Recorded/provider-returned call p50 / p95 ms | LLM route with no provider call |",
+        "|---|---|---:|",
+    ]
+    for name, d in r["datasets"].items():
+        metadata = d["splits"]["test"]["systems"]["agent"]["operations"]["observed_provider_latency_metadata"]
+        c = d["routing_and_replay"]
+        lines.append(f"| {name} | {metadata['p50_ms']} / {metadata['p95_ms']} | {c['complex_rows']-c['provider_called_rows']} |")
     lines += [
         "",
         r["routing_comparison"],
@@ -77,6 +88,14 @@ def main():
     r = json.loads((EVIDENCE / "result.json").read_text())
     prior = json.loads(Path("reports/agent_metrics.json").read_text())
     ledger = json.loads((EVIDENCE / "provider-ledger.json").read_text())
+    r["measurement_started_at"] = r["generated_at"]
+    r["generated_at"] = datetime.now(UTC).isoformat()
+    r["provider"].update(
+        live_attempts=sum(e["source"] == "live" for e in ledger),
+        live_successes=sum(e["source"] == "live" and e.get("outcome") == "success" for e in ledger),
+        old_replay_calls=sum(e["source"] == "t1711_replay" for e in ledger),
+        live_model_evidence=any(e["source"] == "live" and e.get("outcome") == "success" for e in ledger),
+    )
     old_ledger = [
         json.loads(s)
         for s in Path("knowledge/agent_replay/final_eval/evidence/provider-ledger.jsonl")
@@ -105,6 +124,7 @@ def main():
             agent_route_share=1 - len(simple) / len(records),
             simple_query_ids=simple,
             provider_called_rows=len({e["row"] for e in events}),
+            routed_without_provider_query_ids=[qid for qid in records if qid not in simple and name+"/"+qid not in {e["row"] for e in events}],
             answered_rules_rows=sum(v for k, v in sources.items() if k != "llm"),
             answered_llm_rows=sources["llm"],
             answer_sources=dict(sources),
@@ -116,6 +136,9 @@ def main():
             mixed_replay_live_rows=len(set(old_rows) & set(live_rows)),
             old_replay_calls=sum(e["source"] == "t1711_replay" for e in events),
             requested_calls=len(events),
+            exact_replay_hit_rate=sum(e["source"] == "t1711_replay" for e in events)/len(events) if events else None,
+            missing_old_recording_calls=sum(e["source"] in ("live", "budget_blocked") for e in events),
+            phases={phase: dict(Counter(e["source"] for e in events if e["phase"] == phase)) for phase in ("parse", "judge")},
             old_timeout_rows=len(
                 {
                     e["row"]
@@ -131,15 +154,25 @@ def main():
             s["actual_live_rub_per_query"] = cost / len(records) if system == "agent" else 0
     systems = r["datasets"]["main"]["splits"]["test"]["systems"]
     agent, rules = [systems[s]["quality"]["hit_at_1"] for s in ("agent", "rules")]
-    good = agent >= rules
+    main_comparison = {
+        metric: dict(
+            agent=systems["agent"]["quality"][metric],
+            rules=systems["rules"]["quality"][metric],
+            at_least_as_good=systems["agent"]["quality"][metric]
+            >= systems["rules"]["quality"][metric],
+        )
+        for metric in ("hit_at_1", "recall_at_4", "intent_accuracy")
+    }
+    good = all(row["at_least_as_good"] for row in main_comparison.values())
     r["main_page_gate"] = dict(
         at_least_as_good_as_rules=good,
         hit_target=agent >= 0.95,
         agent_hit_at_1=agent,
         rules_hit_at_1=rules,
+        per_metric=main_comparison,
     )
     r["main_page_decision"] = (
-        f"Keep the main page on rules. Router+agent main-test Hit@1 {agent:.6f}, rules {rules:.6f}; router+agent is {'at least as good as' if good else 'worse than'} rules on these identical rows (Hit@1); >=0.95 target {'passes' if agent >= 0.95 else 'fails'}."
+        f"Keep the main page on rules. Router+agent main-test Hit@1 {agent:.6f}, rules {rules:.6f}; router+agent {'is at least as good as rules in Hit@1, Recall@4 and intent' if good else 'does not match rules across Hit@1, Recall@4 and intent'} on these identical rows; >=0.95 Hit@1 target {'passes' if agent >= 0.95 else 'fails'}."
     )
     old_empty = [
         qid
@@ -161,6 +194,11 @@ def main():
         "Historical c2afe7be route counts: main test 159 rules / 10 agent; B2B test 1 rules / 34 agent. Current measured counts are in the table above; challenge had no historical count."
     )
     r["target_status"] = ev.target_status(r["datasets"])
+    for system in ("agent", "rules"):
+        value = r["datasets"]["main"]["splits"]["test"]["systems"][system]["quality"]["intent_accuracy"]
+        r["target_status"][f"main_test_{system}_intent_accuracy"] = dict(
+            value=value, target=.9, relation="ge", status="pass" if value >= .9 else "fail"
+        )
     for name, value, bound, relation in (
         (
             "main_llm_route_share",
@@ -195,6 +233,7 @@ def main():
                 (name in ("main", "challenge") and metric == "unsuitable_top4")
                 or metric in ("p50_latency", "rub_per_query")
                 or (name == "b2b" and metric in ("hit_at_1", "recall_at_4", "intent_accuracy"))
+                or (name == "challenge" and metric in ("hit_at_1", "recall_at_4"))
             ):
                 r["target_status"][f"{name}_{metric}_numerical_target"] = dict(
                     status="unavailable",

@@ -61,6 +61,19 @@ After these source-witness updates, the seven affected/base-selection suites
 passed all 380 tests in 92.93 seconds (one existing Starlette warning). Latest
 main `e837558` merged cleanly before the replacement full check.
 
+Recovery in attempt T-1682-e2-a2 confirmed that the replacement check's session
+37233, log and terminal result did not survive the previous attempt (#7493/#7494).
+That run is unverified; it supplies no passing full-check evidence. The exact
+implementation and witness commit `74a6b3ba373f5ef9cbb6845bb6cfe9db4356a8b1`
+survived unchanged. Current main `88a4c55` merged cleanly as `5c99802`, preserving
+both T-1291's verified catalogue-scope assertions and this task's CSP base
+SKU/price/URL assertions in the transport tests. The whole task diff was reviewed.
+The prior 380 affected-test and seven full-feed HTTP observations above remain
+historical evidence. A fresh full check is required on this merged branch.
+Its initial admission measurement found aggregate runner process-tree RSS
+7,777,763,328 bytes; another expected 4.3 GB check would exceed the shared
+8,000,000,000-byte budget, so no replacement was started at that measurement.
+
 `search.rank.search` keeps its public signature and card fields. Its existing
 `_select_variants` accepts an optional query string, while two-argument callers
 remain valid. SKU-local `_software_offer_evidence(title, license_values)` returns

@@ -5,10 +5,10 @@
 
 | Field | Meaning |
 | --- | --- |
-| `source_population` | `representative_sample` only for the verified committed feed fixture; otherwise `unknown`. There is no inferred full-catalogue value. |
+| `source_population` | `representative_sample` for the verified committed fixture, `full_catalogue` for the frozen full-feed identity confirmed by the report, otherwise `unknown`. |
 | `source_sha256` | Verified fixture SHA-256, or the syntactically valid source hash recorded by internally consistent build metadata. Null when evidence is missing, invalid, inconsistent or unverifiable. Consult `source_scope_evidence` before interpreting this hash. |
-| `source_scope_evidence` | `verified_fixture`, `unverified_build_metadata` or `unavailable`. Unknown-source build metadata records a claim by the builder; its hash does not independently prove source identity or catalogue completeness. |
-| `label` | `Репрезентативная выборка фида (не полный каталог)` or `Снимок каталога: охват источника не подтверждён`. Human labels contain no filesystem paths. |
+| `source_scope_evidence` | `verified_fixture`, `verified_frozen_feed`, `unverified_build_metadata` or `unavailable`. Unknown-source build metadata records a claim by the builder; its hash does not independently prove source identity or catalogue completeness. |
+| `label` | Verified sample label, `Полный каталог Softline: 12 538 товаров, снимок от 25.11.2026` for the frozen full feed, or `Снимок каталога: охват источника не подтверждён`. Human labels contain no filesystem paths. |
 | `fixture` | Existing loading-mode flag: true only for automatic fixture fallback; false for every built index and explicitly injected product list. |
 | `count` | Existing actual number of loaded product families. Counts do not establish population scope. |
 
@@ -32,8 +32,19 @@ index establishes sample/full scope. Missing or corrupt expected fixture assets
 prevent verification. Explicit product injection stays unknown even if the caller
 also supplies a genuine index path or injects the fixture's actual products.
 
+Full-feed confirmation additionally matches both `source_sha256` and `source_bytes`
+against `reports/metrics.json` → `quality.artifacts["data/t1155/full/feed.xml"]`.
+The report's `quality.catalogue` must identify the same hash, frozen full-feed scope
+and product count. The displayed count and date come from the validated index's
+`products` and `catalog_date`; none of these values is hardcoded in the helper.
+A missing or malformed report, or a different hash, byte count or product count,
+cannot establish full scope. The existing fixture verification remains independent
+of the report. Synthetic controls exercise the matching identity through the real
+landing route and differ by one hash digit or one source byte; these controls do
+not claim to have loaded or measured the actual full feed.
+
 The existing build metadata is unsigned. This is a conservative provenance label,
-not authentication of arbitrary hostile index producers. It makes no full-feed,
+not authentication of arbitrary hostile index producers. It makes no
 search-quality, measured-demand or performance claim. Baseline site-mode responses
 retain their independent cached-observation evidence contract.
 
@@ -49,3 +60,14 @@ Integration preserves the API's optional synthetic context, agent routes and pin
 FTS validation. T-1291's final verification is the project check after merging
 origin/main, as specified by its current contract. No full-feed measurement is
 claimed by these fixture tests.
+
+T-1753 verification (2026-11-28): the single worker `bash scripts/check.sh`
+at `ad23a66e` reported 10,376 passes and two obsolete switch/request assertions.
+`fb09ff20` updates only the navigation radio assertion and preserves explicit
+`mode=smart`, leaving the category regression unchanged. The final focused run
+of all web/scope/navigation/category tests and related API, provenance and agent
+route controls passed 554 tests; ruff passed. Full terminal output and input
+manifests are retained in the T-1753 agflow handoff. The final complete verdict
+belongs to the submission runner; no second worker full check was run. Optional
+Chromium commands were not executed because Playwright is absent; the required
+Node DOM tests executed the actual `app.js` with real offline API responses.

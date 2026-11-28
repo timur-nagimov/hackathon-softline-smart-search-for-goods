@@ -94,6 +94,28 @@ def test_a1_a2_integrity_valid_order_duplicates_denial_and_no_genuine_coverage(t
             assert record["provenance"] == "manual_import"
 
 
+def test_astra_linux_site_api_remains_available_without_ui_toggle(tmp_path):
+    products = parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+    rows = [{"name": QUERY, "url": "https://store.softline.ru/synthetic-a/"}]
+    source = tmp_path / "synthetic.json"
+    source.write_text(json.dumps(rows))
+    root = tmp_path / "cache"
+    import_saved(source, query="astra linux",
+                 source_url="https://store.softline.ru/search/?query=astra+linux",
+                 fetched_at="2026-11-26T12:00:00+00:00", saved_by="SYNTHETIC API control",
+                 root=root, products=[p.to_dict() for p in products])
+    before = {p: p.read_bytes() for p in root.iterdir() if p.is_file()}
+    with TestClient(create_app(products=products, baseline_dir=root)) as client:
+        assert 'name="mode"' not in client.get("/").text
+        payload = client.get("/search?q=astra+linux&mode=site").json()
+        assert payload["baseline"]["status"] == "available"
+        assert [(r["name"], r["url"]) for r in payload["results"]] == [
+            (r["name"], r["url"]) for r in rows]
+        assert payload["results"][0]["product_key"] == KEY
+        assert payload["recommendations"] == []
+    assert {p: p.read_bytes() for p in root.iterdir() if p.is_file()} == before
+
+
 @contextmanager
 def real_http(client):
     class Handler(BaseHTTPRequestHandler):

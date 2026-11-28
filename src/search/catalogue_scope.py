@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 from search import project_path
@@ -41,6 +42,29 @@ def _fixture_evidence() -> tuple[Path, dict]:
     ):
         raise ValueError("Fixture does not match expected provenance")
     return fixture, provenance
+
+
+def _full_feed_label(metadata: dict) -> str | None:
+    """Match the pinned build to the frozen report, without reopening its source."""
+    try:
+        quality = _read_object(project_path("reports/metrics.json"))["quality"]
+        feed = quality["artifacts"]["data/t1155/full/feed.xml"]
+        catalogue = quality["catalogue"]
+        if (
+            metadata["source_sha256"] != feed["sha256"]
+            or metadata["source_bytes"] != feed["bytes"]
+            or type(feed["bytes"]) is not int
+            or catalogue["scope"] != "frozen full feed"
+            or catalogue["source_sha256"] != feed["sha256"]
+            or type(catalogue["products"]) is not int
+            or metadata["products"] != catalogue["products"]
+        ):
+            return None
+        observed = date.fromisoformat(metadata["catalog_date"][:10]).strftime("%d.%m.%Y")
+        count = f'{metadata["products"]:,}'.replace(",", " ")
+        return f"Полный каталог Softline: {count} товаров, снимок от {observed}"
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError):
+        return None
 
 
 def catalogue_scope(
@@ -92,6 +116,14 @@ def catalogue_scope(
             ):
                 raise ValueError("Inconsistent build metadata")
             result.update(source_sha256=digest, source_scope_evidence="unverified_build_metadata")
+            full_label = _full_feed_label(metadata)
+            if full_label:
+                result.update(
+                    source_population="full_catalogue",
+                    source_scope_evidence="verified_frozen_feed",
+                    label=full_label,
+                )
+                return result
             fixture, provenance = _fixture_evidence()
         if metadata["source_sha256"] != provenance["fixture_sha256"]:
             return result

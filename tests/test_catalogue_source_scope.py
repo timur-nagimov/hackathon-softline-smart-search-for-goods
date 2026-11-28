@@ -14,6 +14,7 @@ from search import api, catalogue_scope, project_path
 from search.build import build_index, load_products
 from search.catalogue_scope import SAMPLE_LABEL, UNKNOWN_LABEL
 from search.feed import parse_feed
+from search.models import Product
 
 FIXTURE = project_path("tests/fixtures/feed_sample.xml")
 
@@ -202,3 +203,81 @@ def test_a2_scope_and_fts_stay_with_pinned_generation(built, tmp_path, monkeypat
             payload = observe(fresh, "unknown", False, unknown_sha)
             assert payload["catalog"]["source_scope_evidence"] == "unverified_build_metadata"
             assert fresh.app.state.index != old_generation
+
+
+@pytest.mark.parametrize("damage", [None, "hash", "bytes"])
+def test_frozen_full_feed_label_through_landing(tmp_path, damage):
+    """Synthetic index with the report's source identity; no full-feed measurement."""
+    recorded = json.loads(project_path("reports/metrics.json").read_text())
+    quality = recorded["quality"]
+    feed = quality["artifacts"]["data/t1155/full/feed.xml"]
+    count = quality["catalogue"]["products"]
+    # The date comes from the recorded index metadata, just as in production.
+    date = recorded["final_evaluation"]["input_verification"]["metadata"]["catalog_date"]
+    products = [Product(product_key=f"synthetic:{i}", name=f"Synthetic {i}",
+                        raw_fields={"catalog_date": date}) for i in range(count)]
+    index = tmp_path / "index"
+    index.mkdir()
+    (index / "products.json").write_text(json.dumps([p.to_dict() for p in products]))
+    metadata = {
+        "source": "deleted-source.xml", "source_sha256": feed["sha256"],
+        "source_bytes": feed["bytes"], "products": count, "variants": 0,
+        "products_by_type": {"софт": count}, "catalog_date": date,
+    }
+    if damage == "hash":
+        metadata["source_sha256"] = ("0" if feed["sha256"][0] != "0" else "1") + feed["sha256"][1:]
+    elif damage == "bytes":
+        metadata["source_bytes"] += 1
+    (index / "metadata.json").write_text(json.dumps(metadata))
+    with TestClient(api.create_app(index_dir=index)) as client:
+        page = client.get("/")
+        assert page.status_code == 200
+        if damage:
+            assert UNKNOWN_LABEL in page.text
+            assert "Полный каталог Softline:" not in page.text
+        else:
+            assert "Полный каталог Softline: 12 538 товаров, снимок от 25.11.2026" in page.text
+
+
+@pytest.mark.parametrize("report_damage", [None, "missing", "invalid", "count", "hash", "bytes"])
+def test_full_feed_values_are_read_from_files(built, tmp_path, monkeypatch, report_damage):
+    output, metadata = built
+    index = tmp_path / "index"
+    shutil.copytree(output, index)
+    # An independently authored report control proves values aren't hardcoded.
+    metadata = {**metadata, "source_sha256": "a" * 64, "source_bytes": 1234567,
+                "catalog_date": "2024-02-29 10:15"}
+    (index / "metadata.json").write_text(json.dumps(metadata))
+    products = load_products(index)
+    for product in products:
+        product.raw_fields["catalog_date"] = metadata["catalog_date"]
+    feed = {"sha256": metadata["source_sha256"], "bytes": metadata["source_bytes"]}
+    catalogue = {"source_sha256": feed["sha256"], "products": metadata["products"],
+                 "scope": "frozen full feed"}
+    if report_damage == "count":
+        catalogue["products"] += 1
+    elif report_damage == "hash":
+        feed["sha256"] = "b" * 64
+    elif report_damage == "bytes":
+        feed["bytes"] += 1
+    report = tmp_path / "metrics.json"
+    if report_damage != "missing":
+        report.write_text("{" if report_damage == "invalid" else json.dumps({"quality": {
+            "artifacts": {"data/t1155/full/feed.xml": feed}, "catalogue": catalogue,
+        }}))
+    original = catalogue_scope.project_path
+    monkeypatch.setattr(catalogue_scope, "project_path",
+                        lambda p: report if p == "reports/metrics.json" else original(p))
+    result = catalogue_scope.catalogue_scope(products,
+                                           product_file=(index / "products.json").resolve())
+    if report_damage:
+        assert result["label"] == UNKNOWN_LABEL
+        assert result["source_population"] == "unknown"
+    else:
+        from datetime import date
+
+        day = date.fromisoformat(metadata["catalog_date"][:10]).strftime("%d.%m.%Y")
+        count = f'{metadata["products"]:,}'.replace(",", " ")
+        assert result["label"] == f"Полный каталог Softline: {count} товаров, снимок от {day}"
+        assert result["source_population"] == "full_catalogue"
+        assert result["source_scope_evidence"] == "verified_frozen_feed"

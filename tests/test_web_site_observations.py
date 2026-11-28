@@ -94,6 +94,28 @@ def test_a1_a2_integrity_valid_order_duplicates_denial_and_no_genuine_coverage(t
             assert record["provenance"] == "manual_import"
 
 
+def test_astra_linux_site_api_remains_available_without_ui_toggle(tmp_path):
+    products = parse_feed(project_path("tests/fixtures/feed_sample.xml"))
+    rows = [{"name": QUERY, "url": "https://store.softline.ru/synthetic-a/"}]
+    source = tmp_path / "synthetic.json"
+    source.write_text(json.dumps(rows))
+    root = tmp_path / "cache"
+    import_saved(source, query="astra linux",
+                 source_url="https://store.softline.ru/search/?query=astra+linux",
+                 fetched_at="2026-11-26T12:00:00+00:00", saved_by="SYNTHETIC API control",
+                 root=root, products=[p.to_dict() for p in products])
+    before = {p: p.read_bytes() for p in root.iterdir() if p.is_file()}
+    with TestClient(create_app(products=products, baseline_dir=root)) as client:
+        assert 'name="mode"' not in client.get("/").text
+        payload = client.get("/search?q=astra+linux&mode=site").json()
+        assert payload["baseline"]["status"] == "available"
+        assert [(r["name"], r["url"]) for r in payload["results"]] == [
+            (r["name"], r["url"]) for r in rows]
+        assert payload["results"][0]["product_key"] == KEY
+        assert payload["recommendations"] == []
+    assert {p: p.read_bytes() for p in root.iterdir() if p.is_file()} == before
+
+
 @contextmanager
 def real_http(client):
     class Handler(BaseHTTPRequestHandler):
@@ -137,7 +159,7 @@ def browser_check():
     from playwright.sync_api import expect, sync_playwright
 
     with TemporaryDirectory(dir=project_path("data")) as temporary:
-        with saved_site(Path(temporary)) as (client, _root, cases):
+        with saved_site(Path(temporary)) as (client, _root, _cases):
             with real_http(client) as origin, sync_playwright() as pw:
                 browser = pw.chromium.launch()
                 try:
@@ -149,7 +171,7 @@ def browser_check():
                     page.on("pageerror", lambda error: errors.append(str(error)))
                     page.goto(origin)
                     query = page.locator("#query")
-                    page.locator('input[value="site"]').check()
+                    expect(page.locator('input[name="mode"]')).to_have_count(0)
 
                     def search(text):
                         query.fill(text)
@@ -157,53 +179,9 @@ def browser_check():
                             query.press("Enter")
                         return response.value.json()
 
-                    def check_site(text):
-                        rows = cases[text]
-                        expect(page.locator("#status")).to_contain_text(
-                            f"Сохранённая выдача сайта: {len(rows)} наблюдений")
-                        expect(page.locator("#results .site-observation")).to_have_count(len(rows))
-                        assert page.locator("#results h3").all_text_contents() == [
-                            r["name"] for r in rows]
-                        assert page.locator("#results .product-link").evaluate_all(
-                            "links => links.map(a => a.href)") == [r["url"] for r in rows]
-                        claims = page.locator("#results select, #results img, #results .price, "
-                                              "#results .badge, #results .parameters")
-                        expect(claims).to_have_count(0)
-                        assert "Цена по запросу" not in page.locator("#results").inner_text()
-                        expect(page.locator("#status")).to_contain_text("2026-11-26")
-
-                    for text in cases:
-                        search(text)
-                        check_site(text)
-                    expect(page.locator("#results img, #results script")).to_have_count(0)
-                    assert page.evaluate("window.injected") is None
-                    # Deliberately malformed response controls supplement (never replace)
-                    # the integrity-valid cache path and real API URL rejection above.
-                    malformed = client.get("/search", params={
-                        "q": "synthetic novel", "mode": "site"}).json()
-                    for index, url in enumerate(["javascript:window.injected=true",
-                                                 "data:text/html,<script>alert(1)</script>",
-                                                 "file:///etc/passwd", "//evil.invalid/path"]):
-                        malformed["results"][index]["url"] = url
-                        malformed["results"][index]["section"] = str(index % 2)
-                    page.route("**/search?*", lambda route: route.fulfill(json=malformed))
-                    search("synthetic malformed response")
-                    expect(page.locator("#results .site-observation")).to_have_count(6)
-                    expect(page.locator("#results .product-link")).to_have_count(2)
-                    assert page.locator("#results h3").all_text_contents() == [
-                        r["name"] for r in malformed["results"]]
-                    assert page.evaluate("window.injected") is None
-                    page.unroute("**/search?*")
-                    for text in ("synthetic denied", "synthetic unsafe", "missing"):
-                        search(text)
-                        expect(page.locator("#status")).to_contain_text("Выдача сайта недоступна")
-                        expect(page.locator("#results .card")).to_have_count(0)
-
-                    search(QUERY)
-                    check_site(QUERY)
-                    with page.expect_response("**/search?*") as received:
-                        page.locator('input[value="smart"]').check()
-                    payload = received.value.json()
+                    # Saved-site behaviour remains covered by direct API tests above.
+                    # The main page always submits to the rules search.
+                    payload = search(QUERY)
                     row = next(r for r in payload["results"] if r["product_key"] == KEY)
                     card = page.locator(f'#results .card[data-product-key="{KEY}"]')
                     select = card.locator("select")
@@ -228,22 +206,22 @@ def browser_check():
                     keys = page.locator("#results .card").evaluate_all(
                         "cards => cards.map(c => c.dataset.productKey)")
                     assert len(keys) == len(set(keys))
-                    # Hold actual API responses, ignoring abort to exercise mode ABA.
+                    # Hold actual API responses, ignoring abort for repeated submits.
                     page.evaluate("siteAudit.hold = true")
-                    for mode, count in [("site", 1), ("smart", 2), ("site", 3)]:
-                        page.locator(f'input[value="{mode}"]').check()
+                    for count in (1, 2, 3):
+                        query.press("Enter")
                         page.wait_for_function("n => siteAudit.pending.length === n", arg=count)
                     page.evaluate("siteAudit.pending[2]()")
-                    check_site(QUERY)
+                    expect(page.locator("#results .card")).to_have_count(len(keys))
                     page.evaluate("siteAudit.pending[1](); siteAudit.pending[0]()")
                     page.evaluate("() => new Promise(r => requestAnimationFrame(r))")
-                    check_site(QUERY)
+                    expect(page.locator("#results .card")).to_have_count(len(keys))
                     assert not errors, errors
                 finally:
                     browser.close()
                     assert not browser.is_connected()
-    print("PASS synthetic cache→API→Chromium: ordered rows/duplicates, safe text/URLs, "
-          "unavailable caches, 803 smart labels/SKU prices/terms, mode ABA; cache unchanged; "
+    print("PASS synthetic API→Chromium: smart-only UI, "
+          "803 smart labels/SKU prices/terms, repeated submits; cache unchanged; "
           "zero genuine website observations. Browser/server closed.")
 
 

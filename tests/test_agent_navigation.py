@@ -31,7 +31,7 @@ def test_root_exposes_named_native_agent_link_and_preserves_search(client):
     assert document.xpath('//form[@id="search-form"]//input[@id="query"]')
     assert document.xpath('//input[@id="query"]/@aria-controls') == ["suggestions"]
     assert document.xpath('//*[@id="suggestions"]/@role') == ["listbox"]
-    assert set(document.xpath('//input[@name="mode"]/@value')) == {"smart", "site"}
+    assert not document.xpath('//input[@name="mode"]')
     assert document.xpath('//header//a[@href="/"]')
 
 

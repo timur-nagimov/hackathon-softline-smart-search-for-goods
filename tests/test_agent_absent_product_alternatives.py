@@ -154,7 +154,10 @@ def test_a1_fake_provider_gets_knowledge_base_software_and_no_network_card(
             reason.startswith("Отличие от запрошенного:") and "«Notion Enterprise»" in reason
             for reason in card.reasons
         )
-        assert any("по назначению «база знаний»" in reason for reason in card.reasons)
+        assert any(
+            "Смежная категория" in reason and "задаче «база знаний» не подтверждено" in reason
+            for reason in card.reasons
+        )
     # A network card the words matched was traced as rejected, not shown.
     if any("корпоративная" in query for query in search_queries):
         rejected = {r.product_key: r.reason_code for r in trace.rejected}
@@ -208,8 +211,8 @@ def test_tool_puts_need_software_first_and_demotes_word_matched_hardware(product
     assert all(card["kind"] == "software" and card["need"] == "база знаний" for card in relevant)
     assert all("role_hint" not in card and "absent" not in card for card in relevant)
     assert relevant[0]["reason"] == (
-        "Подобрано по назначению «база знаний»: категория каталога «Программное обеспечение "
-        "для работы с документами». Проверьте, что функции подходят для задачи."
+        "Смежная категория «Программное обеспечение для работы с документами». "
+        "Соответствие задаче «база знаний» не подтверждено."
     )
     nics = [card for card in cards if card["product_key"] in NIC_KEYS]
     assert len(nics) == 2 and not any(card["relevant"] for card in nics)
@@ -221,7 +224,8 @@ def test_tool_puts_need_software_first_and_demotes_word_matched_hardware(product
     assert call.args["alternatives"] == {
         "absent": [], "need": "база знаний", "alternatives": 6, "context": [],
         "context_removed": 0, "hardware_removed": 2,
-        "note": "программные альтернативы по назначению «база знаний»: 6; оборудование, "
+        "note": "подтверждено по назначению: 0, смежных: 6; "
+        "Замену базы знаний в этом каталоге подтвердить не удалось; оборудование, "
         "совпавшее отдельными словами, не предлагается: 2.",
     }
     assert call.result_count == len(cards)
@@ -291,7 +295,8 @@ def test_another_absent_name_gets_the_same_honest_alternatives(products, catalog
     assert_software_only(result, catalog)
     for card in result.cards:
         assert any(
-            "«Confluence» в каталоге нет. Альтернатива по назначению «совместная работа»" in r
+            "«Confluence» в каталоге нет. Смежная категория" in r
+            and "задаче «совместная работа» не подтверждено" in r
             for r in card.reasons
         )
     assert alternative_calls(result)[0]["absent"] == ["Confluence"]

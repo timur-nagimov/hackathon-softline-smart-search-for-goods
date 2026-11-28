@@ -1109,28 +1109,52 @@ def _vendor_forms(product: Product) -> set[str]:
     return names - {""}
 
 
+def _mention_spans(words: list[str], phrase: str) -> list[tuple[int, int]]:
+    """The shortest token span matching a phrase at each start, including joined names."""
+    matches = []
+    for start in range(len(words)):
+        for end in range(start + 1, len(words) + 1):
+            if not _match(" ".join(words[start:end]), phrase):
+                continue
+            if end > start + 1 and (
+                _match(" ".join(words[start + 1:end]), phrase)
+                or _match(" ".join(words[start:end - 1]), phrase)
+            ):
+                break
+            matches.append((start, end))
+            break
+    return matches
+
+
 def _separate_mentions(query: str, category: str, vendor: str) -> bool:
     """The category and vendor need independent token spans, including joined names."""
     words = query.split()
-
-    def spans(phrase):
-        matches = []
-        for start in range(len(words)):
-            for end in range(start + 1, len(words) + 1):
-                if not _match(" ".join(words[start:end]), phrase):
-                    continue
-                if end > start + 1 and (
-                    _match(" ".join(words[start + 1:end]), phrase)
-                    or _match(" ".join(words[start:end - 1]), phrase)
-                ):
-                    break
-                matches.append((start, end))
-                break
-        return matches
-
     return any(left_end <= right_start or right_end <= left_start
-               for left_start, left_end in spans(category)
-               for right_start, right_end in spans(vendor))
+               for left_start, left_end in _mention_spans(words, category)
+               for right_start, right_end in _mention_spans(words, vendor))
+
+
+def _vendor_mentions(candidates: list, query: str, category_phrase: str,
+                     products: Sequence[Product]) -> list:
+    """Vendor candidates and catalogue vendor forms outside the category's own span."""
+    vendors = [c for c in candidates if all(e["kind"] == "vendor" for e in c[3])
+               and not _match(category_phrase, normalize(c[3][0]["matched"]))]
+    forms = {}
+    sources = set()
+    for product in products:
+        source = (product.vendor, product.vendor_url, product.raw_fields.get("vendor", ""))
+        if product.vendor and source not in sources:
+            sources.add(source)
+            forms.setdefault(product.vendor, set()).update(_vendor_forms(product))
+    for vendor, phrases in forms.items():
+        for phrase in sorted(phrases):
+            if not _match(category_phrase, phrase) and (match := _match(query, phrase)):
+                score, label = match
+                vendors.append((score, len(phrase), label, [{
+                    "kind": "vendor", "vendor": vendor, "name": vendor, "matched": phrase,
+                }], None))
+    return [c for c in vendors if _separate_mentions(
+        query, category_phrase, normalize(c[3][0]["matched"]))]
 
 
 def _hardware_vendor_scope(selected: list, candidates: list, query: str,
@@ -1149,24 +1173,7 @@ def _hardware_vendor_scope(selected: list, candidates: list, query: str,
         return selected
     category = max(hardware, key=lambda c: (c[0], c[1]))
     category_phrase = normalize(category[3][0]["matched"])
-    vendors = [c for c in candidates if all(e["kind"] == "vendor" for e in c[3])
-               and not _match(category_phrase, normalize(c[3][0]["matched"]))]
-    forms = {}
-    sources = set()
-    for product in products:
-        source = (product.vendor, product.vendor_url, product.raw_fields.get("vendor", ""))
-        if product.vendor and source not in sources:
-            sources.add(source)
-            forms.setdefault(product.vendor, set()).update(_vendor_forms(product))
-    for vendor, phrases in forms.items():
-        for phrase in sorted(phrases):
-            if not _match(category_phrase, phrase) and (match := _match(query, phrase)):
-                score, label = match
-                vendors.append((score, len(phrase), label, [{
-                    "kind": "vendor", "vendor": vendor, "name": vendor, "matched": phrase,
-                }], None))
-    vendors = [c for c in vendors if _separate_mentions(
-        query, category_phrase, normalize(c[3][0]["matched"]))]
+    vendors = _vendor_mentions(candidates, query, category_phrase, products)
     if not vendors:
         return selected
     best = max((c[0], c[1]) for c in vendors)
@@ -1195,6 +1202,121 @@ def _hardware_vendor_scope(selected: list, candidates: list, query: str,
             *((c[0], c[1], c[2], [], c[4]) for c in vendors)]
 
 
+@lru_cache(maxsize=65536)
+def _content_words(name: str) -> str:
+    """A product name without the stop words that a request's identity omits."""
+    return " ".join(word for word in normalize(name).split() if word not in _STOP)
+
+
+def _leading_name(product: Product, words: list[str]) -> bool:
+    """A name starts with these complete words, optionally after its vendor.
+
+    A quoted catalogue title such as «Континент» is the product's own name too.
+    """
+    name = _display_identity(product.name).split()
+    vendor = [word for word in normalize(product.vendor).split() if word not in _LEGAL]
+    forms = [name, name[len(vendor):]] if vendor and name[:len(vendor)] == vendor else [name]
+    forms += [normalize(title).split() for title in re.findall(r"«([^«»]+)»", product.name)]
+    return any(form[:len(words)] == words for form in forms)
+
+
+def _software_brand_scope(selected: list, candidates: list, query: str,
+                          products: Sequence[Product], definitions: dict) -> list:
+    """Rank a separately named brand's category members first, then the other members.
+
+    The brand is literal catalogue text outside the category phrase: a vendor form,
+    the leading words of member names, or a product name containing the whole
+    request. An explicitly enumerated scope (sourced keys or feed category) is not
+    exhaustive, so a product so named outside it follows as its own exact identity;
+    a semantic category's rule already decided that product is another kind.
+    Spelling corrections and vocabulary aliases are no stronger evidence than the
+    category phrase itself, so they keep its order. Vendor-specific categories and
+    hardware keep their own scope rules.
+    """
+    if not selected or not selected[0][3] or any(
+        e["kind"] != "category" or e.get("product_type") == "электроника" or e.get("vendor")
+        for e in selected[0][3]
+    ):
+        return selected
+    category = selected[0]
+    phrase = normalize(category[3][0]["matched"])
+    words = query.split()
+    spans = _mention_spans(words, phrase)
+    if not spans:
+        return selected
+    start, end = spans[0]
+    # Purchase, version and stop words around the category phrase name no brand.
+    runs = [run for run in (_identity(" ".join(part)).split()
+                            for part in (words[:start], words[end:]))
+            if any(char.isalpha() for char in "".join(run))]
+    if not runs:
+        return selected
+    members = {key for entity in category[3] for key in entity["product_keys"]}
+    by_key = {p.product_key: p for p in products}
+    brands = {}
+    for candidate in _vendor_mentions(candidates, query, phrase, products):
+        if candidate[2] != "exact":
+            continue
+        for vendor in candidate[3]:
+            brands.setdefault(vendor["matched"], set()).update(
+                key for key in members if by_key[key].vendor == vendor["vendor"]
+            )
+    for run in runs:
+        # Longest spans that start member names, e.g. «Dr.Web» in «Dr.Web Katana»;
+        # each named brand of «dr.web или kaspersky» is read in turn.
+        position = 0
+        while position < len(run):
+            for size in range(len(run) - position, 0, -1):
+                prefix = run[position:position + size]
+                if len(compact(" ".join(prefix))) < 2 or not any(
+                    char.isalpha() for char in "".join(prefix)
+                ):
+                    continue
+                if keys := {key for key in members if _leading_name(by_key[key], prefix)}:
+                    brands.setdefault(" ".join(prefix), set()).update(keys)
+                    position += size
+                    break
+            else:
+                position += 1
+    row = category[4] or {}
+    scope = {**definitions.get(row.get("target"), {}), **row}
+    enumerated = bool(scope.get("product_keys") or scope.get("category_id"))
+    identity = _identity(query)
+    named = [p for p in (products if enumerated else map(by_key.get, members))
+             if _contains(_content_words(p.name), identity)]
+    if inside := {p.product_key for p in named if p.product_key in members}:
+        brands.setdefault(identity, set()).update(inside)
+    # One entity per brand that adds members: a vendor and its own name prefix
+    # usually describe the same products, and the first mention explains them.
+    claimed = set()
+    for brand, keys in brands.items():
+        brands[brand] = keys - claimed
+        claimed |= keys
+    scoped = [
+        {**entity, "brand": brand, "matched": brand,
+         "product_keys": [key for key in entity["product_keys"] if key in keys],
+         "category_ids": list(dict.fromkeys(
+             c for key in entity["product_keys"] if key in keys
+             for c in by_key[key].category_ids))}
+        for brand, keys in brands.items()
+        for entity in category[3]
+        if keys.intersection(entity["product_keys"])
+    ]
+    outside = [
+        {"kind": "product", "product_key": p.product_key, "name": p.name, "matched": identity}
+        for p in named if p.product_key not in members
+    ]
+    if not scoped and not outside:
+        return selected
+    # The brand's literal evidence outranks the category phrase alone; the category
+    # still describes the intent and keeps every other member after the brand.
+    return [
+        *([(category[0], category[1], "exact", scoped, category[4])] if scoped else []),
+        *selected,
+        *([(category[0], len(identity), "exact", outside, None)] if outside else []),
+    ]
+
+
 def understand(
     query: str, products: Sequence[Product], knowledge_dir: str | Path = "knowledge"
 ) -> QueryUnderstanding:
@@ -1206,12 +1328,132 @@ def understand(
     Cyrillic edition spellings retain mechanical transliteration, without equating plans.
     """
     positive, exclusions, sources = _scoped_negations(query, products, knowledge_dir)
-    result = _understand(positive, products, knowledge_dir)
+    result = _disjunction(positive, products, knowledge_dir) or _understand(
+        positive, products, knowledge_dir
+    )
     result.normalized = normalize(query)
     if exclusions:
         result.constraints["excluded_entities"] = exclusions
         result.sources.extend(source for source in sources if source not in result.sources)
     return result
+
+
+def _disjunction(
+    query: str, products: Sequence[Product], knowledge_dir: str | Path
+) -> QueryUnderstanding | None:
+    """Resolve two choices, protecting literal catalogue/alias separator spans.
+
+    Emit bounded concrete product selectors so ordinary ranking cannot expand a
+    broad family/vendor on one side and crowd the other choice out of the top four.
+    Unknown choices stay visible in the matched evidence used by card explanations.
+    """
+    separators = list(re.finditer(r"\b(?:или|or)\b|/", query, re.IGNORECASE))
+    if not separators:
+        return None
+    # Capacities and dimensions are parts of a specification, not alternatives.
+    if re.search(r"\d\s*/\s*\d", query):
+        return None
+    rows = load_knowledge(knowledge_dir)
+    # Normalization discards '/', so compare raw separator-bearing vocabulary
+    # before deciding whether punctuation is an operator.
+    normalized = normalize(query)
+    literal_names = [p.name for p in products] + [row["source"] for row in rows]
+    if any(re.search(r"\b(?:или|or)\b|/", name, re.IGNORECASE)
+           and (_contains(normalized, normalize(name))
+                or normalize(_purchase_text(query.casefold())) == normalize(name)
+                or _identity(normalized) == normalize(name))
+           for name in literal_names):
+        return None
+    if len(separators) != 1:
+        return None
+    # Reuse the complete identity parser for qualified and repaired names. A
+    # prefix such as "цена" or a leading typo must not turn a literal slash into
+    # an operator. Partial catalogue names can also retain a slash (3G/LTE).
+    whole = _understand(query, products, knowledge_dir)
+    literal_keys = {p.product_key for p in products
+                    if re.search(r"\b(?:или|or)\b|/", p.name, re.IGNORECASE)}
+    if any(e.get("product_key") in literal_keys for e in whole.entities):
+        return None
+    slash_pairs = {normalize(m.group()) for name in literal_names
+                   for m in re.finditer(r"\w+\s*/\s*\w+", name)}
+    if any(normalize(m.group()) in slash_pairs
+           for m in re.finditer(r"\w+\s*/\s*\w+", query)):
+        return None
+    separator = separators[0]
+    parts = [query[:separator.start()].strip(), query[separator.end():].strip()]
+    if not all(parts):
+        return None
+    understood = [_understand(part, products, knowledge_dir) for part in parts]
+    # A shared category ("Dr.Web или Kaspersky антивирус") keeps its full
+    # membership and brand priorities in the ordinary category parser.
+    if any(entity["kind"] == "category" for side in understood for entity in side.entities):
+        return None
+    # A vendor mention alone cannot resolve the model words beside it. Let the
+    # ordinary ranker retain those words instead of selecting arbitrary SKUs.
+    if any(side.intent == "vendor" and not any(
+        _identity(normalize(part)) == _identity(normalize(e.get("matched", "")))
+        for e in side.entities if e["kind"] == "vendor"
+    ) for part, side in zip(parts, understood, strict=True)):
+        return None
+    # Different licence requirements need separate per-choice SKU evaluation;
+    # the shared rank contract currently accepts one common constraint mapping.
+    constraints = [
+        {k: v for k, v in side.constraints.items()
+         if k != "unavailable_identity"
+         and (k != "os" or re.search(_PLATFORM_CLAUSE, normalize(part)))}
+        for part, side in zip(parts, understood, strict=True)
+    ]
+    if any(constraints[0][key] != constraints[1][key]
+           for key in constraints[0].keys() & constraints[1].keys()):
+        return None
+    if any(constraints[0].get(key) != constraints[1].get(key)
+           for key in (constraints[0].keys() | constraints[1].keys()) - {"version", "year"}):
+        return None
+    preferred = {row["target"] for row in rows
+                 if row["evidence_status"] == "catalog_documented"}
+    choices = []
+    for part, side in zip(parts, understood, strict=True):
+        keys = {entity["product_key"] for entity in side.entities
+                if entity["kind"] == "product"}
+        vendors = {entity["vendor"] for entity in side.entities if entity["kind"] == "vendor"}
+        # An exact leading brand/family in catalogue names is sufficient for a
+        # broad choice (e.g. Kaspersky); incidental description mentions are not.
+        members = [] if side.constraints.get("unavailable_identity") else [
+            p for p in products if p.product_key in keys or p.vendor in vendors
+            or (not side.entities and (
+                normalize(p.name).startswith(normalize(part) + " ")
+                or _display_identity(p.name) == normalize(part)
+            ))
+        ]
+        members.sort(key=lambda p: (p.product_key not in preferred, not p.available,
+                                    p.min_price is None))
+        choices.append(members[:2])
+    if not any(choices):
+        return None
+    # A bare term or edition label is not an unknown alternative product. Keep
+    # the whole-query parser's malformed-number and unavailable-plan guards.
+    if any(not members and (
+        conditions or re.search(r"\b(?:plan|edition|тариф|редакция)\b", normalize(part))
+    ) for part, members, conditions in zip(parts, choices, constraints, strict=True)):
+        return None
+    unknown = [part for part, members in zip(parts, choices, strict=True) if not members]
+    # An unresolved phrase can be a compound identity, an unfinished comparison,
+    # or licence prose. Only a bare unknown name gets the A2 missing-half note.
+    if any(not re.fullmatch(r"[^\W\d_]+", part, re.UNICODE) for part in unknown):
+        return None
+    note = "" if not unknown else f"; часть запроса «{unknown[0]}» не распознана в каталоге"
+    entities = {}
+    for members in choices:
+        for product in members:
+            entities.setdefault(product.product_key, {
+                "kind": "product", "product_key": product.product_key,
+                "name": product.name, "matched": product.name + note, "mechanism": "exact",
+            })
+    return QueryUnderstanding(
+        normalized, intent="product", entities=list(entities.values()),
+        constraints={**constraints[0], **constraints[1]}, mechanisms=["exact"],
+        sources=[source for side in understood for source in side.sources],
+    )
 
 
 _NEGATION = re.compile(r"\b(?:(?:не|без|not|without)\s+|кроме(?:\s+|$))", re.IGNORECASE)
@@ -1667,6 +1909,9 @@ def _understand(
             e["kind"] == "category" and e.get("vendor") for e in selected[0][3]
         ):
             selected = _named_before_generic(top, identity, products, rows, definitions) or selected
+        selected = _software_brand_scope(
+            selected, scope_candidates, entity_text, products, definitions
+        )
         # Keep an exact historical product first and the directed rename as separate evidence.
         selected.extend(
             c
@@ -1707,6 +1952,7 @@ def _understand(
                 entity.get("product_key"),
                 entity.get("vendor"),
                 entity.get("semantic_category"),
+                entity.get("brand"),
             )
             if key not in seen:
                 result.entities.append(entity)

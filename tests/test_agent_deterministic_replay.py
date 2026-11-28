@@ -41,7 +41,9 @@ RECORDS = {
     # A task: three searches, SKU selection, the ready kit, then the judge.
     ASTRA_QUERY: ASTRA_RECORD,
     # A category: broader rounds until four families.
-    "антивирус": llm_record("category", ["антивирус"], kind="software", category="антивирус"),
+    "антивирус для офиса": llm_record(
+        "category", ["антивирус"], kind="software", category="антивирус"
+    ),
     # An excluded vendor: one more search shows what the exclusion removed.
     EXCLUSION: llm_record(
         "category",

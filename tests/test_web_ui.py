@@ -65,7 +65,7 @@ def test_main_page_node_dom_always_submits_smart_search():
     harness = DOM_TEST.split("(async () => {")[0]
     harness = harness.replace(
         "calls.push([parsed.pathname, q]);",
-        "assert.equal(parsed.searchParams.has('mode'), false); "
+        "assert.equal(parsed.searchParams.get('mode'), 'smart'); "
         "calls.push([parsed.pathname, q]);",
     ).replace(
         "querySelector: () => ({value: 'smart'}), querySelectorAll: () => []",

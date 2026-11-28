@@ -377,7 +377,7 @@
     const category = selectedCategory;
     showCategory(category);
     if (!q) { status.textContent = 'Введите запрос для поиска.'; return; }
-    const params = new URLSearchParams({q});
+    const params = new URLSearchParams({q, mode: 'smart'});
     if (category) params.set('category', category.id);
     status.textContent = `Ищем «${q}»…`; searchController = new AbortController();
     try {

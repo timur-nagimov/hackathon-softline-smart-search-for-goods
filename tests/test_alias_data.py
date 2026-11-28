@@ -37,6 +37,11 @@ B2B_INTENT_IDS = {
     "b2b-vulnerability-scanner-ru", "b2b-vulnerability-scanner-en",
 }
 
+ANTIVIRUS_ALIAS_IDS = {
+    "drweb-brand", "drweb-merged", "drweb-cyrillic", "drweb-russian-name",
+    "kaspersky-russian-name", "kaspersky-genitive",
+}
+
 
 def read_rows(name):
     document = yaml.safe_load((KNOWLEDGE / name).read_text(encoding="utf-8"))
@@ -86,7 +91,8 @@ def test_a1_rows_have_typed_directed_dated_provenance(name):
             "router-hardware-english", "router-hardware-english-plural",
         }
         assert row["verified_by"] == (
-            "agent:A-1864" if name == "intents.yaml" and row["id"] in B2B_INTENT_IDS
+            "agent:A-1923" if name == "intents.yaml" and row["id"] in ANTIVIRUS_ALIAS_IDS
+            else "agent:A-1864" if name == "intents.yaml" and row["id"] in B2B_INTENT_IDS
             else "agent:A-1550" if name == "intents.yaml" and row["id"] in router_ids
             else "agent:A-1010"
         )
@@ -268,8 +274,15 @@ def test_a2_generic_slang_has_no_arbitrary_product_and_category_refs_are_defined
         "group:444870",
     }
     for row in INTENTS:
-        assert row["target"].startswith("category:")
-        assert row["product_type"] in {"софт", "электроника"}
+        if row["id"] in ANTIVIRUS_ALIAS_IDS:
+            assert row["type"] == "alias"
+            assert row["target"] == (
+                "vendor:Доктор Веб" if row["id"].startswith("drweb-")
+                else "vendor:Лаборатория Касперского"
+            )
+        else:
+            assert row["target"].startswith("category:")
+            assert row["product_type"] in {"софт", "электроника"}
 
 
 def test_a2_hardware_and_software_intent_scopes_remain_separate():

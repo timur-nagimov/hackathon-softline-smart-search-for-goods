@@ -31,6 +31,7 @@ from search.agent.contracts import (
     AgentCard,
     AgentResult,
     AgentTrace,
+    Constraints,
     LLMError,
     LLMResult,
     Provider,
@@ -41,7 +42,7 @@ from search.agent.contracts import (
 from search.agent.llm import cost_rub
 from search.agent.parse import parse_task, provider_identity
 from search.agent.profiles import apply_profile, load_profiles, profile_bias
-from search.agent.route import Route, route
+from search.agent.route import _EXCLUSION, Route, _Names, route
 from search.agent.tools import CatalogTools, vendor_matches
 from search.agent.verify import _excluded_brand, verify
 from search.models import Product
@@ -837,6 +838,7 @@ def _rules_floor(
     answered: str | None,
     latency_ms: float,
     rules_excluded: Sequence[str] = (),
+    rules_constraints: Constraints | None = None,
     judged: bool = False,
 ) -> None:
     """The agent never shows fewer relevant cards than the rules, nor loses their product.
@@ -869,11 +871,13 @@ def _rules_floor(
     }
     # Exclusions either reading resolved: an LLM that read nonsense resolved none.
     excluded = list(dict.fromkeys([*run.record.vendors_exclude, *rules_excluded]))
-    if "exclusion" in decision.signs and not excluded and not (
-        response["understanding"]["constraints"].get("excluded_entities")
+    if "exclusion" in decision.signs and (
+        (not excluded and not response["understanding"]["constraints"].get("excluded_entities"))
+        or _unresolved_exclusion(run.record.query, response, excluded)
     ):
         # The query excludes something no reading resolved: the rules' cards may show it.
         return
+    hard = _hard_constraints(run.record.constraints, rules_constraints)
     eligible = [
         card
         for card in response["results"]
@@ -885,6 +889,7 @@ def _rules_floor(
         )
         and not (excluded and _excluded_brand(card, excluded))
         and "conflict" not in (card.get("constraint_status") or {}).values()
+        and _meets_hard_constraints(card, hard)
     ][:_MAX_CARDS]
     if not eligible:
         return
@@ -963,6 +968,64 @@ def _rules_floor(
     )
     source = f" (правила исправили бренд: «{answered}»)" if answered else ""
     run.notes.append(f"Страховка правилами{source}: " + "; ".join(actions) + ".")
+
+
+_HARD = ("users", "devices", "duration_months", "os", "license_type", "budget_rub")
+# Words that join excluded names: 'кроме Dr.Web и Kaspersky'.
+_JOINERS = frozenset({"и", "или", "а", "также", "тоже"})
+
+
+def _hard_constraints(*readings: Constraints | None) -> dict[str, Any]:
+    """Every hard constraint either reading of the task carries; the first reading wins."""
+    hard: dict[str, Any] = {}
+    for constraints in readings:
+        for key in _HARD:
+            value = getattr(constraints, key, None) if constraints is not None else None
+            if value is not None and key not in hard:
+                hard[key] = value
+    return hard
+
+
+def _meets_hard_constraints(card: Mapping[str, Any], hard: Mapping[str, Any]) -> bool:
+    """The card's SKU is confirmed to meet every hard constraint; unknown never counts.
+
+    A budget needs a known price within it; any other constraint needs the rules' own
+    check of that SKU to say 'match'.
+    """
+    status = card.get("constraint_status") or {}
+    for key, value in hard.items():
+        if key == "budget_rub":
+            try:
+                price = float(card.get("price"))
+            except (TypeError, ValueError):
+                return False
+            if price > float(value):
+                return False
+        elif status.get(key) != "match":
+            return False
+    return True
+
+
+def _unresolved_exclusion(
+    query: str, response: Mapping[str, Any], excluded: Sequence[str]
+) -> bool:
+    """A word of an exclusion clause that no resolved exclusion explains ('касперыча')."""
+    text = normalize(query)
+    clauses = [text[match.end():] for match in _EXCLUSION.finditer(text)]
+    if not clauses:
+        return False
+    names = [normalize(str(name)) for name in excluded]
+    for entity in response["understanding"]["constraints"].get("excluded_entities") or []:
+        if isinstance(entity, Mapping):
+            names += [normalize(str(entity.get(k) or "")) for k in ("matched", "target")]
+    resolved = _Names([name for name in names if name])
+    return any(
+        word not in _JOINERS
+        and not (_EXCLUSION.fullmatch(word))
+        and not resolved.explain(word)
+        for clause in clauses
+        for word in clause.split()
+    )
 
 
 def _titles(cards: Iterable[Mapping[str, Any]]) -> str:
@@ -1075,6 +1138,7 @@ def agent_search(
         "answered": answered,
         "latency_ms": rules_ms,
         "rules_excluded": list(record.vendors_exclude),
+        "rules_constraints": record.constraints,
     }
     meter = None
     if decision.simple:

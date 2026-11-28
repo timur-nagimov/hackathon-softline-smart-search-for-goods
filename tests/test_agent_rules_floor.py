@@ -509,6 +509,41 @@ def test_an_exclusion_no_reading_resolved_keeps_the_floor_away(products, catalog
     assert any("исключение" in n for n in result.trace.notes if n.startswith("Маршрут"))
 
 
+@pytest.mark.parametrize("query", ["антивирус кроме Dr.Web и касперыча"])
+def test_a_partly_unresolved_exclusion_keeps_the_floor_away(products, catalog, query):
+    # Dr.Web is resolved, 'касперыча' is not: the rules' cards may show what it excludes.
+    record, _ = parse_task(query, products)
+    assert record.vendors_exclude == ["Доктор Веб"]
+    result = agent_search(query, products, provider=NonsenseProvider(), deterministic=True)
+    assert_no_kaspersky(result, catalog)
+    assert not any(vendor_matches(catalog[c.product_key].vendor, "Dr.Web") for c in result.cards)
+    assert not any(n.startswith("Страховка правилами") for n in result.trace.notes)
+
+
+@pytest.mark.parametrize("budget", [1, 1000, 50000])
+def test_the_floor_never_shows_a_card_over_the_budget(products, budget):
+    query = f"антивирус до {budget} руб"
+    result = agent_search(query, products, provider=NonsenseProvider(), deterministic=True)
+    assert result.trace.understood.constraints.budget_rub == budget
+    for card in result.cards:
+        assert card.price is not None and float(card.price) <= budget
+    if budget == 1:
+        assert result.cards == []
+        assert not any(n.startswith("Страховка правилами") for n in result.trace.notes)
+    else:
+        assert result.cards
+
+
+def test_the_floor_never_calls_an_unconfirmed_platform_an_exact_match(products):
+    # The task names macOS; no SKU's platform is confirmed, so no card is restored as exact.
+    query = "антивирус для macOS"
+    result = agent_search(query, products, provider=NonsenseProvider(), deterministic=True)
+    assert result.trace.understood.constraints.os == "macOS"
+    for card in result.cards:
+        assert card.role != "exact" or card.checks.get("os") == "match"
+    assert not any(n.startswith("Страховка правилами") for n in result.trace.notes)
+
+
 def test_role_correction_keeps_platform_caveats_and_rejections(products):
     # Without an LLM the agent verifies the platform; the floor never calls a card whose
     # platform is unconfirmed an exact match, nor shows one the verifier rejected.
